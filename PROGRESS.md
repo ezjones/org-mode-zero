@@ -3,7 +3,8 @@
 ## Resume here — 2026-12-10
 
 - **History was squashed on 2026-12-10** (user's decision, for privacy): the GitHub repo starts again from one
-  commit of the scrubbed tree. Old commits, old `loop/*` branches and the old issues must never reach GitHub.
+  commit of the scrubbed tree (the old repo was deleted and made again). Old commits, old `loop/*` branches and
+  the old issues must never reach GitHub.
   - The local checkout still holds the old history on its old branches and worktrees, and nothing stops a
     push of one: push only branches that start from the squash commit.
   - The old issues and comments are saved, private and untracked, in `.superpowers/archive-2026-12-10/`.
@@ -13,9 +14,12 @@
   `docs/demo`, demo scripts) plus the last scrub. Quick gate passed on it.
 - **Release builds** remap the home folder (`tools/release.sh`, `tools/run-windows.sh --build`), and `release.sh`
   fails when a packed binary names a build-machine path. The Linux build is checked; the Windows build is not yet.
-- **Not done:** v0.1.0 is not released (the website's download links point at it); the `website/` folder,
-  `PRODUCT.md` and `DESIGN.md` are untracked in the main checkout; screenshots, the tour video and the full gate
-  for go-public (old #417); whether the repo goes public.
+- **Public since 2026-12-10:** `ezjones/orgsidian` is public (GPL-3.0-or-later). The site in `website/` is
+  served by GitHub Pages at https://ezjones.github.io/orgsidian/ (`.github/workflows/pages.yml` deploys on a push
+  that touches `website/`). Everything pushed is public at once: scan before pushing.
+- **Not done:** v0.1.0 is not released, so the site's download links are dead until `tools/release.sh` runs;
+  the Windows build with the path remap is unchecked; `ezjones/orgsidian-releases` still exists and is now
+  unused; the old open issues worth keeping are not re-filed (backup in `.superpowers/archive-2026-12-10/`).
 - **Old unmerged worktrees** (old history, local only): `inline-images`, `plan8-motion`, `plan9-views`,
   `quality-gates`. To continue one, re-apply its diff on the new main; never push the old branch.
 - **Standing user rules:** loops never stop for checks; merge + push once the gate passes; clean up worktrees and
