@@ -209,25 +209,73 @@
     },
   };
 
-  function initRefilePlate() {
-    const img = document.getElementById('refile-screenshot');
-    const caption = document.getElementById('refile-caption');
+  const PANES_STEPS = {
+    a: {
+      src: 'screenshots/panes-drag.png',
+      alt: 'Real screenshot: the tab journal.org is dragged over the right half of the editor; a shaded blue frame covers that half and a small journal.org tag follows the pointer',
+      caption: 'Dragging <code>journal.org</code>: the frame marks the right half',
+    },
+    b: {
+      src: 'screenshots/panes-after.png',
+      alt: 'Real screenshot after the drop: projects.org on the left and journal.org in a new pane on the right',
+      caption: 'Dropped: <code>journal.org</code> has its own pane on the right',
+    },
+  };
+
+  const NARROW_STEPS = {
+    a: {
+      src: 'screenshots/narrow-hover.png',
+      alt: 'Real screenshot: the pointer is over the dot beside the heading Garden shed and a tooltip reads Narrow',
+      caption: 'Hover a heading: the dot says <code>Narrow</code>',
+    },
+    b: {
+      src: 'screenshots/narrow-widen.png',
+      alt: 'Real screenshot of the narrowed view: only Garden shed and its subtree, the dot filled with a halo and a tooltip that reads Widen',
+      caption: 'Narrowed to <code>Garden shed</code>: the filled dot says <code>Widen</code>',
+    },
+  };
+
+  const FOLD_STEPS = {
+    a: {
+      src: 'screenshots/fold-overview.png',
+      alt: 'Real screenshot: projects.org folded to its four top headings, each ending in an ellipsis',
+      caption: 'After <kbd>Shift+Tab</kbd>: the file as its top headings',
+    },
+    b: {
+      src: 'screenshots/fold-open.png',
+      alt: 'Real screenshot: the heading Website refresh opened with Tab, showing its three tasks, while the other top headings stay folded',
+      caption: '<kbd>Tab</kbd> on <code>Website refresh</code> opens it; the rest stay folded',
+    },
+  };
+
+  // A plate with a two-step switch: the buttons carry `attr`, the image and caption have ids.
+  function bindSteps(attr, imgId, captionId, steps) {
+    const img = document.getElementById(imgId);
+    const caption = document.getElementById(captionId);
     if (!img || !caption) return;
 
-    document.querySelectorAll('[data-refile-step]').forEach((btn) => {
+    const buttons = document.querySelectorAll('[' + attr + ']');
+    buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cfg = REFILE_STEPS[btn.getAttribute('data-refile-step')];
+        const cfg = steps[btn.getAttribute(attr)];
         if (!cfg) return;
         img.src = cfg.src;
         img.alt = cfg.alt;
         caption.innerHTML = cfg.caption;
-        document.querySelectorAll('[data-refile-step]').forEach((b) => {
+        buttons.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
       });
     });
+  }
+
+  function initRefilePlate() {
+    bindSteps('data-refile-step', 'refile-screenshot', 'refile-caption', REFILE_STEPS);
+    bindSteps('data-panes-step', 'panes-screenshot', 'panes-caption', PANES_STEPS);
+    bindSteps('data-narrow-step', 'narrow-screenshot', 'narrow-caption', NARROW_STEPS);
+    bindSteps('data-fold-step', 'fold-screenshot', 'fold-caption', FOLD_STEPS);
   }
 
   /* ------------------------------------------------------------------------

@@ -52,6 +52,42 @@ it; the text moves in the open buffer at once, cut from the old place and writte
 - **Refused, not guessed.** A file with an Emacs lock or an unresolved conflict is not touched. By
   keyboard, `C-c C-w` refiles the heading at point.
 
+## Drag a tab into a side pane
+
+Pick up a tab and move it toward a side of a pane. A shaded frame shows where it will land before you let
+go; drop it and the pane splits there.
+
+| While dragging | After the drop |
+|---|---|
+| ![Dragging the journal.org tab: a shaded frame marks the right half of the pane](website/screenshots/panes-drag.png) | ![After the drop: journal.org in its own pane on the right](website/screenshots/panes-after.png) |
+
+- **You see it first.** The frame covers the half the tab will take. Move away and nothing changes.
+- **Or drop on a tab strip.** The tab moves into that pane, at that place among its tabs.
+- **One buffer, two views.** The same file in two panes follows every edit, and each pane keeps its own
+  folds and narrowing.
+- **In Emacs** the same move is `C-x 3`, `C-x o`, `C-x b` and a buffer name. Those keys work here too, and
+  `C-x 4 f` opens a file in the other pane.
+
+## Narrow to a heading, Tab to fold
+
+Hover a heading and a dot appears beside it. Click it and the view narrows to that heading and its
+subtree. The dot stays filled while you are inside; a click on it widens again.
+
+| Hover: Narrow | Inside: Widen |
+|---|---|
+| ![The dot beside a heading, with the tooltip Narrow](website/screenshots/narrow-hover.png) | ![The narrowed view: the filled dot, with the tooltip Widen](website/screenshots/narrow-widen.png) |
+
+- **The same dot in the sidebar.** Every heading row there has it at its right end.
+- **By key.** `C-x n s` narrows and `C-x n w` widens; in the Windows preset `Ctrl+Shift+N` and
+  `Ctrl+Shift+W`.
+- **Tab opens and closes a heading.** `Shift+Tab` cycles the whole file: top headings, all headings,
+  everything. The `tab_fold` setting gives Org's three-step `Tab` cycle instead.
+- **Remembered.** Folds are kept per file between sessions; each pane has its own folds and narrowing.
+
+| After `Shift+Tab` | `Tab` on one heading |
+|---|---|
+| ![The file folded to its top headings](website/screenshots/fold-overview.png) | ![One heading opened with Tab; the rest stay folded](website/screenshots/fold-open.png) |
+
 ## The Org you already know, checked against Emacs
 
 Org's own behaviour is the specification. More than 600 before-and-after cases are produced by running

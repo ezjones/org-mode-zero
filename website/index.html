@@ -348,6 +348,97 @@
             </figcaption>
           </figure>
         </div>
+
+        <div class="feature-pair" id="panes">
+          <div class="feature-copy">
+            <h2 class="section-title">Drag a tab into a side pane</h2>
+            <p class="section-lead">
+              Pick up a tab and move it toward a side of a pane. A shaded frame shows where it will land before you let go;
+              drop it and the pane splits there.
+            </p>
+            <ul class="feature-points">
+              <li><strong>You see it first.</strong> The frame covers the half the tab will take. Move away and nothing changes.</li>
+              <li><strong>Or drop on a tab strip.</strong> The tab moves into that pane, at that place among its tabs.</li>
+              <li><strong>One buffer, two views.</strong> The same file in two panes follows every edit, and each pane keeps its own folds and narrowing.</li>
+              <li><strong>In Emacs</strong> the same move is <kbd>C-x 3</kbd>, <kbd>C-x o</kbd>, <kbd>C-x b</kbd> and a buffer name. Those keys work here too, and <kbd>C-x 4 f</kbd> opens a file in the other pane.</li>
+            </ul>
+          </div>
+
+          <figure class="feature-media">
+            <div class="plate-frame">
+              <span class="tick tick--tl" aria-hidden="true"></span>
+              <span class="tick tick--tr" aria-hidden="true"></span>
+              <span class="tick tick--bl" aria-hidden="true"></span>
+              <span class="tick tick--br" aria-hidden="true"></span>
+              <div class="plate-media">
+                <img id="panes-screenshot" src="screenshots/panes-drag.png" alt="Real screenshot: the tab journal.org is dragged over the right half of the editor; a shaded blue frame covers that half and a small journal.org tag follows the pointer" width="2384" height="1432" loading="lazy" decoding="async" data-zoomable>
+              </div>
+            </div>
+            <figcaption class="plate-bar">
+              <span id="panes-caption">Dragging <code>journal.org</code>: the frame marks the right half</span>
+              <div class="segmented" role="group" aria-label="Switch pane screenshot">
+                <button type="button" class="seg-btn is-active" data-panes-step="a" aria-pressed="true">While dragging</button>
+                <button type="button" class="seg-btn" data-panes-step="b" aria-pressed="false">After the drop</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-pair feature-pair--flip" id="focus">
+          <div class="feature-copy">
+            <h2 class="section-title">Narrow to a heading, Tab to fold</h2>
+            <p class="section-lead">
+              Hover a heading and a dot appears beside it. Click it and the view narrows to that heading and its subtree.
+              The dot stays filled while you are inside; a click on it widens again.
+            </p>
+            <ul class="feature-points">
+              <li><strong>The same dot in the sidebar.</strong> Every heading row there has it at its right end.</li>
+              <li><strong>By key.</strong> <kbd>C-x n s</kbd> narrows and <kbd>C-x n w</kbd> widens; in the Windows preset <kbd>Ctrl+Shift+N</kbd> and <kbd>Ctrl+Shift+W</kbd>.</li>
+              <li><strong>Tab opens and closes a heading.</strong> <kbd>Shift+Tab</kbd> cycles the whole file: top headings, all headings, everything. A setting gives Org's three-step <kbd>Tab</kbd> cycle instead.</li>
+              <li><strong>Remembered.</strong> Folds are kept per file between sessions; each pane has its own folds and narrowing.</li>
+            </ul>
+          </div>
+
+          <div class="feature-media feature-media--stack">
+          <figure class="feature-figure">
+            <div class="plate-frame">
+              <span class="tick tick--tl" aria-hidden="true"></span>
+              <span class="tick tick--tr" aria-hidden="true"></span>
+              <span class="tick tick--bl" aria-hidden="true"></span>
+              <span class="tick tick--br" aria-hidden="true"></span>
+              <div class="plate-media">
+                <img id="narrow-screenshot" src="screenshots/narrow-hover.png" alt="Real screenshot: the pointer is over the dot beside the heading Garden shed and a tooltip reads Narrow" width="1560" height="600" loading="lazy" decoding="async" data-zoomable>
+              </div>
+            </div>
+            <figcaption class="plate-bar">
+              <span id="narrow-caption">Hover a heading: the dot says <code>Narrow</code></span>
+              <div class="segmented" role="group" aria-label="Switch narrow screenshot">
+                <button type="button" class="seg-btn is-active" data-narrow-step="a" aria-pressed="true">Narrow</button>
+                <button type="button" class="seg-btn" data-narrow-step="b" aria-pressed="false">Widen</button>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="feature-figure">
+            <div class="plate-frame">
+              <span class="tick tick--tl" aria-hidden="true"></span>
+              <span class="tick tick--tr" aria-hidden="true"></span>
+              <span class="tick tick--bl" aria-hidden="true"></span>
+              <span class="tick tick--br" aria-hidden="true"></span>
+              <div class="plate-media">
+                <img id="fold-screenshot" src="screenshots/fold-overview.png" alt="Real screenshot: projects.org folded to its four top headings, each ending in an ellipsis" width="1560" height="640" loading="lazy" decoding="async" data-zoomable>
+              </div>
+            </div>
+            <figcaption class="plate-bar">
+              <span id="fold-caption">After <kbd>Shift+Tab</kbd>: the file as its top headings</span>
+              <div class="segmented" role="group" aria-label="Switch fold screenshot">
+                <button type="button" class="seg-btn is-active" data-fold-step="a" aria-pressed="true">Folded</button>
+                <button type="button" class="seg-btn" data-fold-step="b" aria-pressed="false">Tab opens one</button>
+              </div>
+            </figcaption>
+          </figure>
+          </div>
+        </div>
       </div>
     </section>
 
