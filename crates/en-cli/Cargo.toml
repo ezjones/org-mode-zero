@@ -9,7 +9,7 @@ publish = false
 name = "en_cli"
 
 [[bin]]
-name = "orgsidian-cli"
+name = "orgzero-cli"
 path = "src/main.rs"
 
 [dependencies]

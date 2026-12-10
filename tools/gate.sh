@@ -89,7 +89,7 @@ if (( full )); then
     local roots=() r
     for r in "$HOME/org" /mnt/c/Users/*/Documents/org; do [[ -d "$r" ]] && roots+=("$r"); done
     if (( ${#roots[@]} == 0 )); then echo "corpus: no root exists, skipped"; return 0; fi
-    "$CARGO_TARGET_DIR/release/orgsidian-cli" check "${roots[@]}"
+    "$CARGO_TARGET_DIR/release/orgzero-cli" check "${roots[@]}"
   }
   stage corpus corpus
   # Windows is the target the user runs (Task 11 creates tools/run-windows.sh).

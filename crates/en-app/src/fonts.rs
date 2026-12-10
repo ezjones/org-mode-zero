@@ -76,13 +76,13 @@ pub fn families(cx: &App) -> Vec<String> {
 pub fn register(cx: &mut App) {
     for (name, bytes) in font_files() {
         if let Err(e) = cx.text_system().add_fonts(vec![bytes.into()]) {
-            eprintln!("orgsidian: font {name} failed to register: {e}");
+            eprintln!("orgzero: font {name} failed to register: {e}");
         }
     }
     let names = cx.text_system().all_font_names();
     for fam in [IA.text, IA.mono, GEIST.text, GEIST.mono] {
         if !names.iter().any(|n| n == fam) {
-            eprintln!("orgsidian: font family {fam:?} not available");
+            eprintln!("orgzero: font family {fam:?} not available");
         }
     }
 }

@@ -523,7 +523,7 @@ pub fn register(mut el: Div, cx: &mut Context<Workspace>) -> Div {
     el = el.on_action(cx.listener(|w, _: &preview::Close, window, cx| crate::export_preview::close(w, window, cx)));
     el = el.on_action(cx.listener(|w, _: &About, _, cx| {
         w.message(
-            format!("orgsidian {} \u{2014} themes from doom-themes (MIT), fonts iA Writer (OFL)", env!("CARGO_PKG_VERSION")),
+            format!("Org Mode Zero {} \u{2014} themes from doom-themes (MIT), fonts iA Writer (OFL)", env!("CARGO_PKG_VERSION")),
             cx,
         );
     }));

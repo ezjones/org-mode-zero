@@ -32,7 +32,7 @@ outline, byte-splice edit ops, and a fast folder index with a cache (crates `org
 - `apply_splices` sorts by `(from, to)`; a zero-width insert at a removal's start is legal; real overlap panics.
 - Public types derive `Debug, Clone, PartialEq, Eq` (plus `Copy` for `OpError`, `RefileTarget`; `Default` for `Defaults`).
 - Warnings are errors (`[workspace.lints.rust] warnings = "deny"`, each crate has `[lints] workspace = true`); every crate `publish = false`; GPL-3.0-or-later; every dependency's licence must be GPL-3-compatible.
-- Defaults: TODO keywords `TODO | DONE`; index root `~/org`; cache dir `dirs::data_local_dir()/orgsidian/` (renamed from `emacsnext/` once at start by `app_data::default_dir`; a failed rename uses the old folder for that run).
+- Defaults: TODO keywords `TODO | DONE`; index root `~/org`; cache dir `dirs::data_local_dir()/orgzero/` (renamed once at start by `app_data::default_dir` from `orgsidian/`, else `emacsnext/`, only when `orgzero/` does not exist; a failed rename uses the old folder for that run).
   `IndexOptions.cache_dir: None` means no cache.
 - `en-cli` refuses a `--cache-dir` or `gen-fixtures` out-dir inside `~/org`, the Windows org folder or the
   indexed root, and a non-empty `gen-fixtures` out-dir.
@@ -60,7 +60,7 @@ outline, byte-splice edit ops, and a fast folder index with a cache (crates `org
 Plan: `docs/superpowers/plans/2026-11-17-emacsnext-plan2-viewer.md` (Global Constraints and Review Focus are binding).
 
 - Read-only: no edit action, no save; nothing writes a user file. Writers: `crates/en-app/src/app_data.rs` (atomic: temp file, fsync, rename) and `crates/org-index/src/cache.rs`, both into the app data folder.
-- App data folder is `dirs::data_local_dir()/orgsidian/`, overridable with `--data-dir`; `app_data.rs` refuses any path `org_index::protect::check_not_protected` refuses.
+- App data folder is `dirs::data_local_dir()/orgzero/` (renamed once from `orgsidian/` or `emacsnext/`), overridable with `--data-dir`; `app_data.rs` refuses any path `org_index::protect::check_not_protected` refuses.
 - `org-core` is unchanged; `org-core`, `org-index`, `org-view` and `en-ext` have no GPUI.
 - `gpui-kit = "=0.9.0"` (default features; `test-support` in dev-dependencies); `use gpui_kit::*;`; the Org view does not use gpui-kit's editor or `Input`.
 - Port from ezwrite's native app (gpui-kit 0.6.6) using rcatalog's 0.9 model: keys bound by command id from `en_ext::default_bindings()`, `Theme::update` not `global_mut`, `gpui_base::Root` via `gpui_kit::open_window`.

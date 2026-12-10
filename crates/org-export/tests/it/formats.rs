@@ -57,7 +57,7 @@ fn templates_change_css_not_text_and_user_api_checked() {
     let user = |toml: &str, main: &str| user_template("mine", toml, main.to_string(), Vec::new(), None);
 
     let newer = user(&manifest.replace("api = 1", "api = 2"), "= Hi\n").expect_err("api 2 is refused");
-    assert!(newer.contains("api 2") && newer.contains("newer orgsidian"), "{newer}");
+    assert!(newer.contains("api 2") && newer.contains("newer Org Mode Zero"), "{newer}");
     let broken = user(manifest, "#let x = (\n").expect_err("a syntax error is refused");
     assert!(broken.contains("unclosed delimiter"), "{broken}");
     let missing = user(manifest, "").expect_err("a template without template.typ is refused");

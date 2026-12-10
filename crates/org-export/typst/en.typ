@@ -1,4 +1,4 @@
-// orgsidian Typst API v1: what every template, built-in or user, is written against.
+// Org Mode Zero Typst API v1: what every template, built-in or user, is written against.
 //
 // A template is `template.typ`. It must define
 //

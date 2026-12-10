@@ -2,7 +2,7 @@ use std::process::Command;
 
 #[test]
 fn bench_search_prints_lines() {
-    let en = env!("CARGO_BIN_EXE_orgsidian-cli");
+    let en = env!("CARGO_BIN_EXE_orgzero-cli");
     let d = tempfile::tempdir().unwrap();
     let out = d.path().join("fx");
     let g = Command::new(en)

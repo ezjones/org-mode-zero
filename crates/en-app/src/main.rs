@@ -31,7 +31,7 @@ fn main() {
                 let options = WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, size(px(1200.), px(800.)), cx))),
                     window_min_size: Some(size(px(760.), px(480.))),
-                    titlebar: Some(TitlebarOptions { title: Some("orgsidian".into()), ..gpui_kit::component::TitleBar::title_bar_options() }),
+                    titlebar: Some(TitlebarOptions { title: Some("Org Mode Zero".into()), ..gpui_kit::component::TitleBar::title_bar_options() }),
                     window_decorations: Some(WindowDecorations::Client),
                     app_owns_titlebar_drag: true,
                     ..Default::default()

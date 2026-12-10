@@ -1,7 +1,7 @@
 # User templates
 
 You can add your own export templates. They are read from `templates/` in the app data folder
-(`~/.local/share/orgsidian/` on Linux, `%LOCALAPPDATA%\orgsidian\` on Windows, or the folder given
+(`~/.local/share/orgzero/` on Linux, `%LOCALAPPDATA%\orgzero\` on Windows, or the folder given
 with `--data-dir`). The app only reads
 there; it creates nothing.
 
@@ -62,7 +62,7 @@ template of the same kind (the plain look if there is none).
 This is the header of `crates/org-export/typst/en.typ`, which defines the interface:
 
 ```typst
-// orgsidian Typst API v1: what every template, built-in or user, is written against.
+// Org Mode Zero Typst API v1: what every template, built-in or user, is written against.
 //
 // A template is `template.typ`. It must define
 //

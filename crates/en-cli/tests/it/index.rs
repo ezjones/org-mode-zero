@@ -1,7 +1,7 @@
 use std::process::Command;
 
 fn en(args: &[&str]) -> std::process::Output {
-    Command::new(env!("CARGO_BIN_EXE_orgsidian-cli")).args(args).output().unwrap()
+    Command::new(env!("CARGO_BIN_EXE_orgzero-cli")).args(args).output().unwrap()
 }
 
 fn tree() -> tempfile::TempDir {

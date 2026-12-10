@@ -69,21 +69,29 @@ fn plain_name(name: &str) -> bool {
         && !name.contains(':')
 }
 
-/// The app data folder under `base` (`dirs::data_local_dir()`): `orgsidian/`. The product used to be
-/// called emacsnext; when only the old folder exists it is renamed to the new name once (no overwrite,
-/// no copy). If that rename fails the old folder is used for this run, with a note for the echo.
+/// The app data folder under `base` (`dirs::data_local_dir()`): `orgzero/`. The product used to be
+/// called orgsidian, and before that emacsnext; when `orgzero/` does not exist and an old folder does
+/// (`orgsidian/` first, else `emacsnext/`) it is renamed to the new name once (no overwrite, no merge,
+/// no copy, nothing deleted). If that rename fails the old folder is used for this run, with a note
+/// for the echo.
 pub fn default_dir(base: &Path) -> (PathBuf, Option<String>) {
-    let new = base.join("orgsidian");
-    let old = base.join("emacsnext");
+    let new = base.join("orgzero");
     // `symlink_metadata`: a dangling or odd entry still counts as "exists", so nothing is overwritten.
-    if std::fs::symlink_metadata(&new).is_ok() || !old.is_dir() {
+    if std::fs::symlink_metadata(&new).is_ok() {
         return (new, None);
     }
-    match std::fs::rename(&old, &new) {
-        Ok(()) => (new, None),
-        Err(e) => {
-            let note = format!("could not move settings folder to orgsidian ({e}); using the old emacsnext folder this run");
-            (old, Some(note))
+    for name in ["orgsidian", "emacsnext"] {
+        let old = base.join(name);
+        if !old.is_dir() {
+            continue;
         }
+        return match std::fs::rename(&old, &new) {
+            Ok(()) => (new, None),
+            Err(e) => {
+                let note = format!("could not move settings folder to orgzero ({e}); using the old {name} folder this run");
+                (old, Some(note))
+            }
+        };
     }
+    (new, None)
 }

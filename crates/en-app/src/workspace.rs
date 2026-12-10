@@ -3418,7 +3418,7 @@ impl Render for Workspace {
         let title: String = active_title
             .as_ref()
             .and_then(|r| r.file_stem().map(|s| s.to_string_lossy().into_owned()))
-            .unwrap_or_else(|| "orgsidian".to_string());
+            .unwrap_or_else(|| "Org Mode Zero".to_string());
         let toggle = {
             let ws = cx.entity();
             crate::title_bar::sidebar_toggle(self.settings.sidebar_visible, self.sidebar_toggle_tip(), &self.sidebar_btn_focus, p, move |window, cx| {

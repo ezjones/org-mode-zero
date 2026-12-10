@@ -1,15 +1,39 @@
-# orgsidian
+<p align="center"><img src="website/brand/org-mode-zero.jpg" alt="Org Mode Zero" width="520"></p>
 
-**Org mode without Emacs.** A fast, GPU-drawn editor and organiser for plain `.org` files, written in Rust
-on [GPUI](https://www.gpui.rs). It works on the files you already have and doesn't need Emacs. Use it
-with Emacs keys or with Windows or macOS keys.
+# Org Mode Zero
 
-**[Website](https://ezjones.github.io/orgsidian/)** · **[Downloads](https://github.com/ezjones/orgsidian/releases)** ·
+**Same taste, zero Emacs.** Org mode without Emacs: all of the Org, none of the Emacs fat. A fast, GPU-drawn
+editor and organiser for plain `.org` files, written in Rust on [GPUI](https://www.gpui.rs). It works on the
+files you already have and doesn't need Emacs. Use it with Emacs keys or with Windows or macOS keys.
+
+**[Website](https://ezjones.github.io/orgzero/)** · **[Downloads](https://github.com/ezjones/orgzero/releases)** ·
 [Build from source](#build-from-source)
 
 ![The editor: the folder sidebar on the left, an Org outline with TODO headings on the right](website/screenshots/editor-light.png)
 
-> **Pre-release.** orgsidian is young. Back up your notes before you point it at them.
+> **Pre-release.** Org Mode Zero is young. Back up your notes before you point it at them.
+
+## Org Facts
+
+The label on the back of the can. Every line is true of the app; the figures are release-build medians
+(method in [`docs/perf.md`](docs/perf.md)).
+
+| Amount per serving (1 folder of `.org` files) | |
+|---|---:|
+| **Emacs** | **0 g** |
+| &nbsp;&nbsp;Emacs Lisp | 0 lines |
+| &nbsp;&nbsp;`init.el` | 0 |
+| **Database** | **0** |
+| &nbsp;&nbsp;Import step | 0 |
+| **Bytes rewritten that you did not touch** | **0** |
+| **Plain `.org` files** | **100 %** |
+| Parse a 1.87 MB file | 3.7 ms |
+| Scroll frame, 3.5 MB journal | 0.8–1.2 ms |
+| Cold index, 537 files | 34 ms |
+
+**Ingredients:** Rust, GPUI, your own `.org` files, Emacs key bindings (optional), Windows and macOS key
+bindings, ten Doom themes, GPL-3.0-or-later. **Contains no:** Emacs, Lisp, database. May contain traces of
+`C-c C-c`. Please recycle your `init.el`.
 
 ## Screenshots
 
@@ -32,7 +56,7 @@ thought, press `Enter`, and it is filed in your Org folder. The main window stay
 - **Nothing is lost.** `Esc` hides the window and keeps your draft. A filed note can be opened or undone
   from the confirmation.
 
-orgsidian has to be running. The key is a setting; a system-wide key is not available on Wayland, where
+Org Mode Zero has to be running. The key is a setting; a system-wide key is not available on Wayland, where
 capture stays inside the app (`C-c c`).
 
 ## Refile by dragging in the sidebar
@@ -56,6 +80,8 @@ it; the text moves in the open buffer at once, cut from the old place and writte
 
 Pick up a tab and move it toward a side of a pane. A shaded frame shows where it will land before you let
 go; drop it and the pane splits there.
+
+![A five-second clip: a tab is dragged to the right half of a pane and opens in its own pane](website/screenshots/panes-drag.gif)
 
 | While dragging | After the drop |
 |---|---|
@@ -91,7 +117,7 @@ subtree. The dot stays filled while you are inside; a click on it widens again.
 ## The Org you already know, checked against Emacs
 
 Org's own behaviour is the specification. More than 600 before-and-after cases are produced by running
-Emacs 30.2, and orgsidian has to give the same text for each one. The commands keep Org's names and, in
+Emacs 30.2, and Org Mode Zero has to give the same text for each one. The commands keep Org's names and, in
 the Emacs preset, Org's keys.
 
 | What | Org command | Emacs preset | Emacs 30.2 cases |
@@ -107,7 +133,7 @@ the Emacs preset, Org's keys.
 | Agenda: day, week, month, TODO list, match | `org-agenda` · `org-todo-list` · `org-tags-view` | `C-c a` | 28 |
 | Export structure | `org-export-preview` | `C-c C-e` | 16 |
 
-Where orgsidian differs from Org on purpose, the difference is listed in the test suite with its reason.
+Where Org Mode Zero differs from Org on purpose, the difference is listed in the test suite with its reason.
 Not in v0.1.0: clocking, archiving, sorting, column view and running source blocks. Links and blocks
 never execute anything. A fuller table is [below](#compared-with-org-mode-in-emacs).
 
@@ -122,7 +148,7 @@ and the list is the one you expect.
   `C-y` `M-y`, and windows with `C-x 2` `C-x 3` `C-x o` `C-x 0` `C-x 1`.
 - **Buffers behave like buffers.** One file in two panes is one buffer with two views. Each view has its
   own point, mark, folds and narrowing; undo belongs to the buffer.
-- **Keep Emacs open beside it.** orgsidian respects Emacs `.#` lock files and notices edits made elsewhere
+- **Keep Emacs open beside it.** Org Mode Zero respects Emacs `.#` lock files and notices edits made elsewhere
   before it saves, so both can work on the same folder.
 
 ## Measured performance
@@ -142,7 +168,7 @@ measured on a real 537-file Org folder and a generated 3.5 MB journal (method an
 
 ## Your files stay untouched
 
-Your `.org` files are the truth. orgsidian never rewrites your text from a model of it.
+Your `.org` files are the truth. Org Mode Zero never rewrites your text from a model of it.
 
 - An edit is a list of byte splices on the file's own text. Bytes you didn't touch stay exactly as they
   were: spacing, line endings (LF or CRLF), a UTF-8 BOM, odd markup.
@@ -160,14 +186,15 @@ More in [Safety](#safety).
 ## Install
 
 Download a build from the
-[releases page](https://github.com/ezjones/orgsidian/releases). No release is published yet (v0.1.0 is being
-prepared); until then, build from source as below.
+[releases page](https://github.com/ezjones/orgzero/releases), or build from source as below.
 
-- **Windows 10/11 (x64):** unzip `orgsidian-<version>-windows-x64.zip` and run `orgsidian.exe`. The
+- **Windows 10/11 (x64):** unzip `orgzero-<version>-windows-x64.zip` and run `orgzero.exe`. The
   build isn't signed, so SmartScreen will warn: choose *More info*, then *Run anyway*.
-- **Linux (x64):** unpack `orgsidian-<version>-linux-x64.tar.gz` and run `./orgsidian`. It needs a recent
+- **Linux (x64):** unpack `orgzero-<version>-linux-x64.tar.gz` and run `./orgzero`. It needs a recent
   distribution (see the release notes for the glibc version), Vulkan, and Wayland or X11.
-- **macOS:** no build yet. The macOS key preset exists; the app has not been built or tested there.
+- **macOS (Apple silicon):** unpack `orgzero-<version>-macos-arm64.tar.gz` and run `./orgzero`. This build
+  comes from a GitHub runner and has never been run on a real Mac, so expect rough edges. It isn't signed:
+  macOS will refuse it until you allow it in *System Settings › Privacy & Security*.
 
 `SHA256SUMS` in each release lists the checksums.
 
@@ -189,7 +216,7 @@ Start the app and open a folder with **File > Open Folder** (`Ctrl+Shift+O`), or
 line:
 
 ```sh
-orgsidian --root ~/notes
+orgzero --root ~/notes
 ```
 
 The default folder is `org` in your home folder. The `root` setting in `settings.json` (see
@@ -287,11 +314,11 @@ format, `c` contents, `o` jump to source, `+` / `-` zoom, `w` fit width, `p` fit
 
 ## Compared with Org mode in Emacs
 
-Compared against Emacs 30.2 and Org 9.7. orgsidian is an editor for Org files, not a port of Org: it
+Compared against Emacs 30.2 and Org 9.7. Org Mode Zero is an editor for Org files, not a port of Org: it
 doesn't run Emacs Lisp, and it doesn't aim to cover all of Org. **Yes** means it ships on `main` today;
 **Partial** means some of it does; **Planned** means it exists only on an unmerged branch or in a plan.
 
-| Area | orgsidian | Notes |
+| Area | Org Mode Zero | Notes |
 |---|---|---|
 | Outline and folding | Yes | Heading folds, drawer and block folds, `#+STARTUP`, remembered fold state, no depth cap |
 | Cycling and narrowing | Yes | `Tab`, `Shift+Tab`, narrow to subtree, widen; a `tab_fold` setting picks toggle or Org's cycle |
@@ -325,8 +352,8 @@ folder, which you can also edit by hand. The main ones: `root` (the notes folder
 `windows` or `macos`), `theme` (with `theme_dark` and `theme_light`), `text_size`, `default_fold`,
 `tab_fold`, `autosave`, `motion`, capture templates and agenda files.
 
-The app data folder is `orgsidian` under your system's local data folder (on Linux
-`~/.local/share/orgsidian/`, on Windows `%LOCALAPPDATA%\orgsidian\`). `--data-dir <folder>` overrides it.
+The app data folder is `orgzero` under your system's local data folder (on Linux
+`~/.local/share/orgzero/`, on Windows `%LOCALAPPDATA%\orgzero\`). `--data-dir <folder>` overrides it.
 It holds the settings, the index cache, fold memory, the minibuffer history and a capture draft. Nothing
 in it is needed to read your notes; delete the cache and it is rebuilt.
 
@@ -338,7 +365,7 @@ in it is needed to read your notes; delete the cache and it is rebuilt.
 - **Conflict check.** Before every save, the file is re-read and its hash compared with what the buffer
   was loaded from. If something else changed it, you get a bar to keep yours, take theirs or see both.
 - **Emacs locks.** A `.#name` lock file next to the file blocks saving until you say *Save anyway*.
-  orgsidian never creates or removes a lock.
+  Org Mode Zero never creates or removes a lock.
 - **No lossy saves.** A file that isn't valid UTF-8 opens read-only.
 - **Moves and refiles** are refused rather than guessed if the file is locked, conflicted or changed
   underneath, and a cross-file move leaves the subtree in both files if the second step fails.
@@ -371,9 +398,14 @@ is in `docs/superpowers/specs/`, the plans in `docs/superpowers/plans/`, timings
 | `en-cli` | Index, check and fixture tool |
 | `org-fixtures` | Generated test corpora |
 
+## The name
+
+The name and the label are a parody. Org Mode Zero is not affiliated with or endorsed by The Coca-Cola
+Company, the GNU Project or the maintainers of Org mode.
+
 ## Licence
 
-orgsidian is licensed under the GNU General Public License, version 3 or (at your option) any later
+Org Mode Zero is licensed under the GNU General Public License, version 3 or (at your option) any later
 version: see [`LICENSE`](LICENSE). Bundled fonts, theme colours and dependencies keep their own licences;
 see [`docs/third-party-licenses.md`](docs/third-party-licenses.md) and the licence texts in
 `crates/en-app/licenses/`. Each release also ships `THIRD-PARTY-LICENSES.txt`.

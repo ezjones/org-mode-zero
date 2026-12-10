@@ -18,8 +18,8 @@ for a in "$@"; do
   case $a in --prerelease) pre=(--prerelease) ;; --dry-run) dry=1 ;; *) die "unknown argument $a" ;; esac
 done
 
-PUBLIC="${RELEASE_REPO:-ezjones/orgsidian}"
-NAME=orgsidian
+PUBLIC="${RELEASE_REPO:-ezjones/orgzero}"
+NAME=orgzero
 tag="v$v"
 root=$(git rev-parse --show-toplevel); cd "$root"
 notes="docs/releases/$tag.md"
@@ -55,7 +55,7 @@ PATH="$root/tools/cargo-shim:$PATH" cargo metadata --format-version 1 \
   | jq -r '.packages[] | select(.source != null) | "\(.name) \(.version): \(.license // "see \(.license_file)") \(.repository // "")"' \
   | sort -u > "$dist/third-party.txt"
 {
-  echo "orgsidian $v bundles the Rust crates below, each under the licence named."
+  echo "Org Mode Zero $v bundles the Rust crates below, each under the licence named."
   echo "MPL-2.0 crates are unmodified; their source is at the repository listed."
   echo "Fonts, Typst, doom-themes and Lucide licences are in licenses/."
   echo
@@ -70,11 +70,11 @@ pack() { # pack <dir name> <app src> <cli src> <app name> <cli name>
   cp "$dist/THIRD-PARTY-LICENSES.txt" "$d/"
 }
 
-pack "$NAME-$v-linux-x64" "$ltgt/orgsidian" "$ltgt/orgsidian-cli" "$NAME" "$NAME-cli"
+pack "$NAME-$v-linux-x64" "$ltgt/orgzero" "$ltgt/orgzero-cli" "$NAME" "$NAME-cli"
 strip "$dist/$NAME-$v-linux-x64/$NAME" "$dist/$NAME-$v-linux-x64/$NAME-cli"
 tar -C "$dist" -czf "$dist/$NAME-$v-linux-x64.tar.gz" "$NAME-$v-linux-x64"
 
-pack "$NAME-$v-windows-x64" "$wtgt/orgsidian.exe" "$wtgt/orgsidian-cli.exe" "$NAME.exe" "$NAME-cli.exe"
+pack "$NAME-$v-windows-x64" "$wtgt/orgzero.exe" "$wtgt/orgzero-cli.exe" "$NAME.exe" "$NAME-cli.exe"
 (cd "$dist" && zip -qr "$NAME-$v-windows-x64.zip" "$NAME-$v-windows-x64")
 
 echo "==> no personal paths in the binaries"
@@ -91,11 +91,11 @@ echo "==> packed in $dist (Linux needs $glibc)"
 ls -la "$dist"/*.tar.gz "$dist"/*.zip "$dist/SHA256SUMS"
 (( dry )) && { echo "release: dry run, nothing tagged or published"; exit 0; }
 
-git tag -a "$tag" -m "orgsidian $v"
+git tag -a "$tag" -m "Org Mode Zero $v"
 git push -q origin "$tag"
 extra=()
-tour="${EN_TOUR_MP4:-$root/.superpowers/media/orgsidian-tour.mp4}"
+tour="${EN_TOUR_MP4:-$root/.superpowers/media/orgzero-tour.mp4}"
 if [[ -f $tour ]]; then extra=("$tour"); else echo "release: no $tour, publishing without the tour video"; fi
-gh release create "$tag" -R "$PUBLIC" "${pre[@]}" --title "orgsidian $v" --notes-file "$notes" \
+gh release create "$tag" -R "$PUBLIC" "${pre[@]}" --title "Org Mode Zero $v" --notes-file "$notes" \
   "$dist/$NAME-$v-linux-x64.tar.gz" "$dist/$NAME-$v-windows-x64.zip" "$dist/SHA256SUMS" "${extra[@]}"
 echo "release: published $tag to $PUBLIC"

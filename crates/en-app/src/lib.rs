@@ -1,4 +1,4 @@
-//! orgsidian app shell (plan 2).
+//! Org Mode Zero app shell (plan 2).
 pub mod agenda_actions;
 pub mod agenda_day;
 pub mod agenda_month;

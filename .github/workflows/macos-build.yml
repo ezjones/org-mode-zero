@@ -17,12 +17,12 @@ jobs:
       - name: pack
         run: |
           v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
-          d="orgsidian-$v-macos-arm64"
+          d="orgzero-$v-macos-arm64"
           mkdir -p "dist/$d/licenses"
-          cp target/release/orgsidian target/release/orgsidian-cli "dist/$d/"
-          strip "dist/$d/orgsidian" "dist/$d/orgsidian-cli"
+          cp target/release/orgzero target/release/orgzero-cli "dist/$d/"
+          strip "dist/$d/orgzero" "dist/$d/orgzero-cli"
           cp crates/en-app/licenses/* "dist/$d/licenses/"
-          if grep -a -q -F -e "/Users/runner/" "dist/$d/orgsidian"; then echo "a build-machine path is in the binary"; exit 1; fi
+          if grep -a -q -F -e "/Users/runner/" "dist/$d/orgzero"; then echo "a build-machine path is in the binary"; exit 1; fi
           tar -C dist -czf "dist/$d.tar.gz" "$d"
           shasum -a 256 "dist/$d.tar.gz"
       - uses: actions/upload-artifact@v4

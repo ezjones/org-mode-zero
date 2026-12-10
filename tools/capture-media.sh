@@ -3,8 +3,8 @@
 # Retakes the README screenshots and the tour video from docs/demo/scripts/ with the Windows build.
 #
 # For each script: copies docs/demo into %USERPROFILE%\emacsnext-scratch\demo with tools/demo-dates.sh (never ~/org),
-# starts orgsidian.exe (tools/run-windows.sh app) with --root there, a fresh --data-dir and --demo-script, records the
-# window with Windows ffmpeg (gdigrab, title=orgsidian), and cuts one PNG per `demo-mark <name> <ms>` the app prints.
+# starts orgzero.exe (tools/run-windows.sh app) with --root there, a fresh --data-dir and --demo-script, records the
+# window with Windows ffmpeg (gdigrab, title="Org Mode Zero"), and cuts one PNG per `demo-mark <name> <ms>` the app prints.
 #   PNGs      docs/media/<mark>.png
 #   raw video .superpowers/media/<script>.mkv (untracked)
 # The window is the app's fixed 1200x800. Build first: tools/run-windows.sh --build.
@@ -57,7 +57,7 @@ capture_one() {
   run "$repo/tools/demo-dates.sh" "$demo" "$day"
   if (( dry )); then
     echo "+ tools/run-windows.sh app --root ${scratch_win}\\demo --data-dir ${scratch_win}\\data-$stem --demo-script $(wslpath -w "$script" 2>/dev/null || echo "$script")"
-    echo "+ $ffmpeg -f gdigrab -framerate 30 -i title=orgsidian ${scratch_win}\\$stem.mkv"
+    echo "+ $ffmpeg -f gdigrab -framerate 30 -i title=Org Mode Zero ${scratch_win}\\$stem.mkv"
     echo "+ one PNG per 'demo-mark <name> <ms>' into docs/media/, video to .superpowers/media/$stem.mkv"
     return 0
   fi
@@ -74,7 +74,7 @@ capture_one() {
   local fifo; fifo="$(mktemp -u)"; mkfifo "$fifo"
   local ff_pid=""
   for _ in $(seq 1 20); do
-    "$ffmpeg" -y -loglevel error -f gdigrab -framerate 30 -i title=orgsidian -c:v libx264 -preset ultrafast -pix_fmt yuv420p \
+    "$ffmpeg" -y -loglevel error -f gdigrab -framerate 30 -i "title=Org Mode Zero" -c:v libx264 -preset ultrafast -pix_fmt yuv420p \
       "$(wslpath -w "$video")" < "$fifo" 2>>"$log.ffmpeg" &
     ff_pid=$!
     exec 3>"$fifo"

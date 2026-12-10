@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Build en-cli and en-app with Windows cargo from this WSL tree, or run a built exe.
 #   tools/run-windows.sh --build        build both (release); no launch
-#   tools/run-windows.sh app [args]     launch orgsidian.exe in Session 1
-#   tools/run-windows.sh <en-cli args>  run orgsidian-cli.exe
+#   tools/run-windows.sh app [args]     launch orgzero.exe in Session 1
+#   tools/run-windows.sh <en-cli args>  run orgzero-cli.exe
 set -euo pipefail
 
 WINUSER="${EN_WINUSER:-$(powershell.exe -NoProfile -Command '$env:USERNAME' 2>/dev/null | tr -d '\r\n' || true)}"
@@ -55,22 +55,22 @@ if [[ "${1:-}" == "--build" ]]; then
   export WSLENV="${WSLENV:+${WSLENV}:}RUSTFLAGS"
   echo "==> building release for ${TARGET} (Windows cargo, WSL sources)"
   "${CARGO_WIN}" build -p en-cli -p en-app --target "${TARGET}" --target-dir "${WIN_TARGET}" --release
-  for exe in orgsidian-cli.exe orgsidian.exe; do
+  for exe in orgzero-cli.exe orgzero.exe; do
     [[ -x "${OUT}/${exe}" ]] || { echo "!! no exe at ${OUT}/${exe}" >&2; exit 1; }
   done
   # Licence notices ship next to the exe.
   mkdir -p "${OUT}/licenses"
   cp -f "$(cd "$(dirname "$0")/.." && pwd)/crates/en-app/licenses/"* "${OUT}/licenses/"
-  echo "==> built ${OUT}/orgsidian-cli.exe ${OUT}/orgsidian.exe"
+  echo "==> built ${OUT}/orgzero-cli.exe ${OUT}/orgzero.exe"
   exit 0
 fi
 
 if [[ "${1:-}" == "app" ]]; then
   shift
-  [[ -x "${OUT}/orgsidian.exe" ]] || { echo "!! ${OUT}/orgsidian.exe missing; run tools/run-windows.sh --build" >&2; exit 1; }
+  [[ -x "${OUT}/orgzero.exe" ]] || { echo "!! ${OUT}/orgzero.exe missing; run tools/run-windows.sh --build" >&2; exit 1; }
   use_session1
-  exec "${OUT}/orgsidian.exe" "$@"
+  exec "${OUT}/orgzero.exe" "$@"
 fi
 
-[[ -x "${OUT}/orgsidian-cli.exe" ]] || { echo "!! ${OUT}/orgsidian-cli.exe missing; run tools/run-windows.sh --build" >&2; exit 1; }
-exec "${OUT}/orgsidian-cli.exe" "$@"
+[[ -x "${OUT}/orgzero-cli.exe" ]] || { echo "!! ${OUT}/orgzero-cli.exe missing; run tools/run-windows.sh --build" >&2; exit 1; }
+exec "${OUT}/orgzero-cli.exe" "$@"

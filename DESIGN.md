@@ -1,4 +1,4 @@
-# Design System — orgsidian ("Org mode without Emacs")
+# Design System — Org Mode Zero ("Org mode without Emacs")
 
 ## Visual World
 
@@ -17,7 +17,7 @@
 ## Typography
 
 - **Display:** `Schibsted Grotesk` (600–700, `-0.036em` hero tracking, `text-wrap: balance`), falling back seamlessly to self-hosted `Geist`.
-- **Body & UI:** Self-hosted `Geist` (SIL OFL 1.1, matching orgsidian's bundled chrome font).
+- **Body & UI:** Self-hosted `Geist` (SIL OFL 1.1, matching Org Mode Zero's bundled chrome font).
 - **Code, Shortcuts & Timings:** Self-hosted `Geist Mono` (SIL OFL 1.1) with `font-variant-numeric: tabular-nums`.
 
 ## Component & Surface Rules

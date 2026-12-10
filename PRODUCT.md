@@ -17,7 +17,7 @@ Plain static HTML, CSS & vanilla JS (zero build step, deploy anywhere)
 
 ## Product Purpose
 
-orgsidian is a fast, native, GPU-drawn editor and organiser for plain `.org` files written in Rust on GPUI. The website's job is to introduce **"Org mode without Emacs"** with authentic proof (real app screenshots, Emacs 30.2 golden parity, measured performance, and plain-text file safety) and convert visitors into downloading the free Windows or Linux pre-release binary.
+Org Mode Zero is a fast, native, GPU-drawn editor and organiser for plain `.org` files written in Rust on GPUI. The website's job is to introduce **"Org mode without Emacs"** with authentic proof (real app screenshots, Emacs 30.2 golden parity, measured performance, and plain-text file safety) and convert visitors into downloading the free Windows or Linux pre-release binary.
 
 ## Positioning
 
@@ -27,7 +27,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 - Desktop knowledge work, long-form writing, project planning, and daily task management across local folders of `.org` files (`~/org` or any `--root <folder>`).
 - Coexists safely alongside Emacs (respects `.#` lock files, preserves CRLF/LF endings and UTF-8 BOM, detects external edits by hash before saving).
-- Free and open source (GPL-3.0-or-later); desktop binaries via GitHub Releases (`ezjones/orgsidian`) with `SHA256SUMS` verification.
+- Free and open source (GPL-3.0-or-later); desktop binaries via GitHub Releases (`ezjones/orgzero`) with `SHA256SUMS` verification.
 
 ## Capabilities and Constraints
 
@@ -41,9 +41,9 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 ## Brand Commitments
 
-- **Product name:** orgsidian
+- **Product name:** Org Mode Zero
 - **Site title / headline commitment:** "Org mode without Emacs" (user-pinned)
-- **Visual proof commitment:** Must feature real screenshots captured directly from the running orgsidian app (user-pinned)
+- **Visual proof commitment:** Must feature real screenshots captured directly from the running Org Mode Zero app (user-pinned)
 - **Aesthetic mandate:** Stylish and elegant (user-pinned)
 - **Bundled third-party attribution:** SIL OFL 1.1 fonts (Geist, iA Writer, IBM Plex Mono, EB Garamond, Atkinson Hyperlegible), Typst (Apache-2.0), doom-themes colours (MIT), nucleo-matcher (MPL-2.0), Lucide icons (ISC).
 
@@ -51,7 +51,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 - Real prebuilt desktop app binary (the release build of `en-app`) and demo Org corpus (`.worktrees/go-public/docs/demo/`) for capturing real screenshots (`website/screenshots/`).
 - Real release-build benchmarks in `docs/perf.md` (3.7 ms parse of 1.87 MB `.org` file; 0.9 ms caret/scroll frame on 3.5 MB journal; 34 ms cold index of 537 files; 2.4 ms full-text search across 18.7 MB corpus).
-- Public release channel: `https://github.com/ezjones/orgsidian/releases` with `SHA256SUMS`.
+- Public release channel: `https://github.com/ezjones/orgzero/releases` with `SHA256SUMS`.
 - **Absences (do not fabricate):** No user testimonials, press quotes, download counts, or signed macOS builds exist yet.
 
 ## Product Principles

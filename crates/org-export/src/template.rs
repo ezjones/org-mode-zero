@@ -387,7 +387,7 @@ pub fn user_template(
     // The version first: a newer manifest may mean anything by the other keys.
     let api = value("api")?;
     if api.as_integer() != Some(i64::from(API_VERSION)) {
-        return Err(format!("template.toml: api {api}: written for a newer orgsidian (this one reads api {API_VERSION})"));
+        return Err(format!("template.toml: api {api}: written for a newer Org Mode Zero (this one reads api {API_VERSION})"));
     }
     let label = text("label")?.trim();
     if label.is_empty() {

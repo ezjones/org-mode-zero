@@ -2,7 +2,7 @@
   'use strict';
 
   const RELEASE_CONFIG = {
-    repo: 'ezjones/orgsidian',
+    repo: 'ezjones/orgzero',
     version: '0.1.0',
     autoCheckLatest: true,
   };
@@ -10,12 +10,12 @@
   const HERO_THEMES = {
     light: {
       src: 'screenshots/editor-light.png',
-      alt: 'Real screenshot of orgsidian editing projects.org in Doom One Light with sidebar TODO filters, priorities, tags, and checklists',
+      alt: 'Real screenshot of Org Mode Zero editing projects.org in Doom One Light with sidebar TODO filters, priorities, tags, and checklists',
       caption: 'Real capture · <code>projects.org</code> in Doom One Light',
     },
     dark: {
       src: 'screenshots/editor-dark.png',
-      alt: 'Real screenshot of orgsidian editing projects.org in Doom Tokyo Night with sidebar TODO filters, priorities, tags, and checklists',
+      alt: 'Real screenshot of Org Mode Zero editing projects.org in Doom Tokyo Night with sidebar TODO filters, priorities, tags, and checklists',
       caption: 'Real capture · <code>projects.org</code> in Doom Tokyo Night',
     },
   };
@@ -27,8 +27,8 @@
       hasDark: true,
       light: 'screenshots/agenda-week-light.png',
       dark: 'screenshots/agenda-week-dark.png',
-      altLight: 'Real screenshot of orgsidian Week visual agenda in Doom One Light',
-      altDark: 'Real screenshot of orgsidian Week visual agenda in Doom Tokyo Night',
+      altLight: 'Real screenshot of Org Mode Zero Week visual agenda in Doom One Light',
+      altDark: 'Real screenshot of Org Mode Zero Week visual agenda in Doom Tokyo Night',
     },
     editor: {
       title: 'Outline Editor & Sidebar Filters',
@@ -36,22 +36,22 @@
       hasDark: true,
       light: 'screenshots/editor-light.png',
       dark: 'screenshots/editor-dark.png',
-      altLight: 'Real screenshot of orgsidian outline editor in Doom One Light',
-      altDark: 'Real screenshot of orgsidian outline editor in Doom Tokyo Night',
+      altLight: 'Real screenshot of Org Mode Zero outline editor in Doom One Light',
+      altDark: 'Real screenshot of Org Mode Zero outline editor in Doom Tokyo Night',
     },
     reader: {
       title: 'Live Reader & Typst Export',
       desc: 'Typeset preview of Field Notes on Slow Work rendered natively with embedded Typst. Switch templates or export straight to PDF, Word, EPUB, HTML, and Markdown.',
       hasDark: false,
       light: 'screenshots/reader-export.png',
-      altLight: 'Real screenshot of orgsidian live Typst Reader and PDF export preview',
+      altLight: 'Real screenshot of Org Mode Zero live Typst Reader and PDF export preview',
     },
     search: {
       title: 'Instant Fuzzy Search',
       desc: 'Full-text, heading, file, and tab search powered by nucleo-matcher with a live rendered preview pane beside every match.',
       hasDark: false,
       light: 'screenshots/search-light.png',
-      altLight: 'Real screenshot of orgsidian instant fuzzy search with live preview pane',
+      altLight: 'Real screenshot of Org Mode Zero instant fuzzy search with live preview pane',
     },
   };
 
@@ -61,9 +61,9 @@
   function buildReleaseUrls(version) {
     const tag = `v${version}`;
     const base = `https://github.com/${RELEASE_CONFIG.repo}/releases/download/${tag}`;
-    const winFile = `orgsidian-${version}-windows-x64.zip`;
-    const macFile = `orgsidian-${version}-macos-arm64.tar.gz`;
-    const linuxFile = `orgsidian-${version}-linux-x64.tar.gz`;
+    const winFile = `orgzero-${version}-windows-x64.zip`;
+    const macFile = `orgzero-${version}-macos-arm64.tar.gz`;
+    const linuxFile = `orgzero-${version}-linux-x64.tar.gz`;
     return {
       tag,
       winFile,
@@ -126,7 +126,7 @@
     }
 
     if (launchCmd && os === 'windows') {
-      launchCmd.innerHTML = '<code>orgsidian.exe --root C:\\Users\\you\\notes</code>';
+      launchCmd.innerHTML = '<code>orgzero.exe --root C:\\Users\\you\\notes</code>';
     }
 
     document.querySelectorAll('.dl-col[data-platform]').forEach((col) => {
@@ -210,6 +210,11 @@
   };
 
   const PANES_STEPS = {
+    play: {
+      src: 'screenshots/panes-drag.gif',
+      alt: 'Short clip: the tab journal.org is picked up and dragged to the right; a shaded frame covers the right half of the pane, and on release journal.org opens in its own pane there',
+      caption: 'Five seconds: pick up <code>journal.org</code>, drop it on the right',
+    },
     a: {
       src: 'screenshots/panes-drag.png',
       alt: 'Real screenshot: the tab journal.org is dragged over the right half of the editor; a shaded blue frame covers that half and a small journal.org tag follows the pointer',

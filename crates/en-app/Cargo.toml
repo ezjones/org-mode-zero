@@ -10,7 +10,7 @@ name = "en_app"
 path = "src/lib.rs"
 
 [[bin]]
-name = "orgsidian"
+name = "orgzero"
 path = "src/main.rs"
 
 [dependencies]

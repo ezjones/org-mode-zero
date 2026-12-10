@@ -1,5 +1,5 @@
 /* ==========================================================================
-   orgsidian — Org mode without Emacs
+   Org Mode Zero — same taste, zero Emacs
    ========================================================================== */
 
 /* --- Self-hosted SIL OFL 1.1 Fonts (matching the app's bundled typography) --- */
@@ -207,13 +207,13 @@ code, kbd, pre { font-family: var(--font-mono); }
 .btn-primary {
   background: var(--vermilion);
   color: #ffffff;
-  box-shadow: 0 8px 20px -10px rgba(192, 72, 43, 0.55);
+  box-shadow: 0 8px 20px -12px rgba(12, 12, 13, 0.45);
 }
 
 .btn-primary:hover {
   background: var(--vermilion-hover);
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px -10px rgba(167, 58, 32, 0.6);
+  box-shadow: 0 12px 24px -12px rgba(12, 12, 13, 0.5);
 }
 
 .btn-primary:active { transform: translateY(0); }
@@ -1470,3 +1470,137 @@ code, kbd, pre { font-family: var(--font-mono); }
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   Org Mode Zero: soda colours (black, red, silver) over the base sheet
+   ========================================================================== */
+:root {
+  --ground: #f1f1f2;
+  --ground-band: #e4e5e7;
+  --paper: #fafafa;
+
+  --ink: #0c0c0d;
+  --ink-secondary: #3d4146;
+  --ink-muted: #5d6268;
+
+  --rule: rgba(12, 12, 13, 0.14);
+  --rule-strong: rgba(12, 12, 13, 0.26);
+  --grid-hairline: rgba(12, 12, 13, 0.045);
+
+  --steel: #a30f20;
+  --steel-soft: rgba(227, 23, 45, 0.09);
+  --vermilion: #d5152a;
+  --vermilion-hover: #b10e20;
+
+  --soda-black: #000000;
+  --soda-red: #e3172d;
+  --soda-silver: #a9abae;
+  --soda-silver-text: #c9cbcf;
+}
+
+html { scrollbar-color: rgba(12, 12, 13, 0.3) var(--ground); }
+
+/* Header: black bar, silver text */
+.site-header {
+  background: rgba(0, 0, 0, 0.94);
+  border-bottom-color: #26272a;
+}
+.site-header .brand-wordmark { color: #ffffff; }
+.site-header .brand-meta { color: var(--soda-silver); border-left-color: #3a3b3f; }
+.site-header .site-nav a { color: var(--soda-silver-text); }
+.site-header .site-nav a:hover { color: #ffffff; }
+.site-header .site-nav .nav-cta { color: #ff5263; }
+.site-header .site-nav .nav-cta:hover { color: #ffffff; }
+
+/* Hero: the label's black, with the lettering and a silver ribbon */
+.hero {
+  background: var(--soda-black);
+  background-image: none;
+  position: relative;
+}
+.hero-grid { padding-bottom: 34px; }
+.hero-logo {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  margin: 0 0 18px -6px;
+}
+.hero-title {
+  color: #ffffff;
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+}
+.hero-lead { color: var(--soda-silver-text); }
+.hero-lead code { color: #ffffff; background: rgba(255, 255, 255, 0.14); }
+.hero .btn-primary { background: var(--soda-red); border-color: var(--soda-red); color: #ffffff; }
+.hero .btn-primary:hover { background: #ff2f45; border-color: #ff2f45; }
+.hero-secondary-link { color: var(--soda-silver-text); text-decoration-color: rgba(201, 203, 207, 0.45); }
+.hero-secondary-link:hover { color: #ffffff; text-decoration-color: #ffffff; }
+.hero-ledger { border-top-color: rgba(255, 255, 255, 0.2); }
+.hero-ledger dt { color: var(--soda-silver); }
+.hero-ledger dd { color: #ffffff; }
+.hero .plate-bar { color: var(--soda-silver-text); }
+.hero .plate-bar code { color: #ffffff; }
+.hero-wave { display: block; width: 100%; height: clamp(44px, 6.6vw, 96px); margin-bottom: -1px; }
+.hero-wave-ribbon { fill: var(--soda-silver); }
+.hero-wave-ground { fill: var(--paper); }
+.hero .spec-band { background: var(--paper); }
+
+/* Org Facts: the label on the back */
+.section--facts { background: var(--paper-pure); border-bottom: 1px solid var(--rule); }
+.facts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 64px;
+  align-items: center;
+}
+.facts-aside { margin: 22px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-muted); max-width: 52ch; }
+.facts-label {
+  border: 3px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  padding: 14px 18px 16px;
+  font-family: var(--font-display);
+}
+.facts-title { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; padding-bottom: 8px; border-bottom: 1px solid #000000; }
+.facts-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 5px 0;
+  border-top: 1px solid #000000;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.facts-row strong { font-weight: 700; }
+.facts-row > :last-child { white-space: nowrap; }
+.facts-row--plain { border-top: 0; }
+.facts-row--sub { padding-left: 18px; }
+.facts-row--rule-mid { border-top-width: 5px; }
+.facts-row--rule-thin { border-top-width: 3px; }
+.facts-bar { background: #000000; }
+.facts-bar--thick { height: 10px; }
+.facts-small { font-size: 12.5px; font-weight: 700; padding: 6px 0 4px; }
+.facts-ingredients { margin: 10px 0 0; font-family: var(--font-body); font-size: 13.5px; line-height: 1.45; }
+.facts-ingredients kbd { font-family: var(--font-mono); font-size: 0.92em; }
+.facts-foot { margin: 8px 0 0; font-family: var(--font-body); font-size: 12px; color: #3d4146; }
+.facts-foot a { color: inherit; }
+
+/* Download and footer: back to black */
+.site-footer { background: var(--soda-black); border-top: 6px solid var(--soda-silver); }
+.site-footer .footer-mark { color: #ffffff; }
+.site-footer .footer-legal { color: var(--soda-silver-text); }
+.site-footer .footer-nav a { color: var(--soda-silver-text); }
+.site-footer .footer-nav a:hover { color: #ffffff; }
+
+@media (max-width: 900px) {
+  .facts-grid { grid-template-columns: 1fr; gap: 36px; }
+  .facts-label { max-width: 440px; }
+}
+
+.hero .segmented { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); }
+.hero .seg-btn { color: var(--soda-silver-text); }
+.hero .seg-btn:hover { color: #ffffff; }
+.hero .seg-btn.is-active { background: #ffffff; color: #000000; }
+.hero .btn-primary, .hero .btn-primary:hover { box-shadow: none; }

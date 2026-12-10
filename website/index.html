@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Org mode without Emacs — orgsidian</title>
-  <meta name="description" content="Org mode without Emacs. orgsidian is a fast, native GPU-drawn editor and organiser for plain .org files, written in Rust on GPUI. Free download for Windows and Linux.">
-  <meta name="theme-color" content="#eef1ee">
-  <meta property="og:title" content="Org mode without Emacs — orgsidian">
+  <title>Org Mode Zero — same taste, zero Emacs</title>
+  <meta name="description" content="Same taste, zero Emacs. Org Mode Zero is Org mode without Emacs: a fast, native GPU-drawn editor and organiser for plain .org files, written in Rust on GPUI. Free download for Windows and Linux.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Org Mode Zero — same taste, zero Emacs">
   <meta property="og:description" content="Native GPU-drawn editor for plain .org files. Lossless outlines, visual agenda, instant fuzzy search, and Typst publishing. Free for Windows and Linux.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -21,17 +22,17 @@
   <!-- Top Bar -->
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="orgsidian — Org mode without Emacs">
+      <a class="brand" href="#top" aria-label="Org Mode Zero — same taste, zero Emacs">
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="56" height="56" rx="12" fill="#162028"/>
-          <g stroke="#eef1ee" stroke-width="4.2" stroke-linecap="round">
+          <rect x="4" y="4" width="56" height="56" rx="13" fill="#000000" stroke="#8e9196" stroke-width="2"/>
+          <g stroke="#e3172d" stroke-width="4.5" stroke-linecap="round">
             <line x1="32" y1="16" x2="32" y2="48"/>
             <line x1="18.14" y1="24" x2="45.86" y2="40"/>
             <line x1="45.86" y1="24" x2="18.14" y2="40"/>
           </g>
-          <circle cx="32" cy="32" r="4" fill="#c0482b"/>
+          <circle cx="32" cy="32" r="4.4" fill="#ffffff"/>
         </svg>
-        <span class="brand-wordmark">orgsidian</span>
+        <span class="brand-wordmark">Org Mode Zero</span>
         <span class="brand-meta" data-release-tag>v0.1.0</span>
       </a>
 
@@ -41,7 +42,7 @@
         <a href="#capabilities">Capabilities</a>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#safety">File Safety</a>
-        <a href="https://github.com/ezjones/orgsidian" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ezjones/orgzero" target="_blank" rel="noopener">GitHub</a>
         <a href="#download" class="nav-cta">Download</a>
       </nav>
     </div>
@@ -52,16 +53,17 @@
     <section id="top" class="hero">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-title">Org mode<br>without Emacs</h1>
+          <img class="hero-logo" src="brand/org-mode-zero.jpg" alt="Org Mode Zero" width="860" height="430" decoding="async">
+          <h1 class="hero-title">Same taste.<br>Zero Emacs.</h1>
 
           <p class="hero-lead">
-            A fast, GPU-drawn desktop editor and organiser for your plain <code>.org</code> files.
-            Written in Rust on GPUI with lossless outlines, visual agenda, instant fuzzy search,
-            and live Typst publishing — free for Windows and Linux.
+            Org mode without Emacs: all of the Org, none of the Emacs fat. A fast, GPU-drawn desktop editor
+            and organiser for your plain <code>.org</code> files, written in Rust on GPUI with lossless outlines,
+            visual agenda, instant fuzzy search, and live Typst publishing. Free for Windows and Linux.
           </p>
 
           <div class="hero-actions">
-            <a id="hero-primary-cta" class="btn-primary" href="https://github.com/ezjones/orgsidian/releases/download/v0.1.0/orgsidian-0.1.0-windows-x64.zip">
+            <a id="hero-primary-cta" class="btn-primary" href="https://github.com/ezjones/orgzero/releases/download/v0.1.0/orgzero-0.1.0-windows-x64.zip">
               <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -100,7 +102,7 @@
               <img
                 id="hero-screenshot"
                 src="screenshots/editor-light.png"
-                alt="Real screenshot of orgsidian editing projects.org in Doom One Light with sidebar TODO filters, priorities, tags, and checklists"
+                alt="Real screenshot of Org Mode Zero editing projects.org in Doom One Light with sidebar TODO filters, priorities, tags, and checklists"
                 width="2384"
                 height="1432"
                 decoding="async"
@@ -119,6 +121,11 @@
           </figcaption>
         </figure>
       </div>
+
+      <svg class="hero-wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hero-wave-ribbon" d="M0 34 C 380 104 930 84 1440 6 L1440 40 C 930 112 380 124 0 72 Z"/>
+        <path class="hero-wave-ground" d="M0 71 C 380 123 930 111 1440 39 L1440 96 L0 96 Z"/>
+      </svg>
 
       <!-- Ruled Four-Column Specification Band -->
       <div class="spec-band">
@@ -147,13 +154,13 @@
       </div>
     </section>
 
-    <!-- WHY ORGSIDIAN: EDITORIAL STATEMENT -->
+    <!-- WHY ORG MODE ZERO: EDITORIAL STATEMENT -->
     <section id="why" class="section section--manifesto">
       <div class="shell manifesto-grid">
         <div class="manifesto-lead">
-          <h2 class="manifesto-title">The power of Org mode without the difficulty or clunkiness of Emacs.</h2>
+          <h2 class="manifesto-title">All of the Org. None of the Emacs fat.</h2>
           <p class="section-lead">
-            Org mode is one of the best plain-text systems ever invented — nested outlines, real task states,
+            The original recipe, minus one ingredient. Org mode is one of the best plain-text systems ever invented — nested outlines, real task states,
             agendas, tables, and structured publishing in files you can still read fifty years from now.
             You shouldn't have to learn Lisp, debug an <code>init.el</code>, or put up with a sluggish interface just to use it.
           </p>
@@ -161,7 +168,7 @@
 
         <div class="manifesto-columns">
           <div class="manifesto-col">
-            <h3>What stays pure Org</h3>
+            <h3>What is in the can</h3>
             <ul>
               <li>Plain <code>.org</code> files on disk — no lock-in, no hidden database.</li>
               <li>Outlines, folding, narrowing, refiling, TODO logging, dates, priorities, and tables checked against Emacs 30.2.</li>
@@ -170,7 +177,7 @@
           </div>
 
           <div class="manifesto-col">
-            <h3>What disappears</h3>
+            <h3>What we left out</h3>
             <ul>
               <li>No Emacs installation, no package managers, and no fragile config files to maintain.</li>
               <li>No frame drops on multi-megabyte files — a scroll or caret frame takes about 1 ms of a 16 ms budget.</li>
@@ -181,12 +188,47 @@
       </div>
     </section>
 
+    <!-- ORG FACTS: THE LABEL ON THE BACK -->
+    <section id="facts" class="section section--facts">
+      <div class="shell facts-grid">
+        <div class="facts-copy">
+          <h2 class="section-title">Read the label</h2>
+          <p class="section-lead">
+            Every can of Org Mode Zero lists what is inside. No Emacs, no Lisp and no <code>init.el</code>:
+            nothing to configure before the first sip. The numbers are measured, not rounded for taste.
+          </p>
+          <p class="facts-aside">Serving suggestion: point it at your notes folder and press <kbd>Tab</kbd>. Please recycle your <code>init.el</code>.</p>
+        </div>
+
+        <div class="facts-label" role="group" aria-label="Org Facts label">
+          <div class="facts-title">Org Facts</div>
+          <div class="facts-row facts-row--plain"><span>Serving size</span><strong>1 folder of .org files</strong></div>
+          <div class="facts-bar facts-bar--thick"></div>
+          <div class="facts-small">Amount per serving</div>
+          <div class="facts-row facts-row--rule-mid"><strong>Emacs</strong><strong>0 g</strong></div>
+          <div class="facts-row facts-row--sub"><span>Emacs Lisp</span><strong>0 lines</strong></div>
+          <div class="facts-row facts-row--sub"><span>init.el</span><strong>0</strong></div>
+          <div class="facts-row"><strong>Database</strong><strong>0</strong></div>
+          <div class="facts-row facts-row--sub"><span>Import step</span><strong>0</strong></div>
+          <div class="facts-row"><strong>Bytes rewritten that you did not touch</strong><strong>0</strong></div>
+          <div class="facts-row facts-row--rule-mid"><strong>Plain .org files</strong><strong>100 %</strong></div>
+          <div class="facts-row facts-row--rule-thin"><span>Parse a 1.87 MB file</span><strong>3.7 ms</strong></div>
+          <div class="facts-row"><span>Scroll frame, 3.5 MB journal</span><strong>0.8–1.2 ms</strong></div>
+          <div class="facts-row"><span>Cold index, 537 files</span><strong>34 ms</strong></div>
+          <div class="facts-bar facts-bar--thick"></div>
+          <p class="facts-ingredients"><strong>INGREDIENTS:</strong> Rust, GPUI, your own .org files, Emacs key bindings (optional), Windows and macOS key bindings, ten Doom themes, GPL-3.0-or-later.</p>
+          <p class="facts-ingredients"><strong>CONTAINS NO: Emacs, Lisp, database.</strong> May contain traces of <kbd>C-c</kbd> <kbd>C-c</kbd>.</p>
+          <p class="facts-foot">Figures are release-build medians; the method is in <a href="#benchmarks">the benchmarks</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- REAL APP SCREENSHOTS GALLERY -->
     <section id="plates" class="section section--gallery">
       <div class="shell">
         <div class="gallery-head">
           <div>
-            <h2 class="section-title">Inside the app</h2>
+            <h2 class="section-title">Look inside the can</h2>
             <p class="section-lead">
               Every frame below is captured directly from the native GPUI binary — no mockups, no browser runtime.
               Click any screenshot to inspect it full size.
@@ -218,7 +260,7 @@
               <img
                 id="gallery-img"
                 src="screenshots/agenda-week-light.png"
-                alt="Real screenshot of orgsidian Week visual agenda showing overdue items and seven day columns"
+                alt="Real screenshot of Org Mode Zero Week visual agenda showing overdue items and seven day columns"
                 width="2384"
                 height="1432"
                 loading="lazy"
@@ -272,7 +314,7 @@
               <li><strong>One line, or the whole form.</strong> <kbd>Tab</kbd> opens the template's fields: target, tags, dates, TODO keyword, and priority.</li>
               <li><strong>Filed where the template says.</strong> Or pick any file or heading as the target first. <kbd>Alt+T</kbd> switches template.</li>
               <li><strong>Nothing is lost.</strong> <kbd>Esc</kbd> hides the window and keeps your draft. A filed note can be opened or undone from the confirmation.</li>
-              <li>orgsidian has to be running. The key is a setting; a system-wide key is not available on Wayland, where capture stays inside the app (<kbd>C-c c</kbd>).</li>
+              <li>Org Mode Zero has to be running. The key is a setting; a system-wide key is not available on Wayland, where capture stays inside the app (<kbd>C-c c</kbd>).</li>
             </ul>
           </div>
 
@@ -371,13 +413,14 @@
               <span class="tick tick--bl" aria-hidden="true"></span>
               <span class="tick tick--br" aria-hidden="true"></span>
               <div class="plate-media">
-                <img id="panes-screenshot" src="screenshots/panes-drag.png" alt="Real screenshot: the tab journal.org is dragged over the right half of the editor; a shaded blue frame covers that half and a small journal.org tag follows the pointer" width="2384" height="1432" loading="lazy" decoding="async" data-zoomable>
+                <img id="panes-screenshot" src="screenshots/panes-drag.gif" alt="Short clip: the tab journal.org is picked up and dragged to the right; a shaded frame covers the right half of the pane, and on release journal.org opens in its own pane there" width="900" height="541" loading="lazy" decoding="async" data-zoomable>
               </div>
             </div>
             <figcaption class="plate-bar">
-              <span id="panes-caption">Dragging <code>journal.org</code>: the frame marks the right half</span>
+              <span id="panes-caption">Five seconds: pick up <code>journal.org</code>, drop it on the right</span>
               <div class="segmented" role="group" aria-label="Switch pane screenshot">
-                <button type="button" class="seg-btn is-active" data-panes-step="a" aria-pressed="true">While dragging</button>
+                <button type="button" class="seg-btn is-active" data-panes-step="play" aria-pressed="true">Watch</button>
+                <button type="button" class="seg-btn" data-panes-step="a" aria-pressed="false">While dragging</button>
                 <button type="button" class="seg-btn" data-panes-step="b" aria-pressed="false">After the drop</button>
               </div>
             </figcaption>
@@ -446,10 +489,10 @@
     <section id="parity" class="section">
       <div class="shell">
         <div class="split-intro">
-          <h2 class="section-title">The Org you already know, checked against Emacs</h2>
+          <h2 class="section-title">Same taste: the Org you already know, checked against Emacs</h2>
           <p class="section-lead">
             Org's own behaviour is the specification. More than 600 before-and-after cases are produced by running Emacs 30.2,
-            and orgsidian has to give the same text for each one. The commands keep Org's names and, in the Emacs preset, Org's keys.
+            and Org Mode Zero has to give the same text for each one. The commands keep Org's names and, in the Emacs preset, Org's keys.
           </p>
         </div>
 
@@ -528,7 +571,7 @@
           </table>
         </div>
         <p class="parity-note">
-          Where orgsidian differs from Org on purpose, the difference is listed in the test suite with its reason.
+          Where Org Mode Zero differs from Org on purpose, the difference is listed in the test suite with its reason.
           Not in <span data-release-tag>v0.1.0</span>: clocking, archiving, sorting, column view and running source blocks. Links and blocks never execute anything.
         </p>
       </div>
@@ -540,7 +583,7 @@
         <div class="split-intro">
           <h2 class="section-title">Familiar if you come from Emacs</h2>
           <p class="section-lead">
-            <kbd>M-x</kbd> opens a minibuffer with every command under the name Emacs gives it, its key beside it.
+            Zero Emacs does not mean zero Emacs keys. <kbd>M-x</kbd> opens a minibuffer with every command under the name Emacs gives it, its key beside it.
             Type <code>org-</code> and the list is the one you expect.
           </p>
         </div>
@@ -569,7 +612,7 @@
           </div>
           <div>
             <h3>Keep Emacs open beside it</h3>
-            <p>orgsidian respects Emacs <code>.#</code> lock files and notices edits made elsewhere before it saves, so both can work on the same folder.</p>
+            <p>Org Mode Zero respects Emacs <code>.#</code> lock files and notices edits made elsewhere before it saves, so both can work on the same folder.</p>
           </div>
         </div>
       </div>
@@ -691,7 +734,7 @@
       <div class="shell dual-ledger">
         <!-- Benchmarks -->
         <div>
-          <h2 class="section-title">Measured performance</h2>
+          <h2 class="section-title">Refreshingly fast, and measured</h2>
           <p class="section-lead">
             Styling and inline parsing run only for drawn viewport rows. Every figure below is a release-build median, measured on a real 537-file Org folder and a generated 3.5 MB journal.
           </p>
@@ -750,9 +793,9 @@
 
         <!-- File Safety -->
         <div id="safety">
-          <h2 class="section-title">Your files stay untouched</h2>
+          <h2 class="section-title">Nothing artificial: your files stay untouched</h2>
           <p class="section-lead">
-            orgsidian never re-emits an <code>.org</code> file from a syntax tree. Every edit is applied as a minimal byte splice through one isolated storage crate.
+            Org Mode Zero never re-emits an <code>.org</code> file from a syntax tree. Every edit is applied as a minimal byte splice through one isolated storage crate.
           </p>
 
           <ol class="safety-steps">
@@ -790,15 +833,17 @@
       <div class="shell">
         <div class="download-head">
           <div>
-            <h2 class="section-title">Download orgsidian <span class="ver-accent" data-release-tag>v0.1.0</span></h2>
+            <h2 class="section-title">Crack one open: Org Mode Zero <span class="ver-accent" data-release-tag>v0.1.0</span></h2>
             <p class="section-lead">
-              Free desktop binaries for personal and everyday use. The source is
-              <a class="inline-link" href="https://github.com/ezjones/orgsidian" target="_blank" rel="noopener">on GitHub</a> under GPL-3.0-or-later.
-              Each archive ships both <code>orgsidian</code> and <code>orgsidian-cli</code> with bundled third-party licences.
+              Free desktop binaries for personal and everyday use. No deposit, no refill.
+              An unsigned macOS build for Apple silicon, never yet run on a real Mac, is on the
+              <a class="inline-link" href="https://github.com/ezjones/orgzero/releases" target="_blank" rel="noopener">release page</a>. The source is
+              <a class="inline-link" href="https://github.com/ezjones/orgzero" target="_blank" rel="noopener">on GitHub</a> under GPL-3.0-or-later.
+              Each archive ships both <code>orgzero</code> and <code>orgzero-cli</code> with bundled third-party licences.
             </p>
           </div>
           <p class="prerelease-note" role="note">
-            <strong>Pre-release notice:</strong> orgsidian is an early preview build. Back up your Org folder before pointing it at your main notes.
+            <strong>Pre-release notice:</strong> Org Mode Zero is an early preview build. Back up your Org folder before pointing it at your main notes.
           </p>
         </div>
 
@@ -813,15 +858,15 @@
               <span class="os-tag" hidden>Detected OS</span>
             </div>
 
-            <a class="btn-primary btn-full" data-dl-windows href="https://github.com/ezjones/orgsidian/releases/download/v0.1.0/orgsidian-0.1.0-windows-x64.zip">
+            <a class="btn-primary btn-full" data-dl-windows href="https://github.com/ezjones/orgzero/releases/download/v0.1.0/orgzero-0.1.0-windows-x64.zip">
               <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span data-dl-windows-name>orgsidian-0.1.0-windows-x64.zip</span>
+              <span data-dl-windows-name>orgzero-0.1.0-windows-x64.zip</span>
             </a>
 
             <ul class="dl-details">
-              <li>Unzip and launch <code>orgsidian.exe</code> — no installer required.</li>
+              <li>Unzip and launch <code>orgzero.exe</code> — no installer required.</li>
               <li>Not code-signed yet; if SmartScreen warns, choose <em>More info › Run anyway</em>.</li>
               <li>Open notes via <strong>File › Open Folder…</strong> or <code>--root &lt;folder&gt;</code>.</li>
             </ul>
@@ -837,15 +882,15 @@
               <span class="os-tag" hidden>Detected OS</span>
             </div>
 
-            <a class="btn-primary btn-full" data-dl-linux href="https://github.com/ezjones/orgsidian/releases/download/v0.1.0/orgsidian-0.1.0-linux-x64.tar.gz">
+            <a class="btn-primary btn-full" data-dl-linux href="https://github.com/ezjones/orgzero/releases/download/v0.1.0/orgzero-0.1.0-linux-x64.tar.gz">
               <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span data-dl-linux-name>orgsidian-0.1.0-linux-x64.tar.gz</span>
+              <span data-dl-linux-name>orgzero-0.1.0-linux-x64.tar.gz</span>
             </a>
 
             <ul class="dl-details">
-              <li>Unpack and run <code>./orgsidian</code> from the extracted directory.</li>
+              <li>Unpack and run <code>./orgzero</code> from the extracted directory.</li>
               <li>Built on Fedora 43: requires <strong>glibc 2.42+</strong>, <strong>Vulkan</strong>, and Wayland or X11.</li>
               <li>Defaults to <code>~/org</code> or any path passed to <code>--root &lt;folder&gt;</code>. The system-wide capture key needs X11.</li>
             </ul>
@@ -861,7 +906,7 @@
               <span class="os-tag" hidden>Detected OS</span>
             </div>
 
-            <a class="btn-primary btn-full" data-dl-macos hidden href="https://github.com/ezjones/orgsidian/releases">
+            <a class="btn-primary btn-full" data-dl-macos hidden href="https://github.com/ezjones/orgzero/releases">
               <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -871,7 +916,7 @@
             <ul class="dl-details">
               <li data-mac-missing>This release is built for Windows and Linux only.</li>
               <li>The app already has a macOS key preset; a Mac build is not made or tested yet.</li>
-              <li>Watch <a href="https://github.com/ezjones/orgsidian/releases" target="_blank" rel="noopener">the releases page</a> for one.</li>
+              <li>Watch <a href="https://github.com/ezjones/orgzero/releases" target="_blank" rel="noopener">the releases page</a> for one.</li>
             </ul>
           </article>
         </div>
@@ -881,7 +926,7 @@
           <div class="colophon-block">
             <div class="colophon-head">
               <h3>Verify checksums</h3>
-              <a class="inline-link" data-dl-sums href="https://github.com/ezjones/orgsidian/releases/download/v0.1.0/SHA256SUMS">
+              <a class="inline-link" data-dl-sums href="https://github.com/ezjones/orgzero/releases/download/v0.1.0/SHA256SUMS">
                 Download SHA256SUMS
               </a>
             </div>
@@ -891,7 +936,7 @@
             </div>
             <p class="colophon-note">
               Published alongside every release on
-              <a href="https://github.com/ezjones/orgsidian/releases" target="_blank" rel="noopener">github.com/ezjones/orgsidian</a>.
+              <a href="https://github.com/ezjones/orgzero/releases" target="_blank" rel="noopener">github.com/ezjones/orgzero</a>.
             </p>
           </div>
 
@@ -901,11 +946,11 @@
               <span class="colophon-sub">Optional CLI flag</span>
             </div>
             <div class="cmd-row">
-              <pre id="cmd-launch"><code>./orgsidian --root ~/notes</code></pre>
+              <pre id="cmd-launch"><code>./orgzero --root ~/notes</code></pre>
               <button type="button" class="copy-btn" data-copy="cmd-launch">Copy</button>
             </div>
             <p class="colophon-note">
-              Without <code>--root</code>, orgsidian opens <code>~/org</code> or your last chosen folder.
+              Without <code>--root</code>, Org Mode Zero opens <code>~/org</code> or your last chosen folder.
             </p>
           </div>
         </div>
@@ -916,17 +961,21 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <div class="footer-col">
-        <div class="footer-mark">orgsidian — Org mode without Emacs</div>
+        <div class="footer-mark">Org Mode Zero — same taste, zero Emacs</div>
         <p class="footer-legal">
           Free and open source (GPL-3.0-or-later), written in Rust on GPUI.
           Third-party licences ship in every release archive: Geist, iA Writer, IBM Plex Mono, EB Garamond &amp; Atkinson Hyperlegible (SIL OFL 1.1),
           Typst (Apache-2.0), doom-themes palettes (MIT), nucleo-matcher (MPL-2.0), Lucide icons (ISC).
         </p>
+        <p class="footer-legal">
+          The name and the label are a parody. Org Mode Zero is not affiliated with or endorsed by The Coca-Cola Company,
+          the GNU Project or the maintainers of Org mode.
+        </p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="https://github.com/ezjones/orgsidian" target="_blank" rel="noopener">Source on GitHub</a>
-        <a href="https://github.com/ezjones/orgsidian/releases" target="_blank" rel="noopener">All Releases</a>
-        <a data-dl-sums href="https://github.com/ezjones/orgsidian/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>
+        <a href="https://github.com/ezjones/orgzero" target="_blank" rel="noopener">Source on GitHub</a>
+        <a href="https://github.com/ezjones/orgzero/releases" target="_blank" rel="noopener">All Releases</a>
+        <a data-dl-sums href="https://github.com/ezjones/orgzero/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>
         <a href="#plates">Screenshots</a>
         <a href="#safety">File Safety</a>
       </nav>

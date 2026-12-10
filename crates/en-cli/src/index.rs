@@ -29,7 +29,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     } else {
         let d = match cache_dir {
             Some(d) => d,
-            None => dirs::data_local_dir().ok_or("no app data dir; pass --cache-dir or --no-cache")?.join("orgsidian"),
+            None => dirs::data_local_dir().ok_or("no app data dir; pass --cache-dir or --no-cache")?.join("orgzero"),
         };
         check_cache_dir(&d, &root)?;
         Some(d)

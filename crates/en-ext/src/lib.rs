@@ -337,7 +337,7 @@ static COMMANDS: &[Command] = &[
     c("app::menu_go", "app-menu-go", "Open the Go menu", false, Always, None),
     c("app::menu_help", "app-menu-help", "Open the Help menu", false, Always, None),
     c("app::describe_bindings", "describe-bindings", "Show all keyboard shortcuts", true, Always, mp(M::Help, 10, "Keyboard Shortcuts", false, K::None)),
-    c("app::about", "about", "About orgsidian", true, Always, mp(M::Help, 20, "About", false, K::None)),
+    c("app::about", "about", "About Org Mode Zero", true, Always, mp(M::Help, 20, "About", false, K::None)),
     c("app::clear_filter", "clear-filter", "Clear the sidebar filter", false, Always, None),
     // Panes (plan 10)
     c("pane::split_below", "split-window-below", "Split the pane, with the new one below", true, Always, mp(M::View, 50, "Split Below", true, K::None)),

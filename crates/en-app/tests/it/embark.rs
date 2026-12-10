@@ -138,7 +138,7 @@ fn ctrl_dot_lists_and_runs(cx: &mut TestAppContext) {
     fx.park(cx);
     assert!(fx.ws.read_with(cx, |w, _| w.minibuffer().is_none()), "the minibuffer closed");
     let echo = fx.echo(cx).expect("echo");
-    assert!(echo.starts_with("orgsidian "), "{echo}");
+    assert!(echo.starts_with("Org Mode Zero "), "{echo}");
 }
 
 #[gpui_kit::test]

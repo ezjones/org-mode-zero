@@ -1,6 +1,6 @@
 # Third-party licences
 
-orgsidian is GPL-3.0-or-later (`LICENSE`). Every dependency must be GPL-3-compatible. Checked with
+Org Mode Zero is GPL-3.0-or-later (`LICENSE`). Every dependency must be GPL-3-compatible. Checked with
 `cargo metadata --locked` over the whole lockfile (all targets, Windows and macOS dependencies
 included): 0 crates are incompatible.
 
