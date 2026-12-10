@@ -1,0 +1,31 @@
+# Builds the macOS (Apple Silicon) binaries by hand: there is no Mac to build on. The result is untested.
+name: macos-build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: build
+        # The home folder is remapped so the binaries name no build-machine path.
+        run: RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/src" cargo build --release -p en-app -p en-cli
+      - name: pack
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
+          d="orgsidian-$v-macos-arm64"
+          mkdir -p "dist/$d/licenses"
+          cp target/release/orgsidian target/release/orgsidian-cli "dist/$d/"
+          strip "dist/$d/orgsidian" "dist/$d/orgsidian-cli"
+          cp crates/en-app/licenses/* "dist/$d/licenses/"
+          if grep -a -q -F -e "/Users/runner/" "dist/$d/orgsidian"; then echo "a build-machine path is in the binary"; exit 1; fi
+          tar -C dist -czf "dist/$d.tar.gz" "$d"
+          shasum -a 256 "dist/$d.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: dist/*.tar.gz
