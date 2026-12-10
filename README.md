@@ -1,16 +1,110 @@
 # orgsidian
 
-A fast, GPU-drawn editor and organiser for Org-mode files, written in Rust on
-[GPUI](https://www.gpui.rs). It works on your plain `.org` files and doesn't need Emacs. Use it with
-Emacs keys or with Windows or macOS keys.
+**Org mode without Emacs.** A fast, GPU-drawn editor and organiser for plain `.org` files, written in Rust
+on [GPUI](https://www.gpui.rs). It works on the files you already have and doesn't need Emacs. Use it
+with Emacs keys or with Windows or macOS keys.
 
-<!-- SCREENSHOT: hero, the editor with the sidebar, an outline with folds and a TODO heading -->
+**[Website](https://ezjones.github.io/orgsidian/)** · **[Downloads](https://github.com/ezjones/orgsidian/releases)** ·
+[Build from source](#build-from-source)
 
-Video: coming soon.
+![The editor: the folder sidebar on the left, an Org outline with TODO headings on the right](website/screenshots/editor-light.png)
 
 > **Pre-release.** orgsidian is young. Back up your notes before you point it at them.
 
-## Why
+## Screenshots
+
+| | |
+|---|---|
+| ![The week agenda: a card per day, with deadlines and overdue items](website/screenshots/agenda-week-light.png) | ![The reader: the exported document beside its source](website/screenshots/reader-export.png) |
+| ![The editor in a dark theme](website/screenshots/editor-dark.png) | ![Search across the folder](website/screenshots/search-light.png) |
+
+## Capture from anywhere
+
+Press `Ctrl+Alt+Space` in any app and a small capture window opens on top of what you are doing. Type the
+thought, press `Enter`, and it is filed in your Org folder. The main window stays where it is.
+
+![Quick capture: the whole window is one line](website/screenshots/quick-capture-line.png)
+
+- **One line, or the whole form.** `Tab` opens the template's fields: target, tags, dates, TODO keyword
+  and priority.
+- **Filed where the template says.** Or pick any file or heading as the target first. `Alt+T` switches
+  template.
+- **Nothing is lost.** `Esc` hides the window and keeps your draft. A filed note can be opened or undone
+  from the confirmation.
+
+orgsidian has to be running. The key is a setting; a system-wide key is not available on Wayland, where
+capture stays inside the app (`C-c c`).
+
+## Refile by dragging in the sidebar
+
+The sidebar holds the outline of every file. Drag a heading onto another heading and it is filed under
+it; the text moves in the open buffer at once, cut from the old place and written at the new one.
+
+| While dragging | After the drop |
+|---|---|
+| ![Dragging a heading onto another in the sidebar](website/screenshots/sidebar-drag.png) | ![The heading filed under its new parent, in the sidebar and in the text](website/screenshots/sidebar-after.png) |
+
+- **Three kinds of drop.** On a heading to file under it, between two headings to reorder, or on a file to
+  put it at that file's top.
+- **Across files, never lost.** The subtree is written to the target file before it is removed from the
+  source.
+- **One undo step.** A move is a single step in the buffer; a subtree keeps its fold state.
+- **Refused, not guessed.** A file with an Emacs lock or an unresolved conflict is not touched. By
+  keyboard, `C-c C-w` refiles the heading at point.
+
+## The Org you already know, checked against Emacs
+
+Org's own behaviour is the specification. More than 600 before-and-after cases are produced by running
+Emacs 30.2, and orgsidian has to give the same text for each one. The commands keep Org's names and, in
+the Emacs preset, Org's keys.
+
+| What | Org command | Emacs preset | Emacs 30.2 cases |
+|---|---|---|---:|
+| Outline editing and refile | `org-do-promote` · `org-move-subtree-up` · `org-refile` | `M-←/→` `M-↑/↓` `C-c C-w` | 30 |
+| TODO states and state-change logging | `org-todo` | `C-c C-t` | 26 |
+| Repeating tasks (`+1w`, `.+1d`, `++1m`) | `org-todo` on a repeater | same keys | 54 |
+| Scheduling, deadlines and timestamps | `org-schedule` · `org-deadline` · `org-timestamp` | `C-c C-s` `C-c C-d` `C-c .` | 163 |
+| Lists, checkboxes and cookies | `org-ctrl-c-ctrl-c` · `org-toggle-checkbox` | `C-c C-c` | 66 |
+| Tables | `org-table-create-or-convert-from-region` | `TAB` <code>C-c &#124;</code> | 143 |
+| Properties and drawers | property drawers, file keywords | same keys | 53 |
+| Capture templates | `org-capture` | `C-c c` | 65 |
+| Agenda: day, week, month, TODO list, match | `org-agenda` · `org-todo-list` · `org-tags-view` | `C-c a` | 28 |
+| Export structure | `org-export-preview` | `C-c C-e` | 16 |
+
+Where orgsidian differs from Org on purpose, the difference is listed in the test suite with its reason.
+Not in v0.1.0: clocking, archiving, sorting, column view and running source blocks. Links and blocks
+never execute anything. A fuller table is [below](#compared-with-org-mode-in-emacs).
+
+## Familiar if you come from Emacs
+
+`M-x` opens a minibuffer with every command under the name Emacs gives it, its key beside it. Type `org-`
+and the list is the one you expect.
+
+![M-x in the Emacs preset: commands under their Emacs names, each with its key](website/screenshots/mx-commands.png)
+
+- **The keys in your fingers.** `C-x C-f` `C-x b` `C-x C-s` `C-s` `C-g`, the kill ring with `C-w` `M-w`
+  `C-y` `M-y`, and windows with `C-x 2` `C-x 3` `C-x o` `C-x 0` `C-x 1`.
+- **Buffers behave like buffers.** One file in two panes is one buffer with two views. Each view has its
+  own point, mark, folds and narrowing; undo belongs to the buffer.
+- **Keep Emacs open beside it.** orgsidian respects Emacs `.#` lock files and notices edits made elsewhere
+  before it saves, so both can work on the same folder.
+
+## Measured performance
+
+Styling and inline parsing run only for the rows on screen. Every figure is a release-build median,
+measured on a real 537-file Org folder and a generated 3.5 MB journal (method and machine in
+[`docs/perf.md`](docs/perf.md)).
+
+| Operation | Corpus | Measured | Budget |
+|---|---|---:|---:|
+| Parse an `.org` file | 1.87 MB single file | 3.7 ms | < 20 ms |
+| Scroll and caret frame | 3.50 MB journal | 0.8–1.2 ms | < 16 ms |
+| Global fold cycle | 3.50 MB journal | 5.4 ms | < 50 ms |
+| Cold folder index | 537 files · 20 MB | 34 ms | < 2,000 ms |
+| Warm folder index | 537 files · cached | 16–20 ms | < 2,000 ms |
+| Text search, per query | 537 files · 18.7 MB | 2.4–21 ms | < 50 ms |
+
+## Your files stay untouched
 
 Your `.org` files are the truth. orgsidian never rewrites your text from a model of it.
 
@@ -20,13 +114,18 @@ Your `.org` files are the truth. orgsidian never rewrites your text from a model
   folder, and they can be deleted at any time.
 - You can edit the same files in Emacs, a phone app or `git` and nothing needs to be converted back.
 
-It is also meant to be quick. A folder of hundreds of files opens from a cache in well under a second,
-and typing in a 3.5 MB file stays inside a 16 ms frame (see `docs/perf.md`).
+- A save goes to a temporary file, is flushed to disk and then renamed over the target, so a partial write
+  cannot happen. A change made elsewhere is caught by hash before the save, and an Emacs `.#` lock is
+  respected.
+- Line endings and a BOM are kept as they are. A file that is not UTF-8 opens read-only and is never saved.
+
+More in [Safety](#safety).
 
 ## Install
 
 Download a build from the
-[releases page](https://github.com/ezjones/orgsidian/releases).
+[releases page](https://github.com/ezjones/orgsidian/releases). No release is published yet (v0.1.0 is being
+prepared); until then, build from source as below.
 
 - **Windows 10/11 (x64):** unzip `orgsidian-<version>-windows-x64.zip` and run `orgsidian.exe`. The
   build isn't signed, so SmartScreen will warn: choose *More info*, then *Run anyway*.
@@ -58,8 +157,7 @@ orgsidian --root ~/notes
 ```
 
 The default folder is `org` in your home folder. The `root` setting in `settings.json` (see
-[Settings](#settings-and-app-data)) changes it. The sidebar lists the folder as a tree, or as a library
-of cards with a title, an excerpt and tags. Open a file and press `Tab` on a heading to fold it.
+[Settings](#settings-and-app-data)) changes it. The sidebar lists the folder as a tree. Open a file and press `Tab` on a heading to fold it.
 
 Pick the key preset on the Settings page: Emacs, Windows or macOS.
 
@@ -111,6 +209,7 @@ format, `c` contents, `o` jump to source, `+` / `-` zoom, `w` fit width, `p` fit
   file.
 - Promote, demote and move headings and whole subtrees by key, or by dragging in the sidebar or between
   panes. Refile to any heading in any file.
+
 - A move keeps line endings and the BOM, and never loses the subtree: when it crosses files, it is on
   disk in the target before it leaves the source.
 
@@ -121,8 +220,11 @@ format, `c` contents, `o` jump to source, `+` / `-` zoom, `w` fit width, `p` fit
 - Checked against Emacs 30.2 and Org 9.7 on a set of golden cases.
 
 ### Agenda and capture
-- Day, week and month agenda, a global TODO list and a tags/property/TODO query view.
+- Day, week and month agenda drawn as a dashboard (schedule, deadlines, habits, progress), a global TODO
+  list and a tags/property/TODO query view.
 - Capture templates with a draft that survives a crash, and refile from the capture panel.
+- Quick capture from any app with `Ctrl+Alt+Space`: a small window takes one line or a whole template and
+  files it. On Linux the system-wide key needs X11.
 
 ### Finding things
 - Fuzzy search over headings, file names and the text of every file, an `M-x` command palette with
@@ -136,19 +238,16 @@ format, `c` contents, `o` jump to source, `+` / `-` zoom, `w` fit width, `p` fit
 
 ### Reader and export
 - A live preview of the exported document, beside the source.
-- Templates: Document, Article, Novel, Standard manuscript, Plain manuscript, Report, Resume, Cover
-  letter, Letter, Ebook, and your own (`docs/user/templates.md`).
+- Twelve built-in templates: Document, Article, Report, Novel, Story, Standard manuscript, Plain
+  manuscript, Resume (classic and modern), Cover letter, Letter and Ebook, plus your own
+  (`docs/user/templates.md`).
 - Export to PDF (Typst, built in), Word, EPUB, HTML and Markdown. See `docs/user/export.md`.
 
 ### Look and feel
-- Doom themes (One, One Light, Molokai, Vibrant, Nord, Gruvbox, Dracula, Solarized, Tokyo Night) and the
-  Shine theme, following the system dark/light setting if you want.
+- Ten Doom themes (One, One Light, Molokai, Vibrant, Nord, Gruvbox, Dracula, Solarized Dark, Solarized
+  Light, Tokyo Night), following the system dark/light setting if you want.
 - Writing stats with word goals, zen mode and a properties panel.
 - Motion that is paint only: it can be set to `system`, `full`, `reduced` or `off`.
-
-<!-- SCREENSHOT: agenda -->
-<!-- SCREENSHOT: reader beside the source with a template chosen -->
-<!-- SCREENSHOT: split panes with the sidebar card view -->
 
 ## Compared with Org mode in Emacs
 
@@ -177,7 +276,7 @@ doesn't run Emacs Lisp, and it doesn't aim to cover all of Org. **Yes** means it
 | Search | Yes | Fuzzy headings, files and full text across the folder, find in file; no sparse trees |
 | File index | Yes | Folder index with a cache and IDs, link following by `id:`, file move with link listing |
 | Panes | Yes | Splits like Emacs windows, one buffer shared by views |
-| Themes | Yes | Doom set and Shine, light and dark |
+| Themes | Yes | Ten Doom themes, light and dark |
 | Motion | Yes | Fold, move and pane effects; reduced and off modes |
 | Startup speed and big files | Yes | Cached index; typing in a 3.5 MB file measured inside one frame (`docs/perf.md`) |
 | Inline images, saved query views and boards | Planned | On unmerged branches; not in any release |

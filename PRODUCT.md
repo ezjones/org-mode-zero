@@ -27,7 +27,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 - Desktop knowledge work, long-form writing, project planning, and daily task management across local folders of `.org` files (`~/org` or any `--root <folder>`).
 - Coexists safely alongside Emacs (respects `.#` lock files, preserves CRLF/LF endings and UTF-8 BOM, detects external edits by hash before saving).
-- Offered as free, closed-source desktop binaries via public GitHub Releases (`ezjones/orgsidian-releases`) with `SHA256SUMS` verification.
+- Free and open source (GPL-3.0-or-later); desktop binaries via GitHub Releases (`ezjones/orgsidian`) with `SHA256SUMS` verification.
 
 ## Capabilities and Constraints
 
@@ -37,7 +37,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 - **Writing & themes:** writing stats with word goals, zen mode, 10 bundled Doom themes, reduced/disabled motion option, bundled iA Writer & Geist fonts.
 - **Reader & export:** live preview of exported documents with 10 built-in templates (Document, Article, Novel, Standard & Plain Manuscript, Report, Resume, Cover Letter, Letter, Ebook); exports to PDF (Typst), Word (DOCX), EPUB, HTML, and Markdown.
 - **Key presets:** Emacs, Windows, and macOS presets from one unified command registry.
-- **Distribution constraints:** Free to use, closed source. Currently pre-release (`v0.1.0`) for **Windows 10/11 (x64)** (unsigned portable zip; SmartScreen warns *More info › Run anyway*), **macOS (Apple Silicon arm64)** (native Metal build; unnotarised pre-release), and **Linux (x64)** (tar.gz built on Fedora 43; requires glibc 2.42+, Vulkan, Wayland or X11). Pre-release warning: users should back up their notes first.
+- **Distribution constraints:** Free to use, open source (GPL-3.0-or-later). Currently pre-release (`v0.1.0`) for **Windows 10/11 (x64)** (unsigned portable zip; SmartScreen warns *More info › Run anyway*), **macOS (Apple Silicon arm64)** (native Metal build; unnotarised pre-release), and **Linux (x64)** (tar.gz built on Fedora 43; requires glibc 2.42+, Vulkan, Wayland or X11). Pre-release warning: users should back up their notes first.
 
 ## Brand Commitments
 
@@ -51,7 +51,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 - Real prebuilt desktop app binary (the release build of `en-app`) and demo Org corpus (`.worktrees/go-public/docs/demo/`) for capturing real screenshots (`website/screenshots/`).
 - Real release-build benchmarks in `docs/perf.md` (3.7 ms parse of 1.87 MB `.org` file; 0.9 ms caret/scroll frame on 3.5 MB journal; 34 ms cold index of 537 files; 2.4 ms full-text search across 18.7 MB corpus).
-- Public release channel: `https://github.com/ezjones/orgsidian-releases/releases` with `SHA256SUMS`.
+- Public release channel: `https://github.com/ezjones/orgsidian/releases` with `SHA256SUMS`.
 - **Absences (do not fabricate):** No user testimonials, press quotes, download counts, or signed macOS builds exist yet.
 
 ## Product Principles
@@ -59,4 +59,4 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 - **Plain text stays sovereign:** never rewrite untouched bytes or lock notes inside a proprietary database.
 - **Real Org-mode, zero friction:** Emacs 30.2 accuracy without Emacs installation or dotfiles.
 - **Native speed as a given:** viewport-proportional GPUI rendering that stays well under a 16 ms frame budget.
-- **Honest pre-release trust:** state closed-source freeware terms, unsigned Windows warnings, Linux glibc/Vulkan requirements, and backup advice plainly.
+- **Honest pre-release trust:** state the GPL-3.0-or-later licence, unsigned Windows warnings, Linux glibc/Vulkan requirements, and backup advice plainly.

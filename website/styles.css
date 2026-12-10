@@ -1439,8 +1439,8 @@ code, kbd, pre { font-family: var(--font-mono); }
 }
 
 @media (max-width: 900px) {
-  .site-nav { gap: 18px; }
-  .site-nav a { font-size: 13.5px; }
+  .site-nav { gap: 13px; }
+  .site-nav a { font-size: 13px; }
 }
 
 @media (max-width: 720px) {

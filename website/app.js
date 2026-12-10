@@ -2,7 +2,7 @@
   'use strict';
 
   const RELEASE_CONFIG = {
-    repo: 'ezjones/orgsidian-releases',
+    repo: 'ezjones/orgsidian',
     version: '0.1.0',
     autoCheckLatest: true,
   };
