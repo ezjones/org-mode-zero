@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Org mode without Emacs — orgsidian</title>
+  <meta name="description" content="Org mode without Emacs. orgsidian is a fast, native GPU-drawn editor and organiser for plain .org files, written in Rust on GPUI. Free download for Windows and Linux.">
+  <meta name="theme-color" content="#eef1ee">
+  <meta property="og:title" content="Org mode without Emacs — orgsidian">
+  <meta property="og:description" content="Native GPU-drawn editor for plain .org files. Lossless outlines, visual agenda, instant fuzzy search, and Typst publishing. Free for Windows and Linux.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top Bar -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="orgsidian — Org mode without Emacs">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="12" fill="#162028"/>
+          <g stroke="#eef1ee" stroke-width="4.2" stroke-linecap="round">
+            <line x1="32" y1="16" x2="32" y2="48"/>
+            <line x1="18.14" y1="24" x2="45.86" y2="40"/>
+            <line x1="45.86" y1="24" x2="18.14" y2="40"/>
+          </g>
+          <circle cx="32" cy="32" r="4" fill="#c0482b"/>
+        </svg>
+        <span class="brand-wordmark">orgsidian</span>
+        <span class="brand-meta" data-release-tag>v0.1.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#plates">Screenshots</a>
+        <a href="#parity">Org parity</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#safety">File Safety</a>
+        <a href="#download" class="nav-cta">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- FIRST VIEWPORT: ASYMMETRICAL SURVEY HERO + REAL APP PLATE -->
+    <section id="top" class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Org mode<br>without Emacs</h1>
+
+          <p class="hero-lead">
+            A fast, GPU-drawn desktop editor and organiser for your plain <code>.org</code> files.
+            Written in Rust on GPUI with lossless outlines, visual agenda, instant fuzzy search,
+            and live Typst publishing — free for Windows and Linux.
+          </p>
+
+          <div class="hero-actions">
+            <a id="hero-primary-cta" class="btn-primary" href="https://github.com/ezjones/orgsidian-releases/releases/download/v0.1.0/orgsidian-0.1.0-windows-x64.zip">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="hero-cta-label">Download for Windows · Free</span>
+            </a>
+            <a class="hero-secondary-link" href="#download">
+              All downloads &amp; SHA-256 · <span data-release-tag>v0.1.0</span>
+            </a>
+          </div>
+
+          <dl class="hero-ledger" aria-label="Release facts">
+            <div>
+              <dt>Distribution</dt>
+              <dd>Free binary · Closed source</dd>
+            </div>
+            <div>
+              <dt>Platforms</dt>
+              <dd>Windows &amp; Linux</dd>
+            </div>
+            <div>
+              <dt>Compatibility</dt>
+              <dd>Emacs 30.2 golden-checked</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Hero Real App Plate with Live Light / Dark Theme Switch -->
+        <figure class="hero-plate">
+          <div class="plate-frame">
+            <span class="tick tick--tl" aria-hidden="true"></span>
+            <span class="tick tick--tr" aria-hidden="true"></span>
+            <span class="tick tick--bl" aria-hidden="true"></span>
+            <span class="tick tick--br" aria-hidden="true"></span>
+
+            <div class="plate-media">
+              <img
+                id="hero-screenshot"
+                src="screenshots/editor-light.png"
+                alt="Real screenshot of orgsidian editing projects.org in Doom One Light with sidebar TODO filters, priorities, tags, and checklists"
+                width="2384"
+                height="1432"
+                decoding="async"
+                fetchpriority="high"
+                data-zoomable
+              >
+            </div>
+          </div>
+
+          <figcaption class="plate-bar">
+            <span id="hero-plate-caption">Real capture · <code>projects.org</code> in Doom One Light</span>
+            <div class="segmented" role="group" aria-label="Switch hero screenshot theme">
+              <button type="button" class="seg-btn is-active" data-hero-theme="light" aria-pressed="true">Doom One Light</button>
+              <button type="button" class="seg-btn" data-hero-theme="dark" aria-pressed="false">Tokyo Night</button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Ruled Four-Column Specification Band -->
+      <div class="spec-band">
+        <div class="shell spec-grid">
+          <div class="spec-cell">
+            <h2>Outline &amp; Org</h2>
+            <p>Fold, cycle, narrow, promote, demote, and refile headings of unlimited depth. Tables, checkboxes, priorities, and TODO logging.</p>
+            <div class="spec-datum">3.7 ms parse · Emacs 30.2 checked</div>
+          </div>
+          <div class="spec-cell">
+            <h2>Visual Agenda</h2>
+            <p>Day, Week, Month, and TODO views drawn directly from your Org timestamps, paired with global quick capture and drafts.</p>
+            <div class="spec-datum">Ctrl+Alt+Space · Refile to any heading</div>
+          </div>
+          <div class="spec-cell">
+            <h2>Typst Publishing</h2>
+            <p>A live Reader preview with twelve built-in templates — Novel, Article, Report, Resume, Manuscript, Letter, and Ebook among them.</p>
+            <div class="spec-datum">PDF · DOCX · EPUB · HTML · Markdown</div>
+          </div>
+          <div class="spec-cell">
+            <h2>Byte-Splice Safety</h2>
+            <p>Your <code>.org</code> file stays the source of truth. Untouched bytes never change; saves run temp file, <code>fsync</code>, and atomic rename.</p>
+            <div class="spec-datum">~1 ms frame · Emacs locks respected</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY ORGSIDIAN: EDITORIAL STATEMENT -->
+    <section id="why" class="section section--manifesto">
+      <div class="shell manifesto-grid">
+        <div class="manifesto-lead">
+          <h2 class="manifesto-title">The power of Org mode without the difficulty or clunkiness of Emacs.</h2>
+          <p class="section-lead">
+            Org mode is one of the best plain-text systems ever invented — nested outlines, real task states,
+            agendas, tables, and structured publishing in files you can still read fifty years from now.
+            You shouldn't have to learn Lisp, debug an <code>init.el</code>, or put up with a sluggish interface just to use it.
+          </p>
+        </div>
+
+        <div class="manifesto-columns">
+          <div class="manifesto-col">
+            <h3>What stays pure Org</h3>
+            <ul>
+              <li>Plain <code>.org</code> files on disk — no lock-in, no hidden database.</li>
+              <li>Outlines, folding, narrowing, refiling, TODO logging, dates, priorities, and tables checked against Emacs 30.2.</li>
+              <li>An Emacs key preset for every command, alongside Windows and macOS presets.</li>
+            </ul>
+          </div>
+
+          <div class="manifesto-col">
+            <h3>What disappears</h3>
+            <ul>
+              <li>No Emacs installation, no package managers, and no fragile config files to maintain.</li>
+              <li>No frame drops on multi-megabyte files — a scroll or caret frame takes about 1 ms of a 16 ms budget.</li>
+              <li>No modal friction to get started: unpack one native app, open your folder, and write.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL APP SCREENSHOTS GALLERY -->
+    <section id="plates" class="section section--gallery">
+      <div class="shell">
+        <div class="gallery-head">
+          <div>
+            <h2 class="section-title">Inside the app</h2>
+            <p class="section-lead">
+              Every frame below is captured directly from the native GPUI binary — no mockups, no browser runtime.
+              Click any screenshot to inspect it full size.
+            </p>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="tab-rail" role="tablist" aria-label="Application views">
+              <button type="button" role="tab" class="tab-btn is-active" data-plate="agenda" aria-selected="true">Visual Agenda</button>
+              <button type="button" role="tab" class="tab-btn" data-plate="editor" aria-selected="false">Outline Editor</button>
+              <button type="button" role="tab" class="tab-btn" data-plate="reader" aria-selected="false">Reader &amp; Typst</button>
+              <button type="button" role="tab" class="tab-btn" data-plate="search" aria-selected="false">Fuzzy Search</button>
+            </div>
+
+            <div class="segmented" id="gallery-theme-toggle" role="group" aria-label="Theme variant">
+              <button type="button" class="seg-btn is-active" data-gallery-theme="light" aria-pressed="true">Light</button>
+              <button type="button" class="seg-btn" data-gallery-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="gallery-stage">
+          <div class="plate-frame plate-frame--large">
+            <span class="tick tick--tl" aria-hidden="true"></span>
+            <span class="tick tick--tr" aria-hidden="true"></span>
+            <span class="tick tick--bl" aria-hidden="true"></span>
+            <span class="tick tick--br" aria-hidden="true"></span>
+            <div class="plate-media">
+              <img
+                id="gallery-img"
+                src="screenshots/agenda-week-light.png"
+                alt="Real screenshot of orgsidian Week visual agenda showing overdue items and seven day columns"
+                width="2384"
+                height="1432"
+                loading="lazy"
+                decoding="async"
+                data-zoomable
+              >
+            </div>
+          </div>
+          <figcaption class="gallery-caption">
+            <div>
+              <strong id="gallery-title">Week Visual Agenda</strong>
+              <p id="gallery-desc">Seven-day schedule with overdue summary, today highlight, deadlines, and one-key switching between Day, Week, Month, TODOs, and Match views.</p>
+            </div>
+            <button type="button" class="zoom-trigger" id="gallery-zoom-btn">Inspect full resolution</button>
+          </figcaption>
+        </figure>
+
+        <!-- Secondary Contact Strip of All 4 Views -->
+        <div class="contact-strip" aria-label="Quick view selector">
+          <button type="button" class="contact-thumb is-active" data-plate="agenda" data-plate-theme="light">
+            <img src="screenshots/agenda-week-light.png" alt="" width="320" height="192" loading="lazy">
+            <span>Visual Agenda</span>
+          </button>
+          <button type="button" class="contact-thumb" data-plate="editor" data-plate-theme="dark">
+            <img src="screenshots/editor-dark.png" alt="" width="320" height="192" loading="lazy">
+            <span>Outline Editor · Dark</span>
+          </button>
+          <button type="button" class="contact-thumb" data-plate="reader">
+            <img src="screenshots/reader-export.png" alt="" width="320" height="192" loading="lazy">
+            <span>Reader &amp; Typst PDF</span>
+          </button>
+          <button type="button" class="contact-thumb" data-plate="search">
+            <img src="screenshots/search-light.png" alt="" width="320" height="192" loading="lazy">
+            <span>Instant Fuzzy Search</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK CAPTURE & SIDEBAR REFILE -->
+    <section id="capture" class="section section--tinted">
+      <div class="shell">
+        <div class="feature-pair">
+          <div class="feature-copy">
+            <h2 class="section-title">Capture from anywhere</h2>
+            <p class="section-lead">
+              Press <kbd>Ctrl+Alt+Space</kbd> in any app and a small capture window opens on top of what you are doing.
+              Type the thought, press <kbd>Enter</kbd>, and it is filed in your Org folder. The main window stays where it is.
+            </p>
+            <ul class="feature-points">
+              <li><strong>One line, or the whole form.</strong> <kbd>Tab</kbd> opens the template's fields: target, tags, dates, TODO keyword, and priority.</li>
+              <li><strong>Filed where the template says.</strong> Or pick any file or heading as the target first. <kbd>Alt+T</kbd> switches template.</li>
+              <li><strong>Nothing is lost.</strong> <kbd>Esc</kbd> hides the window and keeps your draft. A filed note can be opened or undone from the confirmation.</li>
+              <li>orgsidian has to be running. The key is a setting; a system-wide key is not available on Wayland, where capture stays inside the app (<kbd>C-c c</kbd>).</li>
+            </ul>
+          </div>
+
+          <div class="feature-media feature-media--stack">
+            <figure class="feature-figure">
+              <div class="plate-frame">
+                <span class="tick tick--tl" aria-hidden="true"></span>
+                <span class="tick tick--tr" aria-hidden="true"></span>
+                <span class="tick tick--bl" aria-hidden="true"></span>
+                <span class="tick tick--br" aria-hidden="true"></span>
+                <div class="plate-media">
+                  <img src="screenshots/quick-capture-line.png" alt="Real screenshot of the quick capture window: one Body field holding 'Call the plumber about the kitchen tap', with the hints Enter files, Tab for the form, Esc hides" width="1360" height="168" loading="lazy" decoding="async" data-zoomable>
+                </div>
+              </div>
+              <figcaption class="plate-bar"><span>The whole window: one line, then <kbd>Enter</kbd></span></figcaption>
+            </figure>
+
+            <figure class="feature-figure">
+              <div class="plate-frame">
+                <span class="tick tick--tl" aria-hidden="true"></span>
+                <span class="tick tick--tr" aria-hidden="true"></span>
+                <span class="tick tick--bl" aria-hidden="true"></span>
+                <span class="tick tick--br" aria-hidden="true"></span>
+                <div class="plate-media">
+                  <img src="screenshots/quick-capture-form.png" alt="Real screenshot of the quick capture form: templates Todo and Daily, the target tasks.org / INBOX, a Target search field, the Body field and a File button" width="1360" height="560" loading="lazy" decoding="async" data-zoomable>
+                </div>
+              </div>
+              <figcaption class="plate-bar"><span>After <kbd>Tab</kbd>: template, target, and a File button (top of the form)</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="feature-pair feature-pair--flip" id="refile">
+          <div class="feature-copy">
+            <h2 class="section-title">Refile by dragging in the sidebar</h2>
+            <p class="section-lead">
+              The sidebar holds the outline of every file. Drag a heading onto another heading and it is filed under it;
+              the text moves in the open buffer at once, cut from the old place and written at the new one.
+            </p>
+            <ul class="feature-points">
+              <li><strong>Three kinds of drop.</strong> On a heading to file under it, between two headings to reorder, or on a file to put it at that file's top.</li>
+              <li><strong>Across files, never lost.</strong> The subtree is written to the target file before it is removed from the source.</li>
+              <li><strong>One undo step.</strong> A move is a single step in the buffer; a subtree keeps its fold state.</li>
+              <li><strong>Refused, not guessed.</strong> A file with an Emacs lock or an unresolved conflict is not touched. By keyboard, <kbd>C-c C-w</kbd> refiles the heading at point.</li>
+            </ul>
+          </div>
+
+          <figure class="feature-media">
+            <div class="plate-frame">
+              <span class="tick tick--tl" aria-hidden="true"></span>
+              <span class="tick tick--tr" aria-hidden="true"></span>
+              <span class="tick tick--bl" aria-hidden="true"></span>
+              <span class="tick tick--br" aria-hidden="true"></span>
+              <div class="plate-media">
+                <img
+                  id="refile-screenshot"
+                  src="screenshots/sidebar-drag.png"
+                  alt="Real screenshot: the heading 'Paint the panels' is dragged in the sidebar onto 'Website refresh'; the text still shows it under Garden shed"
+                  width="1790"
+                  height="1432"
+                  loading="lazy"
+                  decoding="async"
+                  data-zoomable
+                >
+              </div>
+            </div>
+            <figcaption class="plate-bar">
+              <span id="refile-caption">Dragging <code>Paint the panels</code> onto <code>Website refresh</code></span>
+              <div class="segmented" role="group" aria-label="Switch refile screenshot">
+                <button type="button" class="seg-btn is-active" data-refile-step="drag" aria-pressed="true">While dragging</button>
+                <button type="button" class="seg-btn" data-refile-step="after" aria-pressed="false">After the drop</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORG PARITY -->
+    <section id="parity" class="section">
+      <div class="shell">
+        <div class="split-intro">
+          <h2 class="section-title">The Org you already know, checked against Emacs</h2>
+          <p class="section-lead">
+            Org's own behaviour is the specification. More than 600 before-and-after cases are produced by running Emacs 30.2,
+            and orgsidian has to give the same text for each one. The commands keep Org's names and, in the Emacs preset, Org's keys.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table data-table--numeric data-table--parity">
+            <thead>
+              <tr>
+                <th scope="col">What</th>
+                <th scope="col">Org command</th>
+                <th scope="col">Emacs preset</th>
+                <th scope="col">Emacs 30.2 cases</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td>Outline editing and refile</td>
+                  <td><code>org-do-promote · org-move-subtree-up · org-refile</code></td>
+                  <td><kbd>M-←/→</kbd> <kbd>M-↑/↓</kbd> <kbd>C-c C-w</kbd></td>
+                  <td class="num-strong">30</td>
+                </tr>
+                <tr>
+                  <td>TODO states and state-change logging</td>
+                  <td><code>org-todo</code></td>
+                  <td><kbd>C-c C-t</kbd></td>
+                  <td class="num-strong">26</td>
+                </tr>
+                <tr>
+                  <td>Repeating tasks (<code>+1w</code>, <code>.+1d</code>, <code>++1m</code>)</td>
+                  <td><code>org-todo on a repeater</code></td>
+                  <td><span class="num-muted">same keys</span></td>
+                  <td class="num-strong">54</td>
+                </tr>
+                <tr>
+                  <td>Scheduling, deadlines and timestamps</td>
+                  <td><code>org-schedule · org-deadline · org-timestamp</code></td>
+                  <td><kbd>C-c C-s</kbd> <kbd>C-c C-d</kbd> <kbd>C-c .</kbd></td>
+                  <td class="num-strong">163</td>
+                </tr>
+                <tr>
+                  <td>Lists, checkboxes and cookies</td>
+                  <td><code>org-ctrl-c-ctrl-c · org-toggle-checkbox</code></td>
+                  <td><kbd>C-c C-c</kbd></td>
+                  <td class="num-strong">66</td>
+                </tr>
+                <tr>
+                  <td>Tables</td>
+                  <td><code>org-table-create-or-convert-from-region</code></td>
+                  <td><kbd>TAB</kbd> <kbd>C-c |</kbd></td>
+                  <td class="num-strong">143</td>
+                </tr>
+                <tr>
+                  <td>Properties and drawers</td>
+                  <td><code>property drawers, file keywords</code></td>
+                  <td><span class="num-muted">same keys</span></td>
+                  <td class="num-strong">53</td>
+                </tr>
+                <tr>
+                  <td>Capture templates</td>
+                  <td><code>org-capture</code></td>
+                  <td><kbd>C-c c</kbd></td>
+                  <td class="num-strong">65</td>
+                </tr>
+                <tr>
+                  <td>Agenda: day, week, month, TODO list, match</td>
+                  <td><code>org-agenda · org-todo-list · org-tags-view</code></td>
+                  <td><kbd>C-c a</kbd></td>
+                  <td class="num-strong">28</td>
+                </tr>
+                <tr>
+                  <td>Export structure</td>
+                  <td><code>org-export-preview</code></td>
+                  <td><kbd>C-c C-e</kbd></td>
+                  <td class="num-strong">16</td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="parity-note">
+          Where orgsidian differs from Org on purpose, the difference is listed in the test suite with its reason.
+          Not in <span data-release-tag>v0.1.0</span>: clocking, archiving, sorting, column view and running source blocks. Links and blocks never execute anything.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOR EMACS USERS -->
+    <section id="emacs" class="section section--tinted">
+      <div class="shell">
+        <div class="split-intro">
+          <h2 class="section-title">Familiar if you come from Emacs</h2>
+          <p class="section-lead">
+            <kbd>M-x</kbd> opens a minibuffer with every command under the name Emacs gives it, its key beside it.
+            Type <code>org-</code> and the list is the one you expect.
+          </p>
+        </div>
+
+        <figure class="gallery-stage">
+          <div class="plate-frame plate-frame--large">
+            <span class="tick tick--tl" aria-hidden="true"></span>
+            <span class="tick tick--tr" aria-hidden="true"></span>
+            <span class="tick tick--bl" aria-hidden="true"></span>
+            <span class="tick tick--br" aria-hidden="true"></span>
+            <div class="plate-media">
+              <img src="screenshots/mx-commands.png" alt="Real screenshot of M-x with 'org-' typed: org-todo, org-cycle, org-agenda, org-refile, org-capture, org-deadline, org-schedule and more, each with its key such as C-c C-t and a one-line description" width="2384" height="1056" loading="lazy" decoding="async" data-zoomable>
+            </div>
+          </div>
+          <figcaption class="plate-bar"><span>Real capture · <code>M-x org-</code> in the Emacs preset (lower part of the window)</span></figcaption>
+        </figure>
+
+        <div class="emacs-points">
+          <div>
+            <h3>The keys in your fingers</h3>
+            <p><kbd>C-x C-f</kbd> <kbd>C-x b</kbd> <kbd>C-x C-s</kbd> <kbd>C-s</kbd> <kbd>C-g</kbd>, the kill ring with <kbd>C-w</kbd> <kbd>M-w</kbd> <kbd>C-y</kbd> <kbd>M-y</kbd>, and windows with <kbd>C-x 2</kbd> <kbd>C-x 3</kbd> <kbd>C-x o</kbd> <kbd>C-x 0</kbd> <kbd>C-x 1</kbd>.</p>
+          </div>
+          <div>
+            <h3>Buffers behave like buffers</h3>
+            <p>One file in two panes is one buffer with two views. Each view has its own point, mark, folds and narrowing; undo belongs to the buffer.</p>
+          </div>
+          <div>
+            <h3>Keep Emacs open beside it</h3>
+            <p>orgsidian respects Emacs <code>.#</code> lock files and notices edits made elsewhere before it saves, so both can work on the same folder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES & KEYBINDING PRESETS -->
+    <section id="capabilities" class="section">
+      <div class="shell">
+        <div class="split-intro">
+          <h2 class="section-title">Real Org-mode craft, tuned for everyday writing</h2>
+          <p class="section-lead">
+            Keep the Emacs shortcuts already in your fingers, or pick native Windows or macOS bindings from the same command registry.
+          </p>
+        </div>
+
+        <div class="editorial-rows">
+          <article class="ed-row">
+            <h3>Outlines, panes &amp; Org primitives</h3>
+            <p>
+              Fold, cycle, and narrow any subtree. Move, promote, demote, and refile headings by keyboard or by dragging in the sidebar.
+              Open the same <code>.org</code> file in two split panes, work with TODO logging, timestamps, priorities, checkboxes, property drawers, and aligned Org tables.
+            </p>
+          </article>
+
+          <article class="ed-row">
+            <h3>Find anything in milliseconds</h3>
+            <p>
+              Search text, headings, files, and open tabs across your entire Org folder with <code>nucleo-matcher</code> and a live rendered preview pane.
+              Every action is discoverable through the <code>M-x</code> command palette, live <code>which-key</code> hints, and hover previews on Org links.
+            </p>
+          </article>
+
+          <article class="ed-row">
+            <h3>Ten Doom themes, Zen mode &amp; word goals</h3>
+            <p>
+              Ships with ten bundled Doom themes — from Doom One Light and Solarized to Tokyo Night, Nord, Gruvbox, Molokai, and Dracula — set in bundled
+              iA Writer Quattro S, iA Writer Mono S, Geist, and Geist Mono. Includes writing stats with daily word goals, Zen mode, and optional reduced or disabled motion.
+            </p>
+          </article>
+
+          <article class="ed-row">
+            <h3>Live Reader &amp; publication-grade export</h3>
+            <p>
+              Write in ordinary Org syntax and preview typeset pages beside your buffer as you go. Export directly to PDF via embedded Typst,
+              Word (<code>.docx</code>), EPUB, HTML, or Markdown using twelve built-in templates: Document, Article, Novel, Short Story, Report,
+              Standard and Plain Manuscript, two Resumes, Letter, Cover Letter, and Ebook.
+            </p>
+          </article>
+        </div>
+
+        <!-- Unified Shortcut Registry Table -->
+        <div class="preset-ledger">
+          <div class="preset-ledger-head">
+            <h3>Three keybinding presets, one command registry</h3>
+            <div class="segmented" role="group" aria-label="Highlight keybinding preset">
+              <button type="button" class="seg-btn is-active" data-preset-col="all" aria-pressed="true">Compare all</button>
+              <button type="button" class="seg-btn" data-preset-col="emacs" aria-pressed="false">Emacs</button>
+              <button type="button" class="seg-btn" data-preset-col="windows" aria-pressed="false">Windows</button>
+              <button type="button" class="seg-btn" data-preset-col="macos" aria-pressed="false">macOS</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="keys-table" data-highlight="all">
+              <thead>
+                <tr>
+                  <th scope="col">Command</th>
+                  <th scope="col" data-col="emacs">Emacs</th>
+                  <th scope="col" data-col="windows">Windows</th>
+                  <th scope="col" data-col="macos">macOS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Full-text search</td>
+                  <td data-col="emacs"><kbd>C-\</kbd></td>
+                  <td data-col="windows"><kbd>Ctrl+Shift+F</kbd></td>
+                  <td data-col="macos"><kbd>⌘⇧F</kbd></td>
+                </tr>
+                <tr>
+                  <td>Command palette (M-x)</td>
+                  <td data-col="emacs"><kbd>M-x</kbd></td>
+                  <td data-col="windows"><kbd>Ctrl+Shift+P</kbd></td>
+                  <td data-col="macos"><kbd>⌘⇧P</kbd></td>
+                </tr>
+                <tr>
+                  <td>Cycle TODO state</td>
+                  <td data-col="emacs"><kbd>C-c C-t</kbd></td>
+                  <td data-col="windows"><kbd>Ctrl+Shift+T</kbd></td>
+                  <td data-col="macos"><kbd>C-c C-t</kbd></td>
+                </tr>
+                <tr>
+                  <td>Reader / Export preview</td>
+                  <td data-col="emacs"><kbd>C-c C-e</kbd></td>
+                  <td data-col="windows"><kbd>Ctrl+Shift+E</kbd></td>
+                  <td data-col="macos"><kbd>⌘⇧E</kbd></td>
+                </tr>
+                <tr>
+                  <td>Narrow to subtree</td>
+                  <td data-col="emacs"><kbd>C-x n s</kbd></td>
+                  <td data-col="windows"><kbd>Ctrl+Shift+N</kbd></td>
+                  <td data-col="macos"><kbd>C-x n s</kbd></td>
+                </tr>
+                <tr>
+                  <td>Quick capture from any app</td>
+                  <td data-col="emacs"><kbd>Ctrl+Alt+Space</kbd></td>
+                  <td data-col="windows"><kbd>Ctrl+Alt+Space</kbd></td>
+                  <td data-col="macos"><kbd>Ctrl+Alt+Space</kbd></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENCHMARKS & FILE SAFETY (TWO-COLUMN ARCHITECTURAL LEDGER) -->
+    <section id="benchmarks" class="section section--tinted">
+      <div class="shell dual-ledger">
+        <!-- Benchmarks -->
+        <div>
+          <h2 class="section-title">Measured performance</h2>
+          <p class="section-lead">
+            Styling and inline parsing run only for drawn viewport rows. Every figure below is a release-build median, measured on a real 537-file Org folder and a generated 3.5 MB journal.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table data-table--numeric">
+              <thead>
+                <tr>
+                  <th scope="col">Operation</th>
+                  <th scope="col">Corpus</th>
+                  <th scope="col">Measured</th>
+                  <th scope="col">Budget</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Parse <code>.org</code> file</td>
+                  <td>1.87 MB single file</td>
+                  <td class="num-strong">3.7 ms</td>
+                  <td class="num-muted">&lt; 20 ms</td>
+                </tr>
+                <tr>
+                  <td>Scroll &amp; caret frame</td>
+                  <td>3.50 MB journal</td>
+                  <td class="num-strong">0.8–1.2 ms</td>
+                  <td class="num-muted">&lt; 16 ms</td>
+                </tr>
+                <tr>
+                  <td>Global fold cycle</td>
+                  <td>3.50 MB journal</td>
+                  <td class="num-strong">5.4 ms</td>
+                  <td class="num-muted">&lt; 50 ms</td>
+                </tr>
+                <tr>
+                  <td>Cold folder index</td>
+                  <td>537 files · 20 MB</td>
+                  <td class="num-strong">34 ms</td>
+                  <td class="num-muted">&lt; 2,000 ms</td>
+                </tr>
+                <tr>
+                  <td>Warm folder index</td>
+                  <td>537 files · cached</td>
+                  <td class="num-strong">16–20 ms</td>
+                  <td class="num-muted">&lt; 2,000 ms</td>
+                </tr>
+                <tr>
+                  <td>Text search, per query</td>
+                  <td>537 files · 18.7 MB</td>
+                  <td class="num-strong">2.4–21 ms</td>
+                  <td class="num-muted">&lt; 50 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- File Safety -->
+        <div id="safety">
+          <h2 class="section-title">Your files stay untouched</h2>
+          <p class="section-lead">
+            orgsidian never re-emits an <code>.org</code> file from a syntax tree. Every edit is applied as a minimal byte splice through one isolated storage crate.
+          </p>
+
+          <ol class="safety-steps">
+            <li>
+              <div>
+                <h3>Byte-exact splices</h3>
+                <p>Outline moves, refiles, and TODO toggles patch only changed byte ranges. Untouched lines remain byte-for-byte identical.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Atomic temp → fsync → rename</h3>
+                <p>All writes go to a temporary file, flush to disk with <code>fsync</code>, and replace the target atomically so partial writes cannot happen.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Hash checks &amp; Emacs <code>.#</code> locks</h3>
+                <p>External edits are caught by hash before saving, and active Emacs lock files are respected if you open the same folder in both editors.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Line endings, BOM &amp; non-UTF-8 guarded</h3>
+                <p>CRLF/LF line endings and UTF-8 BOMs are preserved verbatim. Non-UTF-8 files open read-only with a banner and are never saved lossily.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD HUB -->
+    <section id="download" class="section section--download">
+      <div class="shell">
+        <div class="download-head">
+          <div>
+            <h2 class="section-title">Download orgsidian <span class="ver-accent" data-release-tag>v0.1.0</span></h2>
+            <p class="section-lead">
+              Free desktop binaries for personal and everyday use; source code is private.
+              Each archive ships both <code>orgsidian</code> and <code>orgsidian-cli</code> with bundled third-party licences.
+            </p>
+          </div>
+          <p class="prerelease-note" role="note">
+            <strong>Pre-release notice:</strong> orgsidian is an early preview build. Back up your Org folder before pointing it at your main notes.
+          </p>
+        </div>
+
+        <div class="download-columns">
+          <!-- Windows -->
+          <article class="dl-col" data-platform="windows">
+            <div class="dl-col-top">
+              <div>
+                <h3>Windows 10 / 11</h3>
+                <p class="dl-arch">x86_64 portable archive</p>
+              </div>
+              <span class="os-tag" hidden>Detected OS</span>
+            </div>
+
+            <a class="btn-primary btn-full" data-dl-windows href="https://github.com/ezjones/orgsidian-releases/releases/download/v0.1.0/orgsidian-0.1.0-windows-x64.zip">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-dl-windows-name>orgsidian-0.1.0-windows-x64.zip</span>
+            </a>
+
+            <ul class="dl-details">
+              <li>Unzip and launch <code>orgsidian.exe</code> — no installer required.</li>
+              <li>Not code-signed yet; if SmartScreen warns, choose <em>More info › Run anyway</em>.</li>
+              <li>Open notes via <strong>File › Open Folder…</strong> or <code>--root &lt;folder&gt;</code>.</li>
+            </ul>
+          </article>
+
+          <!-- Linux -->
+          <article class="dl-col" data-platform="linux">
+            <div class="dl-col-top">
+              <div>
+                <h3>Linux</h3>
+                <p class="dl-arch">x86_64 tarball archive</p>
+              </div>
+              <span class="os-tag" hidden>Detected OS</span>
+            </div>
+
+            <a class="btn-primary btn-full" data-dl-linux href="https://github.com/ezjones/orgsidian-releases/releases/download/v0.1.0/orgsidian-0.1.0-linux-x64.tar.gz">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-dl-linux-name>orgsidian-0.1.0-linux-x64.tar.gz</span>
+            </a>
+
+            <ul class="dl-details">
+              <li>Unpack and run <code>./orgsidian</code> from the extracted directory.</li>
+              <li>Built on Fedora 43: requires <strong>glibc 2.42+</strong>, <strong>Vulkan</strong>, and Wayland or X11.</li>
+              <li>Defaults to <code>~/org</code> or any path passed to <code>--root &lt;folder&gt;</code>. The system-wide capture key needs X11.</li>
+            </ul>
+          </article>
+
+          <!-- macOS: no build in this release; app.js shows the button if a release ever carries one -->
+          <article class="dl-col" data-platform="macos">
+            <div class="dl-col-top">
+              <div>
+                <h3>macOS</h3>
+                <p class="dl-arch">No build in <span data-release-tag>v0.1.0</span></p>
+              </div>
+              <span class="os-tag" hidden>Detected OS</span>
+            </div>
+
+            <a class="btn-primary btn-full" data-dl-macos hidden href="https://github.com/ezjones/orgsidian-releases/releases">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.25v9.5m0 0l-3.5-3.5M10 12.75l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-dl-macos-name>macOS build</span>
+            </a>
+
+            <ul class="dl-details">
+              <li data-mac-missing>This release is built for Windows and Linux only.</li>
+              <li>The app already has a macOS key preset; a Mac build is not made or tested yet.</li>
+              <li>Watch <a href="https://github.com/ezjones/orgsidian-releases/releases" target="_blank" rel="noopener">the releases page</a> for one.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Technical Colophon: Verification & Quick Start -->
+        <div class="colophon-grid">
+          <div class="colophon-block">
+            <div class="colophon-head">
+              <h3>Verify checksums</h3>
+              <a class="inline-link" data-dl-sums href="https://github.com/ezjones/orgsidian-releases/releases/download/v0.1.0/SHA256SUMS">
+                Download SHA256SUMS
+              </a>
+            </div>
+            <div class="cmd-row">
+              <pre id="cmd-verify"><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-verify">Copy</button>
+            </div>
+            <p class="colophon-note">
+              Published alongside every release on
+              <a href="https://github.com/ezjones/orgsidian-releases/releases" target="_blank" rel="noopener">github.com/ezjones/orgsidian-releases</a>.
+            </p>
+          </div>
+
+          <div class="colophon-block">
+            <div class="colophon-head">
+              <h3>Launch against any folder</h3>
+              <span class="colophon-sub">Optional CLI flag</span>
+            </div>
+            <div class="cmd-row">
+              <pre id="cmd-launch"><code>./orgsidian --root ~/notes</code></pre>
+              <button type="button" class="copy-btn" data-copy="cmd-launch">Copy</button>
+            </div>
+            <p class="colophon-note">
+              Without <code>--root</code>, orgsidian opens <code>~/org</code> or your last chosen folder.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-col">
+        <div class="footer-mark">orgsidian — Org mode without Emacs</div>
+        <p class="footer-legal">
+          Free desktop binary (closed source), written in Rust on GPUI.
+          Third-party licences ship in every release archive: Geist, iA Writer, IBM Plex Mono, EB Garamond &amp; Atkinson Hyperlegible (SIL OFL 1.1),
+          Typst (Apache-2.0), doom-themes palettes (MIT), nucleo-matcher (MPL-2.0), Lucide icons (ISC).
+        </p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://github.com/ezjones/orgsidian-releases/releases" target="_blank" rel="noopener">All Releases</a>
+        <a data-dl-sums href="https://github.com/ezjones/orgsidian-releases/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>
+        <a href="#plates">Screenshots</a>
+        <a href="#safety">File Safety</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Screenshot Lightbox -->
+  <dialog id="lightbox" class="lightbox" aria-label="Full-resolution screenshot preview">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+    </div>
+    <img id="lightbox-img" src="screenshots/editor-light.png" alt="" loading="lazy">
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
