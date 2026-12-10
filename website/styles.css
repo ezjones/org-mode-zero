@@ -69,8 +69,8 @@ body {
 }
 
 ::selection {
-  background: rgba(37, 83, 115, 0.18);
-  color: var(--ink);
+  background: #d5152a;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
