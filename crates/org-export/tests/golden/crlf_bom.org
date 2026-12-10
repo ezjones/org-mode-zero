@@ -1,0 +1,14 @@
+﻿#+TITLE: CRLF
+First line
+second line.
+* Heading
+#+BEGIN_SRC sh
+echo a
+echo b
+#+END_SRC
+#+BEGIN_VERSE
+  v1
+    v2
+#+END_VERSE
+: fixed
+- item

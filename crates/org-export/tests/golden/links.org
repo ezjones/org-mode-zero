@@ -1,0 +1,27 @@
+#+TITLE: Links
+* Target heading
+:PROPERTIES:
+:CUSTOM_ID: custom-one
+:END:
+* Second
+:PROPERTIES:
+:ID: 11111111-2222-3333-4444-555555555555
+:END:
+* Third
+* Hidden :noexport:
+:PROPERTIES:
+:ID: 99999999-2222-3333-4444-555555555555
+:CUSTOM_ID: hidden-id
+:END:
+* All the links
+Web [[https://example.com/a?b=1][with text]] and [[http://example.com]] bare https://example.org/x and <https://example.net>.
+Mail [[mailto:someone@example.invalid][mail]].
+File [[file:other.org][other]] and [[file:sub/notes.org::*Head][search]] and [[./plain.txt]].
+Internal [[*Third][to third]] and [[Third]] and [[*Target heading]].
+Custom [[#custom-one][custom]] and id [[id:11111111-2222-3333-4444-555555555555][by id]].
+Elisp [[elisp:(delete-file "x")][run]] and shell [[shell:rm -rf ~][go]] and [[elisp:(message "hi")]].
+Help [[help:car][help]] and unknown [[zzz:thing][odd]].
+Missing [[*No such heading][missing]] [[#nope]] [[id:00000000-0000-0000-0000-000000000000][no id]].
+Excluded [[id:99999999-2222-3333-4444-555555555555][hidden by id]] [[#hidden-id][hidden by custom]] [[*Hidden][hidden by title]].
+Image [[file:pic.png]] and described [[file:pic.png][a picture]].
+[[https://example.com][a *bold* description]]

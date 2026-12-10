@@ -1,0 +1,4 @@
+#+STARTUP: logdone
+* DONE a
+CLOSED: [2026-11-18 Wed 09:00] SCHEDULED: <2026-11-20 Fri>
+body

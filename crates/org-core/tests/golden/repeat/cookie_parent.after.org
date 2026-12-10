@@ -1,0 +1,7 @@
+* P [0/1]
+** TODO c
+SCHEDULED: <2026-11-21 Sat +1w>
+:PROPERTIES:
+:LAST_REPEAT: [2026-11-21 Sat 14:03]
+:END:
+- State "DONE"       from "TODO"       [2026-11-21 Sat 14:03]

@@ -1,0 +1,8 @@
+* TODO due soon
+DEADLINE: <2026-11-30 Mon>
+* TODO due far
+DEADLINE: <2027-02-01 Mon>
+* TODO due on edge
+DEADLINE: <2026-12-05 Sat>
+* TODO due just out
+DEADLINE: <2026-12-06 Sun>

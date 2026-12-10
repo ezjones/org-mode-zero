@@ -1,0 +1,83 @@
+# The Standard manuscript template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE is set halfway down page one and in the running head. AUTHOR, ADDRESS
+# (one line each; repeat the keyword), PHONE and EMAIL make the contact block;
+# the last word of AUTHOR is the surname in the running head. The word count is
+# worked out for you. EXPORT_TEMPLATE names the template this file is set in.
+#+TITLE: The Night Ferry
+#+AUTHOR: Marion Teale
+#+ADDRESS: 14 Quarry Lane
+#+ADDRESS: Hollin Bridge, VT 05999
+#+PHONE: (802) 555-0147
+#+EMAIL: marion.teale@example.com
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: manuscript
+
+The last boat to Orrin Island left at a quarter to eleven, and Dell Amory reached
+the slip with two minutes to spare and no fare. He had counted it out on the bus,
+twice, and somewhere between the bus and the water the coins had gone through the
+hole in his coat pocket and into the lining, where he could hear them and not get
+at them.
+
+The ferrywoman watched him shake the hem. She was short and broad and wore a
+man's watch cap pulled down to her eyebrows. She did not offer to help.
+
+"I have it," he said. "It's in here."
+
+"I can hear it's in there." She slipped the stern line off its post. "You can pay
+me on the other side, once you've had your coat off."
+
+He thanked her more than the thing deserved, and she looked away, embarrassed for
+him, and went up to the wheel.
+
+# A line of five or more hyphens is a scene break: a centred # in the manuscript.
+-----
+
+There were three of them aboard: the ferrywoman, Dell, and an old dog that lay
+across the engine hatch for the warmth. The fog came down before they cleared the
+breakwater. Dell stood at the rail with the letter in his hand. He had no need to
+read it. His sister wrote the way she talked, in short flat statements, and every
+one of them had stayed where she put it.
+
+/Mother is asking for you. She asks in the mornings, when she is clear. Come if
+you are coming./
+
+It was dated the third. Today was the nineteenth. The letter had followed him from
+one rented room to another and caught him at last at the cannery, and he had read
+it on his feet by the time clock while men pushed past him to punch out.
+
+"Somebody meeting you?" the ferrywoman called down.
+
+"No."
+
+"It's three miles to the village and there's no moon."
+
+"I know the road," Dell said. "I was born at the top of it."
+
+She considered him for a long moment through the wheelhouse glass. Then the fog
+horn on the point sounded, and she turned back to her work and did not ask him
+anything more.
+
+-----
+
+The island came up all at once, a black shoulder with one light on it. As the boat
+swung in he saw that the light was not the harbour lamp, which was out, but a
+lantern, and that someone was holding it low against her skirt the way their
+mother had taught them both, so that it lit the planks and did not blind the
+pilot.
+
+His sister had grown heavier. Her hair was cut short and had a great deal of grey
+in it. She raised the lantern to look at him and held it there.
+
+"I wasn't sure," she said.
+
+"Neither was I. How is she?"
+
+"She's asleep. I've met every boat for sixteen days, Dell. I told her I would."
+
+He stood on the planks with his bag against his leg and could find nothing at all
+to say to that. Behind him the coins shifted in the lining of his coat. He took
+the coat off, there in the cold, and began to work them back up toward the hole
+one at a time, while the ferrywoman made fast her lines and waited, and his sister
+held the light for him so that he could see.

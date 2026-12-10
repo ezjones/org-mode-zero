@@ -1,0 +1,60 @@
+# The Ebook template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE, SUBTITLE and AUTHOR make the title page. LANGUAGE sets hyphenation and
+# quotation marks. EXPORT_TEMPLATE names the template this file is set in. This
+# template exports to EPUB first; its PDF shows small, screen-sized pages.
+#+TITLE: The Lamplighter's Round
+#+SUBTITLE: Three evenings in a hill town
+#+AUTHOR: Ines Harrow
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: ebook
+
+# A level-1 heading is a chapter: it opens a new page, and in the EPUB a file
+# of its own. Tag it :frontmatter: or :backmatter: to leave it unnumbered.
+* The first lamp
+
+# A quote that opens a chapter is its epigraph.
+#+BEGIN_QUOTE
+A light is a promise somebody keeps every evening.
+#+END_QUOTE
+
+Old Bartle lit the first lamp at the foot of the Corn Steps a little before six, as he had
+every autumn evening for thirty-one years, and then stood back to look at it as though it
+might have changed.
+
+It had not. The town had fitted electric lamps on every street but this one, where the
+steps were too narrow for the poles, and so the council still paid him a small sum to climb
+them with a taper and a can.[fn:1]
+
+"You'll be wanting someone to carry that," said the girl on the third step.
+
+"I've carried it thirty-one years."
+
+"That's why."
+
+* The ninety-third step
+
+Her name was Pip, and she counted aloud. By the second week she knew which glass was
+cracked, which wick drank too much, and which window would open so that a woman in a green
+cardigan could hand them each a boiled sweet.
+
+Bartle said very little. He showed her how to trim a wick /flat/, never pointed, and how to
+cup the flame against the wind that came round the chapel corner.
+
+# A line of five or more hyphens is a scene break.
+-----
+
+On the last night of October his knees would not take him past the ninety-third step. He sat
+down on it, and held out the taper without looking at her.
+
+* The last lamp
+
+The top of the Corn Steps looks over the whole valley. Pip had never been allowed to light
+that lamp, and she took a long time about it, because her hands were cold and because she
+wanted to do it exactly.
+
+When the flame stood up she looked down. Far below, very small, an old man lifted his cap.
+
+# A footnote: [fn:name] in the text, its definition at the start of a line.
+[fn:1] Four pounds a week, and oil. The sum was last raised the year the bridge was painted.

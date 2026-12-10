@@ -1,0 +1,6 @@
+#+CATEGORY: work
+#+FILETAGS: :f:
+* TODO tagged :a:b:
+SCHEDULED: <2026-11-23 Mon>
+** TODO child
+SCHEDULED: <2026-11-23 Mon>

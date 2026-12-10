@@ -1,0 +1,4 @@
+* TODO limited
+SCHEDULED: <2026-11-20 Fri +1d/3d>
+* TODO limited weekly
+SCHEDULED: <2026-11-16 Mon +1w/2w>

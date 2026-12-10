@@ -1,0 +1,8 @@
+#+TITLE: OUTSIDE-FILETITLE
+OUTSIDE-PREAMBLE
+* OUTSIDE-TOP
+** The *root* heading
+Root body, see [[*Fourth level][the child]] and [[*OUTSIDE-AFTER][outside]].
+**** Fourth level
+Child body.
+** OUTSIDE-AFTER

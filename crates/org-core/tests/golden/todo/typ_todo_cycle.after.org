@@ -1,0 +1,4 @@
+#+TYP_TODO: Fred Sara | DONE
+#+STARTUP: logdone
+* DONE a
+CLOSED: [2026-11-19 Thu 14:03]

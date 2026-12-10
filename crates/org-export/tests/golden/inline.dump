@@ -1,0 +1,3 @@
+TITLE Inline
+P Some [b:bold], [i:italic], [u:underline], [s:strike], [c:verbatim two] and [c:code] here. Nested [b:bold [i:and italic] together] and a*not*emphasis. Emphasis [b:over two lines]. A forced break [br]and the next line. Literal a_b x^2 \alpha -- --- ... "quotes" <2026-01-05 Mon>.
+H1 A [b:bold] title with [c:code]

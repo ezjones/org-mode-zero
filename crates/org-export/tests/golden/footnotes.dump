@@ -1,0 +1,8 @@
+TITLE Footnotes
+P A reference[fn 1] and an inline one[fn 2].
+P Kept text cites[fn 3] and[fn 4].
+H1 Footnotes
+FN 1 The definition.
+FN 2 inline text
+FN 3 Defined in hidden.
+FN 4 anonymous

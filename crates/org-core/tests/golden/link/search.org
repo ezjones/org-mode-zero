@@ -1,0 +1,24 @@
+#+TITLE: Search fixture
+
+Preamble line with plain words and a lone target here.
+
+* TODO [#A] Alpha task [1/3] :work:home:
+Body of alpha mentions plain words again.
+** DONE Beta done :tag:
+:PROPERTIES:
+:CUSTOM_ID: cid
+:END:
+Beta body.
+** Title
+First equal title.
+** Title
+Second equal title.
+* [#B] Gamma with priority
+A <<target>> sits in this line.
+#+NAME: name
+| a | b |
+* Delta [2/5]
+Some text that says plain words once more.
+Line twelve of the file is somewhere near here.
+* COMMENT Epsilon
+Last body line.

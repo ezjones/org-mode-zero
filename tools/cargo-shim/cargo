@@ -1,0 +1,183 @@
+#!/usr/bin/env bash
+# cargo, through one shared build folder for every worktree of this repo (from the tyson skill's templates/rust).
+#
+# tools/loop.conf puts this folder first on PATH for every loop step, so implementers' and the gate's `cargo` both
+# come here. Dependencies then compile once per machine, not once per worktree.
+#
+# Why it is more than `export CARGO_TARGET_DIR`: cargo names a workspace crate by its path *relative to the
+# workspace*, so every worktree's workspace crates land in the same slot, and it decides freshness by file mtimes. A
+# worktree whose files are older than the last build would silently get the other branch's code. So, under one lock
+# for the whole cargo run:
+#   - the last worktree to build is recorded in $CARGO_TARGET_DIR/.cargo-shim.manifest (first line: its root; then
+#     "hash<TAB>path" lines) and, for people, in .cargo-shim.owner;
+#   - when a different worktree builds, only the files whose content differs from what the target was built from
+#     (or that the manifest does not vouch for) are touched, so cargo rebuilds just the crates that changed. Builds
+#     from the same worktree stay incremental. Whenever anything is uncertain every file is touched (the old rule).
+#
+# Why the decision is not "hash now vs hash recorded at the last switch": that records what the tree held, not what the
+# target was built from. The tree may be edited after its switch (built or not), or be switched to and left again with
+# no build at all; a snapshot would then call stale binaries fresh, because cargo decides freshness by file mtime vs the
+# unit's invoked.timestamp. So at a switch the tree being left is read live, and a file of the tree being entered is
+# left alone only when it cannot be mistaken: for every fingerprint unit (check, test, each profile and feature set,
+# not only the newest) of that file's package that would call it fresh (unit timestamp >= the new file's mtime), the old
+# tree has the same content at an mtime no newer than that timestamp (so that unit was built after the file's last
+# change, from this content). Anything else is
+# touched: edited since the build, touched at a switch and not built since, edited and reverted, absent from the old
+# tree. The manifest file records the old tree's root (which tree the target belongs to) and, as an audit record, the
+# hashes of the files left alone. Missing, corrupt or unreadable manifest, a vanished old tree, a name with a newline,
+# a hash tool failure: touch everything (the old rule), then write a manifest holding only the root.
+# Two loops' cargo runs queue behind each other; that is the price.
+#
+# Never delete or `cargo clean` the shared folder: every build uses it.
+set -euo pipefail
+
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+real=""
+IFS=: read -ra dirs <<<"$PATH"
+# Skip every cargo-shim folder, not only this one: a worktree's shim and the main checkout's can both be on PATH (the
+# loop puts one there and tools/gate.sh another), and each taking the other for cargo would call each other for ever.
+for d in "${dirs[@]}"; do
+  [[ -n "$d" && "$(basename "$d")" != cargo-shim && -x "$d/cargo" ]] && { real="$d/cargo"; break; }
+done
+[[ -n "$real" ]] || real="$HOME/.cargo/bin/cargo"
+
+# Nested cargo (a test or build script calling cargo) already holds the lock: pass straight through.
+[[ -n "${CARGO_SHIM_LOCKED:-}" ]] && exec "$real" "$@"
+
+if [[ -z "${CARGO_TARGET_DIR:-}" ]]; then
+  # loop.conf normally sets it; the fallback is ~/.cache/<repo>/target, <repo> being the main checkout's folder name.
+  common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  [[ -n "$common" ]] && repo_name="$(basename "$(dirname "$common")")" || repo_name="$(basename "$PWD")"
+  CARGO_TARGET_DIR="$HOME/.cache/$repo_name/target"
+fi
+export CARGO_TARGET_DIR
+mkdir -p "$CARGO_TARGET_DIR"
+
+# The worktree this call builds: the manifest's, else the current directory's.
+manifest=""
+for ((i = 1; i <= $#; i++)); do
+  a="${!i}"
+  case "$a" in
+    --manifest-path) j=$((i + 1)); manifest="${!j:-}" ;;
+    --manifest-path=*) manifest="${a#*=}" ;;
+  esac
+done
+from="$(dirname "${manifest:-./Cargo.toml}")"
+root="$(cd "$from" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null || true)"
+
+exec 9>"$CARGO_TARGET_DIR/.cargo-shim.lock"
+if ! flock -n 9; then
+  echo "cargo-shim: another build of this repo holds the shared folder; waiting" >&2
+  flock 9
+fi
+manifest_file="$CARGO_TARGET_DIR/.cargo-shim.manifest"
+tree_find() {  # <root> <find action...>: the tree's files, the excludes pruned
+  local r="$1"; shift
+  find "$r" \( -name target -o -name .git -o -name .worktrees -o -name node_modules \) -prune -o -type f "$@"
+}
+touch_all() { tree_find "$1" -print0 | xargs -0 -r touch; }
+tree_hashes() {  # <root>: "hash<TAB>relative path" lines; fails on a name sha1sum would escape
+  [[ -z "$(tree_find "$1" \( -name $'*\n*' -o -name $'*\t*' \) -print -quit)" ]] || return 1
+  local out
+  out="$(cd "$1" && find . \( -name target -o -name .git -o -name .worktrees -o -name node_modules \) -prune \
+    -o -type f -print0 | xargs -0 -r sha1sum)" || return 1
+  [[ "$out" != *$'\n\\'* && "$out" != \\* ]] || return 1
+  sed 's/^\([0-9a-f]*\)  \.\//\1\t/' <<<"$out"
+}
+pkg_dirs() {  # <root>: "relative dir<TAB>package name" per Cargo.toml with a [package]
+  (cd "$1" && find . \( -name target -o -name .git -o -name .worktrees -o -name node_modules \) -prune \
+    -o -type f -name Cargo.toml -print0 | xargs -0 -r awk \
+    'FNR == 1 { p = 0 } /^\[package\]/ { p = 1; next } /^\[/ { p = 0 }
+     p && /^name *=/ { n = $0; sub(/^name *= *"/, "", n); sub(/".*/, "", n)
+                       if (n !~ /^[A-Za-z0-9_-]+$/) exit 3   # an unparsed name must not become a silent no-check package
+                       d = FILENAME; sub(/\/?Cargo\.toml$/, "", d); sub(/^\.\/?/, "", d)
+                       gsub(/-/, "_", n); print d "\t" n; p = 0 }')
+}
+# Every fingerprint unit of a workspace package, in every profile folder: the lib unit, `check`, `--test`, each
+# integration test and feature set are all `<pkg>-<hash>` units with their own timestamp, and cargo tests each one
+# against a file's mtime separately. None of them may be dropped (an older live unit would then run stale code).
+# cargo's freshness test is "file mtime <= that timestamp", and the timestamp is when the unit was last built, so a file
+# no newer than it is what that unit was built from.
+pkg_stamps() {  # stdin: pkg_dirs lines; stdout: "package<TAB>timestamp", oldest first
+  local names
+  names="$(cut -f2 | tr '\n' ' ')"
+  find "$CARGO_TARGET_DIR" -maxdepth 5 \( -name deps -o -name incremental -o -name build \) -prune \
+      -o -path '*/.fingerprint/*/invoked.timestamp' -printf '%T@\t%h\n' 2>/dev/null |
+    awk -F'\t' -v names="$names" 'BEGIN { n = split(names, a, " "); for (i = 1; i <= n; i++) s[a[i]] = 1 }
+      { d = $2; u = d; sub(/.*\//, "", u); sub(/-[0-9a-f]+$/, "", u); gsub(/-/, "_", u)
+        if (u in s) print u "\t" $1 }' | sort -t$'\t' -k2,2g
+}
+switch_plan() {  # <new> <old> <work>: fills <work>/plan (S lines vouched, T lines to touch); non-zero if uncertain
+  local new="$1" old="$2" work="$3"
+  # Hash first, mtimes second: an edit between the two reads then shows a newer mtime, never an older one.
+  tree_hashes "$old" >"$work/oldh" || return 1
+  tree_hashes "$new" >"$work/newh" || return 1
+  tree_find "$old" -printf '%T@\t%P\n' >"$work/oldm" || return 1
+  tree_find "$new" -printf '%T@\t%P\n' >"$work/newm" || return 1
+  { pkg_dirs "$old"; pkg_dirs "$new"; } >"$work/pkgs" || return 1
+  pkg_stamps <"$work/pkgs" >"$work/stamps" || return 1
+  # A file is touched in <new> when some unit of its package (any profile folder) has a timestamp not older than the
+  # file's mtime (so cargo would call that unit fresh) and that unit is not known to come from this very content: the
+  # file must exist in <old> with the same hash and an mtime no newer than the timestamp (built after its last change).
+  # The smallest timestamp not older than the new mtime is the binding one: every later unit then also passes the
+  # old-mtime test if it does. A file outside any package, or of a package with no units, is checked against all units.
+  awk -F'\t' -v fm="$work/oldm" -v fw="$work/newm" -v fo="$work/oldh" -v fn="$work/newh" \
+      -v fp="$work/pkgs" -v fu="$work/stamps" '
+    function lb(k, x,   lo, hi, m) {  # first index in ts[k, 1..cnt[k]] with a timestamp >= x (cnt[k] + 1 if none)
+      lo = 1; hi = cnt[k] + 1
+      while (lo < hi) { m = int((lo + hi) / 2); if (ts[k, m] + 0 >= x + 0) hi = m; else lo = m + 1 }
+      return lo }
+    FILENAME == fm { om[$2] = $1; next }
+    FILENAME == fw { nm[$2] = $1; next }
+    FILENAME == fo { oh[$2] = $1; next }
+    FILENAME == fn { nh[$2] = $1; next }
+    FILENAME == fp { pd[$1] = $2; next }
+    FILENAME == fu { cnt[$1]++; ts[$1, cnt[$1]] = $2; cnt["*"]++; ts["*", cnt["*"]] = $2; next }
+    END { for (p in nh) {
+            pk = ""; d = p
+            while (1) { if (d in pd) { pk = pd[d]; break }
+                        if (d == "") break
+                        if (!sub(/\/?[^\/]*$/, "", d)) break }
+            k = (pk != "" && cnt[pk] > 0) ? pk : "*"
+            i = lb(k, nm[p]); touch = 0
+            if (i <= cnt[k] && !((p in oh) && oh[p] == nh[p] && om[p] + 0 <= ts[k, i] + 0)) touch = 1
+            if (touch) print "T\t" p; else print "S\t" nh[p] "\t" p } }' \
+    "$work/oldm" "$work/newm" "$work/oldh" "$work/newh" "$work/pkgs" "$work/stamps" >"$work/plan"
+}
+# Switch from the tree the manifest describes (<old>) to <new>: touch what the manifest does not vouch for or that
+# differs, then write the new manifest. Non-zero (nothing yet touched, or touch-all follows) when anything is uncertain.
+switch_touch() {
+  local new="$1" old="$2" work rc=0
+  [[ -f "$manifest_file" && -d "$old" ]] || return 1
+  work="$(mktemp -d "$CARGO_TARGET_DIR/.cargo-shim.work.XXXXXX")" || return 1
+  {
+    switch_plan "$new" "$old" "$work" &&
+      (cd "$new" && sed -n 's/^T\t//p' "$work/plan" | tr '\n' '\0' | xargs -0 -r touch -c --) &&
+      { printf 'root\t%s\n' "$new"; sed -n 's/^S\t//p' "$work/plan"; } >"$work/manifest" &&
+      mv -f "$work/manifest" "$manifest_file"
+  } || rc=1
+  rm -rf "$work"
+  return "$rc"
+}
+if [[ -n "$root" && -f "$root/Cargo.toml" ]]; then
+  mroot=""
+  if [[ -f "$manifest_file" ]] && IFS= read -r line <"$manifest_file" && [[ "$line" == root$'\t'* ]]; then
+    mroot="${line#root$'\t'}"
+  fi
+  if [[ -n "$mroot" && "$mroot" == "$root" ]]; then
+    :   # the same tree built last: nothing to touch, cargo's mtimes are right
+  elif [[ -n "$mroot" ]] && switch_touch "$root" "$mroot"; then
+    printf '%s\n' "$root" > "$CARGO_TARGET_DIR/.cargo-shim.owner"
+  else
+    # A touch-all that failed leaves no manifest, so the next run touches everything again.
+    if touch_all "$root"; then
+      { printf 'root\t%s\n' "$root" >"$manifest_file.tmp" && mv -f "$manifest_file.tmp" "$manifest_file"; } || rm -f "$manifest_file"
+    else
+      rm -f "$manifest_file"
+    fi
+    printf '%s\n' "$root" > "$CARGO_TARGET_DIR/.cargo-shim.owner"
+  fi
+fi
+
+export CARGO_SHIM_LOCKED=1
+exec "$real" "$@"    # fd 9 stays open in cargo, so the lock is held until it exits

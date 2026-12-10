@@ -1,0 +1,3 @@
+* TODO x
+SCHEDULED: <2026-11-14 Sat +1w>
+see <2026-11-15 Sun .+3d> and <2026-11-16 Mon ++2d>

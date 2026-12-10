@@ -1,0 +1,6 @@
+[env]
+EMACSNEXT_WRITE_GUARD = "1"
+
+# Link with mold (tools/cc-mold says why). A path with a slash is relative to this folder's parent, the checkout.
+[target.x86_64-unknown-linux-gnu]
+linker = "tools/cc-mold"

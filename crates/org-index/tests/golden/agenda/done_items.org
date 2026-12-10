@@ -1,0 +1,11 @@
+* DONE finished
+SCHEDULED: <2026-11-23 Mon>
+* DONE past finished
+SCHEDULED: <2026-11-18 Wed>
+* DONE dl finished
+DEADLINE: <2026-11-24 Tue>
+* DONE dl soon
+DEADLINE: <2026-11-26 Thu>
+CLOSED: [2026-11-20 Fri 09:00]
+* CANCELLED not a keyword
+SCHEDULED: <2026-11-22 Sun>

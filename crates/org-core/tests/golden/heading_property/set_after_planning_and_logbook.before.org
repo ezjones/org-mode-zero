@@ -1,0 +1,5 @@
+* H
+CLOSED: [2026-11-22 Sun 10:00]
+:LOGBOOK:
+- x
+:END:

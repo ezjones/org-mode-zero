@@ -1,0 +1,4 @@
+* TODO restart
+SCHEDULED: <2026-11-02 Mon .+1w>
+* TODO restart days
+SCHEDULED: <2026-11-19 Thu .+2d>

@@ -1,0 +1,4 @@
+TITLE The [b:root] heading
+P Root body, see [a #h-2|the child] and outside.
+H1 Fourth level
+P Child body.

@@ -1,0 +1,22 @@
+#+TITLE: Welcome to the demo folder
+#+STARTUP: overview
+
+This is a made-up Org folder for trying the editor. Everything here is invented; the dates are
+shifted to the current week by =tools/demo-dates.sh=.
+
+* Where to start
+- [[file:projects.org][Projects]]: states, priorities, tags, progress cookies and checklists
+- [[file:agenda.org][Agenda items]]: scheduled, deadlines and repeaters for the week view
+- [[file:journal.org][Journal]]: a datetree, one heading per day
+- [[file:reading.org][Reading list]]: books and articles with ratings
+- [[file:meetings.org][Meeting notes]]: tables and links between files
+- [[file:writing/field-notes.org][Field notes]]: a long essay with footnotes and an image, for folding and export
+- [[file:ideas.org][Ideas]]: a small someday list
+
+* Things to try
+** Fold and unfold
+Press =Tab= on a heading to fold it, =Shift+Tab= to cycle the whole file.
+** Search
+Search for "kettle" across the folder.
+** Export
+Open [[file:writing/field-notes.org][Field notes]] and start the export reader.

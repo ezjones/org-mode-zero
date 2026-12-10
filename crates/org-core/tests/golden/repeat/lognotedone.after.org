@@ -1,0 +1,8 @@
+#+STARTUP: lognotedone
+* TODO x
+SCHEDULED: <2026-11-21 Sat +1w>
+:PROPERTIES:
+:LAST_REPEAT: [2026-11-21 Sat 14:03]
+:END:
+- CLOSING NOTE [2026-11-21 Sat 14:03] \\
+  bye

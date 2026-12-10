@@ -1,0 +1,2 @@
+#+PRIORITIES: A E C
+* [#B] Task

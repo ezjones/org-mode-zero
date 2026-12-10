@@ -1,0 +1,38 @@
+# The Letter template's sample. Everyone and everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# AUTHOR, ADDRESS, EMAIL and PHONE make the sender block, and AUTHOR signs the
+# letter. DATE is free text. Each TO line is one line of the recipient block, in
+# order. TITLE, if there is one, is a subject line. EXPORT_TEMPLATE names the
+# template this file is set in.
+#+AUTHOR: Helen Castellanos
+#+ADDRESS: 48 Alder Lane, Brookfield, Vermont 05036
+#+EMAIL: helen.castellanos@example.com
+#+PHONE: (802) 555-0119
+#+DATE: 27 November 2026
+#+TO: Mr Daniel Whitcombe
+#+TO: Chair, Brookfield Library Trustees
+#+TO: 3 Common Street
+#+TO: Brookfield, Vermont 05036
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: letter
+
+# The paragraph starting "Dear" is the salutation.
+Dear Mr Whitcombe,
+
+I am writing to offer the library my late father's collection of local survey
+maps, which cover the town and the three villages around it from 1887 to 1961.
+There are forty-two sheets in all, most of them annotated in his hand with the
+names of farms, mills and school districts that no longer appear anywhere else.
+
+The maps have been stored flat and dry and are in good condition. I would be
+glad for them to be consulted freely, and I ask only that they stay together and
+that anyone may copy them for study. If it would help, I can also lend the two
+notebooks in which he recorded where each annotation came from.
+
+Would the trustees be able to consider the gift at their January meeting? I am
+at home most weekday afternoons and would happily bring a few sheets in for you
+to see beforehand.
+
+# The last paragraph is the closing. The signature follows it.
+With warm regards,

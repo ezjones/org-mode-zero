@@ -1,0 +1,6 @@
+#+TODO: TODO | DONE
+#+STARTUP: lognotedone
+* DONE a
+CLOSED: [2026-11-19 Thu 14:03]
+- CLOSING NOTE [2026-11-19 Thu 14:03] \\
+  all done

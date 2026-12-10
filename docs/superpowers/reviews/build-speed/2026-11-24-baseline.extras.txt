@@ -1,0 +1,27 @@
+S6: B saw B's constant (safe)
+== gate stage times (latest .superpowers/gate/*/times.csv)
+cargo-build,0
+cargo-test,49
+fs-write-grep,0
+== nextest slowest 10
+8.880 (1529/1531) en-app::ctrl_text every_ctrl_letter_chord_drops_its_char
+6.158 (1531/1531) org-core::table_ops splices_stay_in_table
+3.917 ( 833/1531) en-app::save_refresh save_refreshes_index_and_corpus
+3.895 (1530/1531) org-core::list_ops indent_and_move_splices_stay_in_the_list
+3.870 ( 826/1531) en-app::save_refresh heading_click_in_dirty_buffer_lands_on_heading
+3.036 ( 787/1531) en-app::theme_switch bad_theme_is_err
+3.035 ( 785/1531) en-app::theme_switch preview_then_restore
+3.030 ( 784/1531) en-app::theme_switch set_theme_applies_and_saves
+3.027 ( 786/1531) en-app::theme_switch system_follows_appearance
+2.865 ( 412/1531) en-app::corpus root_switch_rebuilds
+== linker
+
+String dump of section '.comment':
+  [     0]  rustc version 1.99.1 (58cf8f9c3 2026-10-13) (Fedora 1.99.1-2.fc43)
+  [    43]  clang version 21.1.8 (Fedora 21.1.8-6.fc43)
+  [    6f]  GCC: (GNU) 15.2.1 20260123 (Red Hat 15.2.1-7)
+== link time estimate (test --no-run wall minus check --tests wall, after a one-line en-app change)
+check 118.4 s; test --no-run 178.9 s (estimate only; the second includes codegen)
+== deps/ disk
+193G	~/.cache/emacsnext/target/debug/deps
+test executables over 100 MB: 219

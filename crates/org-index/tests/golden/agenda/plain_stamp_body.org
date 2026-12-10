@@ -1,0 +1,6 @@
+* meeting notes
+Some text <2026-11-24 Tue> in a line.
+* TODO task with stamp
+See <2026-11-25 Wed 13:00> for it.
+* inactive
+Not [2026-11-26 Thu] shown.

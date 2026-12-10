@@ -1,0 +1,9 @@
+TITLE Private
+P Lead text.
+H1 Kept
+P Visible body.
+P More body.
+UL
+  LI item
+H1 Last
+P Link to a hidden heading.

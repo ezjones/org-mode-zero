@@ -1,0 +1,82 @@
+# The Short story template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE, SUBTITLE and AUTHOR head page one; the running head starts on page two.
+# LANGUAGE sets hyphenation and quotation marks. EXPORT_TEMPLATE names the
+# template this file is set in.
+#+TITLE: The Orchard Telephone
+#+AUTHOR: Wren Calloway
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: story
+
+The telephone in the orchard had not been connected since before I was born. It hung on
+the seventh post of the second row, in a green iron box with a hinged lid, and my
+grandfather had used it to call the packing shed when a bin was full. By the time I knew
+it, the wire ran twenty yards along the grass and stopped.
+
+It rang on the first night of the harvest.
+
+I was washing up. The window was open for the cool, and I stood with a plate in my hands
+while the sound came up through the dark, two short and one long, patiently, as though
+whoever it was had been told that we were slow to answer and did not mind.
+
+"Are you going to get that?" said my aunt, without looking up from her accounts.
+
+"It isn't plugged into anything."
+
+"I didn't ask you that."
+
+# A line of only "* * *", indented so that it is not a heading, is a scene
+# break. So is Org's horizontal rule, five dashes or more.
+-----
+
+My aunt Perpetua had run the orchard alone for nineteen years. She did not believe in
+luck, or in the almanac, or in leaving a ringing telephone to ring. She took the torch
+from its hook, put on her late brother's coat over her nightdress, and walked down
+between the rows with me behind her in my socks.
+
+The apples were nearly ready. You could smell them, and now and then you heard one let go
+and thud into the grass. The ringing did not stop for any of it. When she lifted the lid
+of the box, the bell was trembling under its own dust.
+
+"Calloway's," she said into the handset. It was how the family had always answered.
+
+She listened for a long time. I watched the torch, which she held against her hip, and
+which lit nothing but a patch of clover and one of my wet feet.
+
+"No," she said at last. "He's not here. He hasn't been here since the spring of the
+flood." She listened again. "I know you did. I know. We kept your supper for a week."
+
+Then she held the handset out to me.
+
+-----
+
+I have told this to very few people, and each of them has asked what the voice was like.
+It was an ordinary voice. It was a man's, a little hoarse, the voice of somebody who has
+been working out of doors and has not had anything to drink since noon. He asked me which
+row we had started on. I told him the first. He said that was a mistake, that the
+Russets on the far side always came in early on a dry year, and that if we left them
+until the end of the week we would be picking them up off the ground.
+
+Then he asked how old I was, and I told him that too, and there was a silence on the line
+so long that I thought it had gone dead, which was a foolish thing to think, considering.
+
+"Tell Pet she's done well with the trees," he said.
+
+I told her. She took the telephone back and hung it in its cradle, very gently, and shut
+the lid, and stood with her hand flat on top of the box.
+
+-----
+
+In the morning we started on the Russets. Neither of us mentioned why. The pickers came
+at eight and grumbled about the long walk to the far side with the ladders, and Perpetua
+said that anyone who preferred not to walk was welcome to go home. By Friday the bins
+were stacked three high in the shed, and on Saturday it blew a gale that took every apple
+still hanging in the county.
+
+She had the post and its box taken out that winter, when the ground was soft. The man who
+did it wanted to know if she would like to keep the telephone as an ornament. She thought
+about it for longer than the question deserved, and then she carried it indoors and set
+it on the dresser, between the blue jug and the photograph, where it is still.
+
+It has not rung. I dust it on Sundays, and at harvest I leave the window open.

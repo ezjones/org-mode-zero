@@ -1,0 +1,6 @@
+* TODO first only shows
+DEADLINE: <2026-11-23 Mon --3d>
+* TODO first only not yet
+DEADLINE: <2026-11-29 Sun --3d>
+* TODO repeating first only
+DEADLINE: <2026-11-23 Mon +1w --3d>

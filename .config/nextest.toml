@@ -1,0 +1,21 @@
+# cargo-nextest profiles (docs: build-speed plan, Task 9). No env here: nextest ignores [profile.X.env];
+# tools/gate.sh exports WAYLAND_DISPLAY and EMACSNEXT_WRITE_GUARD.
+# `task`: the quick gate. `nightly`: everything, #[ignore] perf tests included (run with --release and
+# --run-ignored ignored-only by tools/gate.sh --full). Doctests are not run by nextest: `cargo test --doc`.
+
+[profile.default]
+fail-fast = true
+
+[profile.task]
+test-threads = 24
+fail-fast = true
+# slowest test is about 9 s; flag at 45 s (5x), never kill before 180 s.
+slow-timeout = { period = "45s", terminate-after = 4 }
+status-level = "fail"
+final-status-level = "fail"
+
+[profile.nightly]
+test-threads = 24
+fail-fast = true
+# perf tests run in release and are timed against budgets: generous limit.
+slow-timeout = { period = "120s", terminate-after = 5 }

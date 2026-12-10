@@ -1,0 +1,5 @@
+#+TODO: TODO(t!) NEXT(n!) | DONE(d!)
+* DONE a
+- State "DONE"       from "TODO"       [2026-11-19 Thu 14:03]
+- State "TODO"       from "NEXT"       [2026-11-18 Wed 09:00]
+body

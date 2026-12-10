@@ -1,0 +1,16 @@
+#+TITLE: Results
+#+BEGIN_SRC emacs-lisp :exports results
+(error "must not run")
+#+END_SRC
+
+#+RESULTS:
+: old result
+
+#+BEGIN_SRC sh :exports both :eval yes
+echo run
+#+END_SRC
+
+#+RESULTS:
+| 1 | 2 |
+Inline src_sh{echo x} and call_foo().
+#+CALL: foo()

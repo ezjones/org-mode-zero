@@ -1,0 +1,23 @@
+[package]
+name = "en-editor"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "en_editor"
+path = "src/lib.rs"
+
+[dependencies]
+gpui-kit.workspace = true
+org-core = { path = "../org-core" }
+org-view = { path = "../org-view" }
+en-ext = { path = "../en-ext" }
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
+org-fixtures = { path = "../org-fixtures" }
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+#+TITLE: Footnotes
+A reference[fn:1] and an inline one[fn:: inline text].
+
+Kept text cites[fn:hidden] and[fn:: anonymous].
+
+[fn:1] The definition.
+* Hidden :noexport:
+[fn:hidden] Defined in hidden.

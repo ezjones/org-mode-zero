@@ -1,0 +1,55 @@
+#+TITLE: Agenda items
+#+TODO: TODO NEXT | DONE
+#+STARTUP: showall
+#+CATEGORY: week
+
+Items spread across one week so the agenda view is full. Repeaters: =+1w= (shift), =.+1d= (from
+completion), =++1m= (next future date).
+
+* Monday
+** TODO Water the plants
+SCHEDULED: <2026-12-07 Mon .+3d>
+** TODO Stand-up notes
+SCHEDULED: <2026-12-07 Mon 09:30 +1w>
+** TODO Plan the week
+SCHEDULED: <2026-12-07 Mon 08:30>
+* Tuesday
+** TODO Dentist appointment
+SCHEDULED: <2026-12-08 Tue 14:00-15:00>
+** TODO Send the invoice
+DEADLINE: <2026-12-08 Tue -2d>
+** NEXT Morning pages
+SCHEDULED: <2026-12-08 Tue .+1d>
+* Wednesday
+** TODO Pay the rent
+DEADLINE: <2026-12-09 Wed ++1m>
+** TODO Call the plumber
+SCHEDULED: <2026-12-09 Wed 11:00>
+** TODO Team lunch
+<2026-12-09 Wed 12:30-13:30>
+* Thursday
+** TODO Submit the quarterly report
+DEADLINE: <2026-12-10 Thu 17:00> SCHEDULED: <2026-12-09 Wed>
+** TODO Book the train tickets
+SCHEDULED: <2026-12-10 Thu>
+** DONE Back up the laptop
+CLOSED: [2026-12-10 Thu 07:50] SCHEDULED: <2026-12-10 Thu +1w>
+* Friday
+** TODO Finish the slide deck
+DEADLINE: <2026-12-11 Fri>
+** TODO Water the herbs
+SCHEDULED: <2026-12-11 Fri +2d>
+** TODO Film night
+<2026-12-11 Fri 20:00>
+* Weekend
+** TODO Market run
+SCHEDULED: <2026-12-12 Sat 09:00>
+** TODO Long walk
+<2026-12-13 Sun 10:00>--<2026-12-13 Sun 13:00>
+** TODO Review next week
+SCHEDULED: <2026-12-13 Sun 18:00 +1w>
+* Later
+** TODO Renew the passport
+DEADLINE: <2026-12-24 Thu -2w>
+** TODO Plan the holiday meal
+DEADLINE: <2026-12-23 Wed -1w>

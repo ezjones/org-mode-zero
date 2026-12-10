@@ -1,0 +1,90 @@
+# The Report template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE, SUBTITLE, AUTHOR and DATE make the title block. Headings are numbered
+# sections, and a two-level contents stands ahead of the text ("#+OPTIONS: toc:1"
+# for one level, toc:nil for none). EXPORT_TEMPLATE names the template this file
+# is set in.
+#+TITLE: Night Buses on the Hill Routes
+#+SUBTITLE: A review of the first year of the half-hourly timetable
+#+AUTHOR: Priya Lonsdale
+#+DATE: April 2026
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: report
+
+# UNNUMBERED leaves a heading without a number: for a summary or a preface.
+* Summary
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+
+In April 2025 the three hill routes moved from an hourly to a half-hourly service after
+nine in the evening. Over the following year night boardings rose by a little over half,
+and most of the rise came from people who had not used the buses after dark before.[fn:count]
+The review recommends keeping the timetable and moving one late departure.
+
+* Background
+
+The hill estates sit above the town with one road in and a long flight of steps. Before
+the change, a missed bus after nine meant an hour's wait or a walk of forty minutes, and
+the evening service carried fewer people each winter.
+
+** The old timetable
+
+Buses left the interchange at a quarter past each hour. Connections from the last two
+trains were not held, and drivers had no way to know that a train was late.
+
+** What changed
+
+- A bus every half hour on all three routes until midnight.
+- The last departure held for up to eight minutes for a late train.
+- Lit shelters at the five busiest stops.
+
+* Findings
+
+** Boardings
+
+# CAPTION above a table or a lone image makes it a numbered figure or table.
+# ATTR_HTML's :width sets how wide the image is set.
+#+CAPTION: Night boardings by quarter, in the year before (grey) and the year after (blue) the change.
+#+ATTR_HTML: :width 100%
+[[file:images/night-riders.png]]
+
+Growth was slow at first and fastest in the winter quarter, when the shelters were in and
+the evenings were longest. Table rows below give the same figures by route.
+
+# A line of dashes inside a table makes the rows above it the header.
+#+CAPTION: Night boardings by route, before and after.
+| Route            | Year before | Year after | Change |
+|------------------+-------------+------------+--------|
+| 11 Beacon Rise   |       9,840 |     16,310 |  +66 % |
+| 12 Cold Spring   |       7,215 |     10,480 |  +45 % |
+| 14 Quarry Top    |       4,390 |      6,050 |  +38 % |
+| All three routes |      21,445 |     32,840 |  +53 % |
+
+** Reliability
+
+Nine departures in ten left within three minutes of time. Holding the last bus for the
+train caused most of the late running, and it was also the change riders praised most.[fn:hold]
+
+#+begin_quote
+I used to leave my own sister's table at half past eight. Now I stay for the washing up.
+#+end_quote
+
+* Recommendations
+
+1. Keep the half-hourly service and review it again in two years.
+2. Move the 23:15 departure to 23:25 to meet the later train without holding.
+3. Light the two remaining stops on route 14.
+
+* Method and sources
+:PROPERTIES:
+:UNNUMBERED: t
+:END:
+
+Boardings come from ticket machine records for the twelve months either side of the
+change. Comments were collected on board over two weeks in February.
+
+[fn:count] A boarding is one person getting on once; a return journey counts twice.
+
+[fn:hold] The hold is limited to eight minutes so that the next departure is not delayed.

@@ -1,0 +1,36 @@
+TITLE Lists
+UL
+  LI one
+  LI two
+    UL
+      LI nested a
+        OL
+          LI deep ordered
+      LI nested b
+    P second paragraph of two
+  LI [ ] unchecked
+  LI [X] checked
+  LI [-] partial
+P Between.
+OL
+  LI first
+  LI third with a counter
+  LI [X] counter and box
+P Between again.
+DL
+  LI
+    DT term
+    P description
+  LI
+    DT [b:bold term]
+    P description over two lines
+  LI [X]
+    DT boxed term
+    P boxed description
+  LI
+    DT empty
+P Between once more.
+UL
+  LI item with a block
+    CODE sh echo hi⏎
+  LI after

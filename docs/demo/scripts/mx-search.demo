@@ -1,0 +1,18 @@
+# M-x and search: the command prompt, then a text search.
+# Driven by tools/capture-media.sh (en-app --demo-script). Grammar: wait <ms>, cmd <id>, type <text>, open <path>, mark <name>.
+wait 1500
+open welcome.org
+wait 800
+cmd mb::execute_command
+wait 400
+type org-
+wait 1000
+mark mx
+cmd mb::quit
+wait 500
+cmd search::text
+wait 400
+type garden
+wait 1500
+mark search
+wait 300

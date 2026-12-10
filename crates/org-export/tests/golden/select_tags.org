@@ -1,0 +1,14 @@
+#+TITLE: Select
+PREAMBLE-TEXT before the first heading.
+* SECRET-UNSELECTED
+SECRET-UNSELECTED-BODY
+* Parent without the tag
+PARENT-BODY of an untagged ancestor.
+** SECRET-SIBLING
+** Chosen child :export:
+Chosen body.
+*** Grandchild
+Grandchild body.
+* Chosen top :export:
+Top body.
+** SECRET-HIDDEN :noexport:

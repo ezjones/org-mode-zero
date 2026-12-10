@@ -1,0 +1,44 @@
+#+TITLE: Reading list
+#+TODO: WANT READING | FINISHED DROPPED
+#+TAGS: fiction(f) nonfiction(n) article(a)
+#+STARTUP: overview
+
+* Currently [1/2]
+** READING The Lighthouse Ledger :fiction:
+:PROPERTIES:
+:AUTHOR: A. Example
+:PAGES: 312
+:RATING:
+:END:
+Slow start, but the harbour chapters are lovely.
+** READING Notes on Patient Gardening :nonfiction:
+:PROPERTIES:
+:AUTHOR: B. Sample
+:PAGES: 188
+:END:
+* Queue
+** WANT A Short History of Maps :nonfiction:
+:PROPERTIES:
+:AUTHOR: C. Placeholder
+:END:
+** WANT The Quiet Orchard :fiction:
+** WANT Why we fold paper :article:
+[[https://example.com/articles/folding][example.com/articles/folding]]
+* Finished
+** FINISHED Winter in the Valley :fiction:
+CLOSED: [2026-11-14 Sat 21:30]
+:PROPERTIES:
+:RATING: 4
+:END:
+A good rainy-week book.
+** FINISHED Small Tools, Big Habits :nonfiction:
+CLOSED: [2026-10-29 Thu 22:10]
+:PROPERTIES:
+:RATING: 5
+:END:
+#+BEGIN_QUOTE
+Make the next step so small you cannot say no.
+#+END_QUOTE
+** DROPPED The Endless Index :fiction:
+CLOSED: [2026-10-02 Fri 20:00]
+Did not hold my attention.

@@ -1,0 +1,11 @@
++work-home	Alpha | Gamma | Eta | Theta
+work|home	Alpha | Beta | Gamma | Delta | Epsilon | Eta | Theta
+work&urgent	Alpha | Eta | Theta
+TODO="NEXT"	Beta
+PRIORITY="A"	Beta
+work+TODO="TODO"	Alpha | Theta
+-work	Delta | Epsilon | Zeta | Iota
+home	Beta | Delta | Epsilon
+ft	Alpha | Beta | Gamma | Delta | Epsilon | Zeta | Eta | Theta | Iota
++	Alpha | Beta | Gamma | Delta | Epsilon | Zeta | Eta | Theta | Iota
+TODO=	

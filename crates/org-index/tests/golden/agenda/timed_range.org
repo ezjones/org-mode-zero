@@ -1,0 +1,8 @@
+* TODO meeting
+SCHEDULED: <2026-11-23 Mon 10:00-11:30>
+* TODO call
+SCHEDULED: <2026-11-23 Mon 08:15>
+* TODO untimed
+SCHEDULED: <2026-11-23 Mon>
+* TODO late meeting
+SCHEDULED: <2026-11-23 Mon 14:00-15:00>

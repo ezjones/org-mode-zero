@@ -1,0 +1,33 @@
+#+TITLE: Lists
+- one
+- two
+  - nested a
+    1. deep ordered
+  - nested b
+
+  second paragraph of two
+- [ ] unchecked
+- [X] checked
+- [-] partial
+
+Between.
+
+1. first
+2. [@3] third with a counter
+3. [@7] [X] counter and box
+
+Between again.
+
+- term :: description
+- *bold term* :: description over
+  two lines
+- [X] boxed term :: boxed description
+- empty ::
+
+Between once more.
+
++ item with a block
+  #+BEGIN_SRC sh
+  echo hi
+  #+END_SRC
++ after

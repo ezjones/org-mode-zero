@@ -1,0 +1,4 @@
+* TODO weekly future
+SCHEDULED: <2026-11-25 Wed +1w>
+* TODO every two days
+SCHEDULED: <2026-11-24 Tue +2d>

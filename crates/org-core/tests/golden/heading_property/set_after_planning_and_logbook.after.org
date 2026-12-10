@@ -1,0 +1,8 @@
+* H
+CLOSED: [2026-11-22 Sun 10:00]
+:PROPERTIES:
+:ICON:     scroll
+:END:
+:LOGBOOK:
+- x
+:END:

@@ -1,0 +1,6 @@
+#+TODO: TODO(t!) NEXT(n!) | DONE(d!)
+#+STARTUP: nologstatesreversed
+* DONE a
+- State "TODO"       from "NEXT"       [2026-11-18 Wed 09:00]
+- State "DONE"       from "TODO"       [2026-11-19 Thu 14:03]
+body

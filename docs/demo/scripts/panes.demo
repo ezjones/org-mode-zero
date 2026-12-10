@@ -1,0 +1,17 @@
+# Panes: two files side by side and the outline pane.
+# Driven by tools/capture-media.sh (en-app --demo-script). Grammar: wait <ms>, cmd <id>, type <text>, open <path>, mark <name>.
+wait 1500
+open projects.org
+wait 800
+cmd editor::cycle_global
+wait 300
+cmd editor::cycle_global
+wait 400
+cmd pane::split_right
+wait 600
+open meetings.org
+wait 800
+cmd pane::outline
+wait 1200
+mark panes
+wait 300

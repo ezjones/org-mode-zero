@@ -1,0 +1,8 @@
+* TODO late three
+SCHEDULED: <2026-11-18 Wed>
+* NEXT late one
+SCHEDULED: <2026-11-20 Fri>
+* TODO today
+SCHEDULED: <2026-11-21 Sat>
+* TODO long ago
+SCHEDULED: <2026-09-01 Tue>

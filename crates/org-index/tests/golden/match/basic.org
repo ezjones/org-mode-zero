@@ -1,0 +1,11 @@
+#+TODO: TODO NEXT | DONE
+#+FILETAGS: :ft:
+* TODO Alpha :work:urgent:
+* NEXT [#A] Beta :work:home:
+* DONE Gamma :work:
+* Delta :home:
+** TODO Epsilon
+* TODO [#B] Zeta :urgent:
+** Eta :work:
+*** TODO Theta
+* Iota

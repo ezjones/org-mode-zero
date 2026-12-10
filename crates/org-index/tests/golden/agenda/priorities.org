@@ -1,0 +1,8 @@
+* TODO [#C] low
+SCHEDULED: <2026-11-23 Mon>
+* TODO [#A] high
+SCHEDULED: <2026-11-23 Mon>
+* TODO plain
+SCHEDULED: <2026-11-23 Mon>
+* TODO [#B] mid
+SCHEDULED: <2026-11-23 Mon>

@@ -1,0 +1,4 @@
+#+STARTUP: logdone
+* TODO x
+SCHEDULED: <2026-11-14 Sat +1w>
+- State "DONE"       from "NEXT"       [2026-11-01 Sun 09:00]

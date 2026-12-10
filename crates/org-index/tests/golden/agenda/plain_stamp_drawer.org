@@ -1,0 +1,9 @@
+* props
+:PROPERTIES:
+:WHEN: <2026-11-24 Tue>
+:END:
+* props and body
+:PROPERTIES:
+:X: y
+:END:
+<2026-11-25 Wed>

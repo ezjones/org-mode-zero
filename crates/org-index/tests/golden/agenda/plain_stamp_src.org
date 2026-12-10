@@ -1,0 +1,6 @@
+* code
+#+begin_src org
+<2026-11-24 Tue> in a block
+#+end_src
+* after
+<2026-11-25 Wed> outside

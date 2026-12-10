@@ -1,0 +1,11 @@
+# Tables: the meeting notes with their tables.
+# Driven by tools/capture-media.sh (en-app --demo-script). Grammar: wait <ms>, cmd <id>, type <text>, open <path>, mark <name>.
+wait 1500
+open meetings.org
+wait 800
+cmd editor::cycle_global
+wait 300
+cmd editor::cycle_global
+wait 1200
+mark tables
+wait 300

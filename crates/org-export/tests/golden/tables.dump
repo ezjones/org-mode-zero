@@ -1,0 +1,33 @@
+TITLE Tables
+TABLE
+  TR head
+    TD h1
+    TD h2
+  TR body
+    TD a
+    TD [b:b]
+  TR body
+    TD
+    TD d
+  TR body
+    TD e
+    TD f
+P Between.
+TABLE
+  TR body
+    TD x
+    TD y
+  TR body
+    TD 1
+    TD 2
+P Cookie.
+TABLE
+  TR head
+    TD a
+    TD b
+  TR body
+    TD 1
+    TD 2
+TABLE
+  TR body
+    TD only

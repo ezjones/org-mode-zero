@@ -1,0 +1,120 @@
+# The Document template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# The keyword lines below describe the document. TITLE, SUBTITLE, AUTHOR, DATE and
+# EMAIL make the title block. LANGUAGE sets hyphenation and quotation marks.
+# EXPORT_TEMPLATE names the template this file is set in.
+#+TITLE: The Harbour Street Garden Handbook
+#+SUBTITLE: How we share the beds, the water and the work
+#+AUTHOR: Marta Quill
+#+DATE: Spring 2026
+#+EMAIL: marta@example.org
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: document
+
+This handbook is for everyone who keeps a bed at the Harbour Street garden. It says
+what we expect of each other, when the water runs and who to ask when something breaks.
+Read it once in spring; it is short on purpose.
+
+# TOC places a contents list where it stands, here with two levels of headings.
+# (#+OPTIONS: toc:2 would instead put one under the title block, toc:nil none.)
+#+TOC: headlines 2
+
+# Headings are sections. *bold*, /italic/, _underline_, +strike+, ~code~ and =verbatim=.
+* Joining the garden
+
+A bed is yours for *one growing season* and can be renewed each /February/. New members
+pay a _small deposit_ for the shed key, which is +cash only+ now payable by transfer.
+The gate code changes monthly; ask the steward rather than writing it on the fence.[fn:code]
+Our notice board lives at [[https://example.org/garden][the garden page]], and the rules
+about water are under [[*Watering]].
+
+# A quote block.
+#+begin_quote
+Leave the path wider than you found it, and the tap tighter.
+#+end_quote
+
+** What you get
+
+# A plain list, and a numbered one.
+- One raised bed, about two metres by one.
+- A share of the compost, the barrows and the hand tools.
+- A hook in the shed for your gloves.
+
+** Your first week
+
+1. Meet the steward and collect a key.
+2. Label your bed with your name.
+3. Add your phone number to the shed list.
+
+* The plot
+
+# CAPTION above a table or a lone image makes it a numbered figure.
+# ATTR_HTML's :width sets how wide the image is set.
+#+CAPTION: The plot from above: eight beds, the paths, the shed and two water barrels.
+#+ATTR_HTML: :width 90%
+[[file:images/garden-plan.png]]
+
+The beds nearest the shed get the afternoon shade. Plant lettuce there and keep the
+tomatoes on the far side of the main path.
+
+* Watering
+
+The barrels are filled from the roof. When they run low, the tap is open on the days
+below; a "dry week" means barrels only.
+
+# A line of dashes inside a table makes the rows above it the header.
+#+CAPTION: Tap hours through the season.
+| Months          | Days            | Hours         |
+|-----------------+-----------------+---------------|
+| April and May   | Saturday        | 8 to 10       |
+| June to August  | Tuesday, Friday | 7 to 9        |
+| September       | Saturday        | 9 to 11       |
+
+# A descriptive list: "- term :: description".
+- Steward :: Holds the keys and settles questions about beds.
+- Water lead :: Checks the barrels and the hose each week.
+- Compost lead :: Turns the heap and says when it is ready.
+
+** Reading the meter
+
+# A source block keeps its spacing; the word after begin_src names the language.
+The water lead keeps a small script, ~meter.py~, that totals the readings in =litres=:
+
+#+begin_src python
+readings = [1204, 1219, 1251, 1260]
+used = [b - a for a, b in zip(readings, readings[1:])]
+print(f"litres this month: {sum(used)}")
+#+end_src
+
+# Lines starting with ": " are an example, set as written.
+: 2026-06-02  barrel A  full
+: 2026-06-02  barrel B  half
+
+* Shared work
+
+Everyone gives *two mornings* a season to the common ground.[fn:mornings] A note on the
+board is enough to swap a date.
+
+# Five dashes are a rule (a scene break).
+-----
+
+# A centred block.
+#+begin_center
+Work mornings start at nine.\\
+Tea is at half past ten.
+#+end_center
+
+# A verse block keeps its line breaks and indentation.
+#+begin_verse
+Water the roots and not the leaves,
+    shut the gate behind you,
+leave a bean for the next one.
+#+end_verse
+
+# A raw line for one format only: this one appears in HTML and nowhere else.
+#+HTML: <p class="note">Printed copies are kept in the shed.</p>
+
+[fn:code] The code is also written inside the lid of the first-aid box.
+
+[fn:mornings] Mornings missed for illness are not made up; just tell the steward.

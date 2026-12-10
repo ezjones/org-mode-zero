@@ -1,0 +1,8 @@
+crates/org-core/tests/golden/** -text
+crates/org-core/tests/golden/outline/* -text
+crates/org-core/tests/golden/link/* -text
+crates/org-core/tests/golden/list/* -text
+crates/org-core/tests/golden/date/* -text
+crates/org-core/tests/golden/table/* -text
+crates/org-core/tests/golden/property/* -text
+crates/org-export/tests/golden/** -text

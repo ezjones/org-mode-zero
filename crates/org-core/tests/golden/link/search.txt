@@ -1,0 +1,36 @@
+5 heading
+error: No match for fuzzy expression: *TODO Alpha task
+error: No match for fuzzy expression: *Alpha task [1/3]
+7 heading
+16 heading
+20 heading
+error: No match for fuzzy expression: *Delta [2/5]
+12 heading
+12 heading
+7 heading
+error: No match for fuzzy expression: *Missing
+error: No match for fuzzy expression: *Alpha
+7 heading
+error: No match for custom ID: nope
+error: No match for fuzzy expression: 12
+17 text
+18 text
+error: No match for fuzzy expression: plain words
+error: No match for fuzzy expression: Plain Words
+error: No match for fuzzy expression: sits in this
+error: No match for fuzzy expression: nothing here
+5 heading
+5 heading
+7 heading
+12 heading
+5 heading
+7 heading
+error: No match for custom ID: 
+error: No match for fuzzy expression: *
+17 text
+18 text
+error: No match for fuzzy expression: Gamma
+error: No match for fuzzy expression: COMMENT Epsilon
+23 heading
+16 heading
+error: Invalid search string "   "

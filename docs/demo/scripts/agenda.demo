@@ -1,0 +1,9 @@
+# Agenda: the week view.
+# Driven by tools/capture-media.sh (en-app --demo-script). Grammar: wait <ms>, cmd <id>, type <text>, open <path>, mark <name>.
+wait 1500
+open welcome.org
+wait 800
+cmd app::agenda_week
+wait 2000
+mark agenda
+wait 300

@@ -1,0 +1,19 @@
+#+TITLE: Ideas
+#+STARTUP: content
+
+* Someday
+** A tiny weather station on the balcony
+** Learn to read a topographic map
+** Start a seed library :garden:
+* Maybe
+** Visit the coast in spring
+** Try a week without the phone
+* Lists
+- Things that smell like rain
+  1. wet pavement
+  2. cut grass
+  3. cold stone
+- Good names for a cat
+  - Biscuit
+  - Juniper
+  - Marmalade

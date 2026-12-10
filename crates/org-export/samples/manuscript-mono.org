@@ -1,0 +1,55 @@
+# The Plain manuscript (mono) template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE, SUBTITLE and AUTHOR head page one. Nothing else is added: for the
+# contact block, word count and running head that editors ask for, use the
+# Standard manuscript template. EXPORT_TEMPLATE names the template this file
+# is set in.
+#+TITLE: Notes from the Weather Station
+#+SUBTITLE: A working draft
+#+AUTHOR: Tobias Vann
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: manuscript-mono
+
+The station stands on the only flat ground for nine miles, a concrete hut with a
+mast beside it and a rain gauge that the sheep have learned to drink from. I was
+sent up in April to keep the readings while the automatic equipment was mended.
+It is now September and nobody has said anything about the equipment.
+
+Three times a day I go out with a pencil. I read the two thermometers, the dry
+and the wet, and tap the glass of the barometer, and look for a long while at
+the cloud. The book asks for the amount of sky covered, in eighths. I have
+become /particular/ about eighths.
+
+# A heading divides the draft into parts.
+* The instruments
+
+What came up with me, in the order I unpacked it:
+
+- two thermometers in a louvred box, painted white;
+- a gauge, a measuring glass and a spare funnel;
+- the book, ruled in red, with a pencil on a string.
+
+The wind vane was here already. It sticks in the north-west, which is the right
+answer often enough that it was some weeks before I noticed.[fn:1]
+
+# A line of five or more hyphens is a scene break.
+-----
+
+* The visitor
+
+In August a man walked up from the valley to ask whether it would rain on
+Saturday. His daughter was to be married out of doors. I explained that I only
+write down what has already happened, and he considered this, and then asked
+what had happened on that Saturday in other years.
+
+We sat on the step with the old books across our knees until the light went.
+
+#+BEGIN_QUOTE
+Wet, wet, fine, wet, fine with high cloud, snow.
+#+END_QUOTE
+
+He seemed much cheered by the snow, which he said she would never have forgiven
+and now could not blame him for, and he went down again in the dusk whistling.
+
+[fn:1] I have since oiled it. It now sticks in the south.

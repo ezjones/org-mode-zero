@@ -1,0 +1,9 @@
+TITLE Results
+CODE emacs-lisp (error "must not run")⏎
+EXAMPLE old result⏎
+CODE sh echo run⏎
+TABLE
+  TR body
+    TD 1
+    TD 2
+P Inline src_sh{echo x} and call_foo().

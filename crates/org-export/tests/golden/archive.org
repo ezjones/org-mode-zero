@@ -1,0 +1,8 @@
+#+TITLE: Archive
+* Live
+Live body.
+* Old :ARCHIVE:
+SECRET-ARCHIVE-BODY
+** SECRET-ARCHIVE-CHILD
+* After
+After body.

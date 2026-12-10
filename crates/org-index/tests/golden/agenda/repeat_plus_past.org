@@ -1,0 +1,4 @@
+* TODO weekly
+SCHEDULED: <2026-11-02 Mon +1w>
+* TODO daily
+SCHEDULED: <2026-11-19 Thu +1d>

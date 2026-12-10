@@ -1,0 +1,80 @@
+# The Resume, classic template's sample. Everyone and everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE is the name. EMAIL, PHONE, ADDRESS, WEBSITE and LINKEDIN make the contact
+# line (SUBTITLE, if any, stands under the name). EXPORT_TEMPLATE names the
+# template this file is set in.
+#+TITLE: Priya Raman
+#+SUBTITLE: Civil engineer, water and flood resilience
+#+EMAIL: priya.raman@example.com
+#+PHONE: (503) 555-0182
+#+ADDRESS: Portland, Oregon
+#+WEBSITE: priyaraman.example.com
+#+LINKEDIN: linkedin.com/in/priyaraman-example
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: resume-classic
+
+# Text before the first heading stands under the contact line.
+Chartered civil engineer with nine years in drainage, river and coastal works.
+Takes schemes from first survey to handover and explains them plainly to the
+people who live beside them.
+
+# A level-1 heading is a section.
+* Experience
+
+# A level-2 heading is an entry: its title is the role or degree. ORG, LOCATION
+# and DATES make the entry line; DATES is free text. What follows is the detail.
+** Senior Project Engineer
+:PROPERTIES:
+:ORG: Cascade Waterworks Partnership
+:LOCATION: Portland, OR
+:DATES: 2021 – present
+:END:
+- Led design of a 2.4 km setback levee and 18 ha of restored floodplain, cutting
+  the modelled 100-year flood depth in the old town by 0.6 m.
+- Ran a team of five and a $7.8M construction budget; delivered two months early.
+- Wrote the district's culvert replacement ranking, now used for all 340 crossings.
+
+** Project Engineer
+:PROPERTIES:
+:ORG: Harbour & Finch Consulting
+:LOCATION: Seattle, WA
+:DATES: 2017 – 2021
+:END:
+- Designed stormwater retrofits for 11 streets, treating runoff from 36 ha.
+- Built the hydraulic models behind three successful state grant applications.
+
+** Graduate Engineer
+:PROPERTIES:
+:ORG: Tamsin County Public Works
+:LOCATION: Tamsin, WA
+:DATES: 2015 – 2017
+:END:
+- Surveyed and inspected bridges, culverts and tide gates after winter storms.
+
+* Education
+** M.S. Civil and Environmental Engineering
+:PROPERTIES:
+:ORG: Northfield Institute of Technology
+:LOCATION: Northfield, WA
+:DATES: 2013 – 2015
+:END:
+Thesis on sediment transport through fish-passable culverts.
+
+** B.Tech. Civil Engineering
+:PROPERTIES:
+:ORG: Lakeshore College of Engineering
+:LOCATION: Kochi, India
+:DATES: 2009 – 2013
+:END:
+
+# A section whose body is a plain list is a skills list.
+* Skills
+- *Modelling:* HEC-RAS (1D and 2D), SWMM, InfoWorks ICM
+- *Design and mapping:* Civil 3D, QGIS, ArcGIS Pro, Python
+- *Delivery:* NEC and public works contracts, permitting, community consultation
+- *Languages:* English, Malayalam, Tamil; conversational Spanish
+
+* Licences and Service
+- Professional Engineer, Oregon and Washington
+- Volunteer mentor, Women in Water Engineering, since 2019

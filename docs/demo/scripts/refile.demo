@@ -1,0 +1,18 @@
+# Refile: the refile prompt with a typed target.
+# Driven by tools/capture-media.sh (en-app --demo-script). Grammar: wait <ms>, cmd <id>, type <text>, open <path>, mark <name>.
+wait 1500
+open projects.org
+wait 800
+cmd editor::cycle_global
+wait 300
+cmd editor::cycle_global
+wait 600
+cmd editor::down
+cmd editor::down
+cmd editor::down
+cmd editor::refile
+wait 500
+type website
+wait 1200
+mark refile
+wait 300

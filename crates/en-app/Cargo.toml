@@ -1,0 +1,45 @@
+[package]
+name = "en-app"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "en_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "orgsidian"
+path = "src/main.rs"
+
+[dependencies]
+gpui-kit.workspace = true
+org-core = { path = "../org-core" }
+org-index = { path = "../org-index" }
+org-store = { path = "../org-store" }
+org-export = { path = "../org-export" }
+image = { version = "0.25.10", default-features = false }
+org-view = { path = "../org-view", features = ["serde"] }
+en-editor = { path = "../en-editor" }
+en-ext = { path = "../en-ext" }
+en-search = { path = "../en-search" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+blake3 = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+global-hotkey = "0.10.0"
+async-channel = "2.5.0"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
+tempfile = "3"
+ttf-parser = "0.25"
+org-fixtures = { path = "../org-fixtures" }
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+#+TODO: TODO(t) | DONE(d!)
+#+STARTUP: logdrawer overview
+* DONE a
+:LOGBOOK:
+- State "DONE"       from "TODO"       [2026-11-19 Thu 14:03]
+:END:
+body of a
+** child
+body
+* TODO b

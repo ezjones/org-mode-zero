@@ -1,0 +1,81 @@
+#+TITLE: Field Notes on Slow Work
+#+AUTHOR: A. Example
+#+DATE: [2026-12-04 Fri]
+#+STARTUP: overview
+
+* Introduction
+This essay collects small observations about doing things slowly and on purpose.[fn:1] It is
+invented text for the demo, but it is shaped like a real draft: sections, quotes, footnotes and
+a figure.
+
+#+CAPTION: The workbench at the start of the week.
+[[file:figures/workbench.png]]
+
+* The case for slow work
+** Starting small
+Every project begins as a pile of loose parts. The first useful act is to make the pile smaller.
+
+#+BEGIN_QUOTE
+A journey of a thousand steps still begins with finding your shoes.
+#+END_QUOTE
+
+*** Pick one thing
+Choose the task that can be finished in an hour. Finish it. Notice how that feels.
+*** Write it down
+A list is not a plan, but it is a promise you can see. See also [[file:../projects.org][the projects file]].
+** Keeping a rhythm
+Rhythm beats intensity. A little every day outlasts a burst once a month.[fn:2]
+- Same time, same place
+- Stop while it is still pleasant
+- Leave a note for tomorrow
+** When it goes wrong
+Things break: the tool, the plan, the mood. The repair is usually boring:
+1. Stop and look.
+2. Fix the smallest broken part.
+3. Carry on, slightly wiser.
+
+* Methods
+** Tools
+| Tool        | Used for           | Cost |
+|-------------+--------------------+------|
+| Notebook    | Daily notes        |    4 |
+| Pencil      | Everything else    |    1 |
+| Kitchen timer | Focus sessions   |    6 |
+** Materials
+Keep a short list of materials per project and a longer list of things you decided not to buy.
+*** Wood
+Pine is forgiving; oak is not.
+*** Paint
+Two thin coats beat one thick coat. Allow a full day between them.
+** A worked example
+Building a garden shed took three weekends, mostly because of the weather.
+#+BEGIN_EXAMPLE
+Weekend 1: ground and slabs
+Weekend 2: frame and roof
+Weekend 3: paint and shelves
+#+END_EXAMPLE
+
+* Results
+** What worked
+- Short sessions with a clear end
+- Photographing the work each evening
+- Telling one friend the plan
+** What did not
+- Trying to do a month of work in a weekend
+- Skipping the list
+
+#+BEGIN_QUOTE
+The work you do slowly is the work you still like next year.
+#+END_QUOTE
+
+* Conclusion
+Slow work is not slower in the end. It is steadier, and it leaves room to notice things.[fn:3]
+Next steps are in [[file:../agenda.org][the agenda file]].
+
+* Footnotes
+
+[fn:1] Slow here means unhurried, not idle.
+
+[fn:2] Consider this a rule of thumb, not a law.
+
+[fn:3] Visit https://example.org/slow for a longer version of this argument.

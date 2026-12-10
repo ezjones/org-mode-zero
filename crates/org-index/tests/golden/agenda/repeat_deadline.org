@@ -1,0 +1,4 @@
+* TODO dl weekly
+DEADLINE: <2026-11-16 Mon +1w>
+* TODO dl monthly
+DEADLINE: <2026-11-25 Wed +1m>

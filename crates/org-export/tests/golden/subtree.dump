@@ -1,0 +1,8 @@
+TITLE OUTSIDE-FILETITLE
+P OUTSIDE-PREAMBLE
+H1 OUTSIDE-TOP
+H2 The [b:root] heading
+P Root body, see [a #h-2|the child] and [a #h-3|outside].
+H4 Fourth level
+P Child body.
+H2 OUTSIDE-AFTER

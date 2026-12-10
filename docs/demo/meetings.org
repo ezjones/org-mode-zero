@@ -1,0 +1,41 @@
+#+TITLE: Meeting notes
+#+STARTUP: overview
+
+* Weekly sync [2026-12-07 Mon 09:30]
+:PROPERTIES:
+:ATTENDEES: Alex, Sam, Robin
+:END:
+** Status
+| Area     | Owner | State   | Next step            |
+|----------+-------+---------+----------------------|
+| Landing  | Sam   | Draft   | Review copy Thursday |
+| Photos   | Robin | Blocked | Chase the studio     |
+| Shed     | Alex  | On time | Lay slabs Tuesday    |
+** Decisions
+- Ship the landing page after one more review.
+- Photos move to next week; see [[file:projects.org::*Website refresh][Website refresh]].
+** Actions
+- [ ] Sam: send copy to review ([[file:writing/field-notes.org][tone guide]])
+- [ ] Robin: call the studio
+- [X] Alex: book the compactor
+
+* Planning call [2026-12-03 Thu 15:00]
+:PROPERTIES:
+:ATTENDEES: Alex, Jordan
+:END:
+** Budget
+| Item       | Estimate | Actual |
+|------------+----------+--------|
+| Timber kit |      420 |    436 |
+| Slabs      |      120 |    ~95 |
+| Paint      |       60 |        |
+| Total      |      600 |        |
+** Notes
+Follow-ups live in [[file:agenda.org][agenda items]] and the [[file:journal.org][journal]].
+
+* Retro [2026-11-30 Mon 10:00]
+** Went well
+- Quiet week, steady progress
+** To improve
+- Fewer meetings
+- Write notes straight after the call

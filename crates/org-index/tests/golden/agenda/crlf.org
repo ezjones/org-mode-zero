@@ -1,0 +1,5 @@
+* TODO crlf one
+SCHEDULED: <2026-11-23 Mon>
+* TODO crlf deadline
+DEADLINE: <2026-11-25 Wed>
+body <2026-11-24 Tue>

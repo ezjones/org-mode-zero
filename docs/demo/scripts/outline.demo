@@ -1,0 +1,11 @@
+# Outline: the projects file with every heading open.
+# Driven by tools/capture-media.sh (en-app --demo-script). Grammar: wait <ms>, cmd <id>, type <text>, open <path>, mark <name>.
+wait 1500
+open projects.org
+wait 800
+cmd editor::cycle_global
+wait 400
+cmd editor::cycle_global
+wait 1200
+mark outline
+wait 300

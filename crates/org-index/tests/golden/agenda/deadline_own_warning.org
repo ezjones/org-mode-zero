@@ -1,0 +1,8 @@
+* TODO warn 3 shows
+DEADLINE: <2026-11-23 Mon -3d>
+* TODO warn 3 not yet
+DEADLINE: <2026-11-26 Thu -3d>
+* TODO warn 10
+DEADLINE: <2026-12-01 Tue -10d>
+* TODO warn 20
+DEADLINE: <2026-12-10 Thu -20d>

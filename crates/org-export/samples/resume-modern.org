@@ -1,0 +1,73 @@
+# The Resume, modern template's sample. Everyone and everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE is the name. EMAIL, PHONE, ADDRESS, WEBSITE and LINKEDIN make the contact
+# line (SUBTITLE, if any, stands under the name). EXPORT_TEMPLATE names the
+# template this file is set in.
+#+TITLE: Mateo Okafor
+#+SUBTITLE: Product designer for health and public services
+#+EMAIL: mateo.okafor@example.com
+#+PHONE: (312) 555-0147
+#+ADDRESS: Chicago, Illinois
+#+WEBSITE: mateookafor.example.com
+#+LINKEDIN: linkedin.com/in/mateookafor-example
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: resume-modern
+
+# Text before the first heading stands under the contact line.
+Designer with eight years of turning long, confusing forms into services people
+finish. Researches in the field, prototypes early and ships with engineers.
+
+# A level-1 heading is a section.
+* Experience
+
+# A level-2 heading is an entry: its title is the role or degree. DATES stands in
+# the left column; ORG and LOCATION go under the title. DATES is free text.
+** Lead Product Designer
+:PROPERTIES:
+:ORG: Lakefront Health Network
+:LOCATION: Chicago, IL
+:DATES: 2022 – present
+:END:
+- Redesigned patient intake across 14 clinics, cutting the median time from 19
+  minutes to 7 and halving forms returned incomplete.
+- Lead four designers and set up the shared component library used by six teams.
+- Run monthly sessions with patients in English, Spanish and Polish.
+
+** Senior Interaction Designer
+:PROPERTIES:
+:ORG: Civic Studio North
+:LOCATION: Milwaukee, WI
+:DATES: 2019 – 2022
+:END:
+- Designed the online application for a county rental assistance fund that
+  handled 23,000 households in its first year.
+- Brought every screen to WCAG 2.1 AA and trained the client team to keep it so.
+
+** Designer
+:PROPERTIES:
+:ORG: Paper Lantern Agency
+:LOCATION: Chicago, IL
+:DATES: 2017 – 2019
+:END:
+- Built booking and membership flows for museums and community arts groups.
+
+* Education
+** B.F.A. Graphic Design
+:PROPERTIES:
+:ORG: Prairie School of Art and Design
+:LOCATION: Madison, WI
+:DATES: 2013 – 2017
+:END:
+Capstone on wayfinding for first-time hospital visitors.
+
+# A section whose body is a plain list is a skills list.
+* Skills
+- *Research:* interviews, usability testing, diary studies, journey mapping
+- *Design:* interaction and content design, design systems, accessibility
+- *Tools:* Figma, HTML and CSS, a little JavaScript
+- *Languages:* English, Igbo, Spanish
+
+* Talks and Volunteering
+- "Forms are the service", Midwest Civic Design Day, 2025
+- Weekend mentor at a neighbourhood youth design lab since 2020

@@ -1,0 +1,78 @@
+# The Article template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE, SUBTITLE, AUTHOR and DATE make the headline, standfirst and byline.
+# LANGUAGE sets hyphenation and quotation marks. EXPORT_TEMPLATE names the
+# template this file is set in.
+#+TITLE: The Mill That Kept the Moon's Hours
+#+SUBTITLE: For two centuries a village on the estuary worked whenever the tide told it to. A few people there still do.
+#+AUTHOR: Ines Harrow
+#+DATE: 14 March 2026
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: article
+# An article has no contents unless you ask: "#+OPTIONS: toc:1" puts one under the
+# byline, and a line "#+TOC: headlines 1" places one where it stands.
+
+At a quarter past three in the morning, Tobiah Renn pulls on two jerseys and walks down
+to the sluice. He has no shift pattern and no alarm he can set a week ahead with any
+comfort. The pond behind the wall filled on the last high water, the sea has now dropped
+far enough below it, and for the next few hours there is power. By breakfast there will
+be none.
+
+# CAPTION above a lone image makes it a captioned figure. ATTR_HTML's :width sets
+# how wide it is set.
+#+CAPTION: The mill at low water, with the pond held back behind the wall and the wheel turning.
+#+ATTR_HTML: :width 100%
+[[file:images/tide-mill.png]]
+
+The mill at Penrose Staithe is a /tide mill/. It borrows the sea twice a day and gives it
+back through a wheel.[fn:tide] Its miller keeps hours that move round the clock by about
+*fifty minutes a day*, so that a job begun at noon on Monday comes due near midnight
+the following week.
+
+* A clock nobody winds
+
+Ask in the village what time the mill opens and you will be handed a [[https://example.org/tides][tide table]].
+The old account books, which survive in a tin trunk under the stairs, record deliveries
+at every hour there is. A farmer bringing barley might wait on the quay until the water
+suited, drink what was offered, and go home after dark with his sacks of meal.
+
+# A quote block is set as a pull quote. Put it after a paragraph or two, between the
+# lines it is drawn from, and keep it short.
+#+begin_quote
+You do not tell the water when you are ready. It tells you, and you had better have
+your boots on.
+#+end_quote
+
+Renn learned the work from the woman who held it before him, who learned it from her
+uncle. None of them wrote much down. What there is to know, he says, is mostly in the
+sound of the wheel: a dry knock when the pond runs low, a heavier note when weed has
+caught in the paddles.[fn:weed]
+
+* What the wheel is for
+
+The mill no longer feeds the county. It grinds on contract for two bakeries and a
+brewer, who have agreed to take flour when it comes rather than when they would like it.
+The arrangement asks a little of everyone:
+
+- the bakers order a fortnight ahead and keep a dry store;
+- the brewer takes whatever a spring tide leaves over;
+- the miller sleeps in two pieces and says he has stopped noticing.
+
+Spring tides, which follow the new and full moon, fill the pond highest and give the
+longest run. Neap tides barely fill it at all. In a poor week the stones turn for three
+hours at a time; in a good one, nearer six.
+
+** The longer view
+
+There is talk, every few years, of fitting a motor. The trust that owns the building has
+priced it twice and twice put the figures back in the drawer. A motor would make the
+mill punctual, and punctual flour can be bought anywhere.
+
+By half past seven the wheel has slowed. Renn drops the gate, sweeps the floor and
+writes a single line in the current book: the date, the weight of meal, and the time of
+the next high water. Then he goes back to bed.
+
+[fn:tide] The pond fills through gates that swing shut by themselves once the tide turns.
+
+[fn:weed] Clearing it means stopping the wheel and wading in, usually in the dark.

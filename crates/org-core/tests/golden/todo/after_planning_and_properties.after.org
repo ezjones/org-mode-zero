@@ -1,0 +1,8 @@
+#+TODO: TODO(t) | DONE(d!)
+* DONE a
+SCHEDULED: <2026-11-20 Fri>
+:PROPERTIES:
+:ID: x
+:END:
+- State "DONE"       from "TODO"       [2026-11-19 Thu 14:03]
+body

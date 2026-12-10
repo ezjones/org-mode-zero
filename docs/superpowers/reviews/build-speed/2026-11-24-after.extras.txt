@@ -1,0 +1,27 @@
+S6: B saw B's constant (safe)
+== gate stage times (latest .superpowers/gate/*/times.csv)
+cargo-build,81
+cargo-test,18
+fs-write-grep,0
+== nextest slowest 10
+5.412 (1530/1531) en-app::it ctrl_text::every_ctrl_letter_chord_drops_its_char
+4.727 (1531/1531) org-core::it table_ops::splices_stay_in_table
+2.864 (1529/1531) org-core::it list_ops::indent_and_move_splices_stay_in_the_list
+1.516 (1527/1531) en-cli::it check::fixtures_check_clean
+1.496 (1528/1531) en-editor::it undo::limit_drops_oldest
+1.461 (1525/1531) en-cli::it bench_search::bench_search_prints_lines
+1.300 (1526/1531) org-core::it cookies::splices_stay_within_the_sections_lines
+1.026 (1523/1531) org-core::it table::realign_splices_stay_in_table
+1.022 (1524/1531) org-index::it watch::watcher_reports_a_write_and_filters_ignored_names
+0.891 (1522/1531) org-core::it list_ops::splices_stay_in_item_range
+== linker
+
+String dump of section '.comment':
+  [     0]  rustc version 1.99.1 (58cf8f9c3 2026-10-13) (Fedora 1.99.1-2.fc43)
+  [    43]  clang version 21.1.8 (Fedora 21.1.8-6.fc43)
+  [    6f]  GCC: (GNU) 15.2.1 20260123 (Red Hat 15.2.1-7)
+== link time estimate (test --no-run wall minus check --tests wall, after a one-line en-app change)
+check 95.4 s; test --no-run 6.2 s (estimate only; the second includes codegen)
+== deps/ disk
+113G	~/.cache/emacsnext/target/debug/deps
+test executables over 100 MB: 111

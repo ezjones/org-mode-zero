@@ -1,0 +1,9 @@
+# Capture: the capture picker or panel (never filed: a demo run does not save).
+# Driven by tools/capture-media.sh (en-app --demo-script). Grammar: wait <ms>, cmd <id>, type <text>, open <path>, mark <name>.
+wait 1500
+open projects.org
+wait 800
+cmd app::capture
+wait 1500
+mark capture
+wait 300

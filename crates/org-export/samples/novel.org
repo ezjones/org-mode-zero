@@ -1,0 +1,199 @@
+# The Novel template's sample. Everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# TITLE, SUBTITLE and AUTHOR make the title page; AUTHOR and TITLE are also the
+# running heads. LANGUAGE sets hyphenation and quotation marks. EXPORT_TEMPLATE
+# names the template this file is set in. "toc:2" asks for a contents page,
+# which stands before the first part or chapter.
+#+TITLE: The Keeper of Sallow Reach
+#+SUBTITLE: A novel in one part
+#+AUTHOR: Rowan Ashdown
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: novel
+#+OPTIONS: toc:2
+
+# Front matter comes before chapter one and is never numbered. The extra tag
+# :copyright:, :dedication: or :epigraph: sets that page without its title.
+# A front-matter heading without one (a foreword, say) keeps its title.
+* Copyright                                          :frontmatter:copyright:
+Copyright © 2026 by Rowan Ashdown
+
+All rights reserved. This is a work of fiction: the people, the village and the
+light are invented, and any likeness to real ones is chance.
+
+First sample edition.
+
+* Dedication                                        :frontmatter:dedication:
+For the ones who leave a lamp burning.
+
+* Epigraph                                            :frontmatter:epigraph:
+#+begin_quote
+The river keeps no ledger, and forgets nothing.
+
+— a ferry saying
+#+end_quote
+
+# A level-1 heading tagged :part: is a part page, and its children are the
+# chapters. Without parts, every level-1 heading is a chapter.
+* The Crossing                                                       :part:
+
+# A chapter opens on a new page: its title, its number, and the first words in
+# small capitals.
+** The Ferry
+
+The ferry came across at dusk with nobody in it but the man who worked the
+rope. Nell watched him from the slip, her case between her ankles and the
+letter folded small in her glove. She had expected someone older. The letter
+had been written in a square, patient hand, and it had made her think of white
+hair and spectacles, of a person who would put a kettle on before asking any
+questions at all.
+
+He brought the flat boat in sideways, let it kiss the stones, and looked up.
+
+"You'll be the new keeper," he said.
+
+"I'm to help the keeper."
+
+"That's what they told the last one." He held out his hand for the case, and
+after a moment she gave it to him. It was heavier than he had reckoned on, and
+she saw him reckon again.
+
+The water was brown and very wide. Halfway over, the far bank had not seemed to
+come any nearer, while the one behind had gone entirely, swallowed by a low
+mist that smelled of weed and cold iron. The man hauled hand over hand and did
+not speak. His name, he allowed, when she asked for it a second time, was
+Corm.[fn:rope] He had worked the crossing since he was fourteen, and before him
+his mother had worked it, and she had been the better of the two.
+
+# A line of only "* * *", indented so that it is not a heading, is a scene
+# break. So is Org's horizontal rule, five dashes or more.
+  * * *
+
+Night had fallen outright by the time they reached the house. It stood on a
+spur of rock above the landing, narrow and tarred black to the first floor,
+with the lamp room sitting on top of it like an afterthought. One window was
+lit. Corm set the case down on the step and would come no farther.
+
+"Aren't you going to knock?" she asked.
+
+"She knows you're here. She watched us the whole way over."
+
+He was already walking back to his boat. Nell stood a long while with her
+knuckles raised, listening to the river move under the rock, until the door
+was opened from the inside.
+
+The passage inside was warm and smelled of paraffin. A row of oilskins hung
+from pegs, each longer than the one before, as though they had been left by a
+family who grew and then stopped coming home. At the far end a stair went up
+steeply into the dark, and beside it a door stood a little open on the glow of
+a stove.
+
+"Wipe your feet," said a voice from within. "Then shut that. You're letting
+the river in."
+
+She did both. There was no mat, so she wiped her shoes on a square of old sail
+that lay across the threshold, and shut the door, and had to put her shoulder
+to it before the latch would catch. When she turned round there was nobody in
+the passage. The voice had not come again. On the lowest stair sat a saucer
+with a heel of bread and a piece of cheese on it, and a mug of something that
+had been hot perhaps an hour ago, and these she understood to be her supper.
+
+She ate it standing up, with her coat still buttoned. Through the wall she
+could hear a chair creak, and the small iron noise of the stove door, and once
+a long sigh that might have been for her and might have been for the weather.
+Overhead, very faintly, something turned and clicked and turned. She listened
+to it until the mug was empty. Then she lay down on the bench among the
+oilskins, meaning only to rest her eyes, and the next thing she knew it was
+morning and someone had laid the longest of the coats across her feet.
+
+From the little window by the door she could see the landing, the slack rope
+sagging into the stream, and on the farther shore the flat boat drawn up and
+turned over. Corm was nowhere about. A single pair of footprints led from the
+step down to the water. They were not hers, for she had come in shod, and
+whoever made them had been walking barefoot in November.
+
+** Low Water
+
+Mrs. Averill did not put a kettle on. She was small and upright and perhaps
+sixty, and she took the letter that she herself had written, read it through
+from the beginning, and fed it to the stove.
+
+"Now you're not holding me to anything," she said. "Can you climb?"
+
+There were forty-one steps to the lamp room and she took them without the
+rail. At the top the glass ran all the way round, and in the middle stood the
+lamp, brass and green with age except where it had been rubbed, every day for
+a very long time, until it shone. It burned oil. It had always burned oil.
+The company had twice offered to bring a wire across the water, and twice been
+told what it could do with its wire.
+
+"Trim, fill, wipe, light," said Mrs. Averill. "In that order. What order?"
+
+"Trim, fill, wipe, light."
+
+"Again in the morning, backwards, all but the lighting. You'll write it in the
+book. The hour, the oil, the weather, and anything that passed."
+
+The book lay open on a shelf. Its last entry read:
+
+#+begin_quote
+Wind south-west, light. Oil, one measure. Nothing passed. Nothing has passed
+since the ninth.
+#+end_quote
+
+  * * *
+
+Toward morning the river went out. Nell had not known that it could. She woke
+in the chair to a silence where the noise of water had been, and when she wiped
+the glass with her sleeve she saw mud shining from bank to bank, ribbed and
+blue, and across it a single line of stakes marching away toward the village.
+
+Somebody was walking beside the stakes. He walked slowly, lifting each foot
+clear, and he carried over his shoulder what might have been a spade. She
+looked for the book, found the pencil on its string, and wrote down the hour.
+Then, because it seemed to be what the book was for, she wrote that something
+had passed.
+
+** The Lamp Room
+
+By November she could do it in the dark, and often did, to save the match. The
+wick wanted a clean square cut. The reservoir took one measure and a little
+over, and the little over was what carried a light through to morning when the
+nights drew out. She learned the sound the glass made before it cracked and the
+smell the flame gave before it smoked.
+
+Mrs. Averill had stopped coming up. Her knees, she said, though she still went
+down to the landing twice a day to quarrel with Corm about the price of
+paraffin. In the evenings she sat by the stove with her feet on a brick and
+asked what had passed.
+
+"A barge, going down. Two herons. The man with the spade."
+
+"Did he look up?"
+
+"He never has."
+
+"No," said the old woman, and shut her eyes. "He's very good about that."
+
+-----
+
+The first hard frost came on a night without any wind at all. Nell lit the
+lamp at a quarter to five and stood back from it as she always did, to see that
+the flame sat level, and it did. Below her the river was coming in over the
+flats, quick and silent, filling the ribs of the mud one after another. The
+stakes grew shorter. Far out among them somebody had stopped, and set down what
+he was carrying, and turned his face for the first time toward the light.
+
+She did not call down the stairs. She took the pencil on its string, found the
+clean page, and wrote the hour, the oil and the weather. Then she turned the
+wick up as high as it would safely go, drew the chair to the glass, and sat
+down to keep him company until the water was in.
+
+# Back matter follows the last chapter, unnumbered.
+* Acknowledgements                                              :backmatter:
+My thanks to the imaginary harbour trust of Sallow Reach, who answered no
+letters and so contradicted nothing, and to everyone who read these pages when
+they were fewer and worse.
+
+[fn:rope] The rope is renewed each spring. The old one is cut into lengths and
+sold at the fair for luck.

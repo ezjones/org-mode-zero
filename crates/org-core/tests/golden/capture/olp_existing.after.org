@@ -1,0 +1,5 @@
+* A
+** B
+*** c
+*** file entry
+* Z

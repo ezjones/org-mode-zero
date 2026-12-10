@@ -1,0 +1,27 @@
+[package]
+name = "en-cli"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "en_cli"
+
+[[bin]]
+name = "orgsidian-cli"
+path = "src/main.rs"
+
+[dependencies]
+org-core = { path = "../org-core" }
+org-fixtures = { path = "../org-fixtures" }
+org-index = { path = "../org-index" }
+org-view = { path = "../org-view" }
+en-search = { path = "../en-search" }
+dirs = "6"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

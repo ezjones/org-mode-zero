@@ -1,0 +1,22 @@
+TITLE Blocks
+P A paragraph over two lines.
+QUOTE
+  P Quoted text.
+  UL
+    LI quoted item
+CENTER
+  P Centred text.
+VERSE Roses are [b:red],⏎  violets   are blue.⏎⏎The end.
+CODE rust fn main() {⏎    * not a heading⏎}⏎
+CODE - no language⏎
+EXAMPLE #+END_X⏎  indented⏎
+EXAMPLE fixed one⏎  fixed two⏎
+RAW html <p>raw html</p>⏎
+RAW md raw md⏎
+RAW markdown raw markdown⏎
+RAW html <br class="x">⏎
+P Inside a special block.
+QUOTE
+  P Nested quote.
+HR
+P After the rule: naïve café.

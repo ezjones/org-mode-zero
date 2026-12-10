@@ -1,0 +1,8 @@
+TITLE CRLF
+P First line second line.
+H1 Heading
+CODE sh echo a⏎echo b⏎
+VERSE v1⏎  v2
+EXAMPLE fixed⏎
+UL
+  LI item

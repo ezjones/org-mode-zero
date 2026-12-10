@@ -1,0 +1,58 @@
+#+TITLE: Blocks
+A paragraph over
+two lines.
+
+#+BEGIN_QUOTE
+Quoted text.
+
+- quoted item
+#+END_QUOTE
+#+BEGIN_CENTER
+Centred text.
+#+END_CENTER
+#+BEGIN_VERSE
+    Roses are *red*,
+      violets   are blue.
+
+    The end.
+#+END_VERSE
+#+BEGIN_SRC rust
+    fn main() {
+        ,* not a heading
+    }
+#+END_SRC
+#+BEGIN_SRC
+no language
+#+END_SRC
+#+BEGIN_EXAMPLE
+  ,#+END_X
+    indented
+#+END_EXAMPLE
+: fixed one
+:   fixed two
+
+#+BEGIN_EXPORT html
+<p>raw html</p>
+#+END_EXPORT
+#+BEGIN_EXPORT md
+raw md
+#+END_EXPORT
+#+BEGIN_EXPORT markdown
+raw markdown
+#+END_EXPORT
+#+BEGIN_EXPORT latex
+SECRET-LATEX
+#+END_EXPORT
+#+HTML: <br class="x">
+#+BEGIN_warning
+Inside a special block.
+
+#+BEGIN_QUOTE
+Nested quote.
+#+END_QUOTE
+#+END_warning
+#+BEGIN_COMMENT
+SECRET-COMMENTBLOCK
+#+END_COMMENT
+-----
+After the rule: naïve café.

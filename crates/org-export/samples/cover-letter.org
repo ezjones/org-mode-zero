@@ -1,0 +1,43 @@
+# The Cover letter template's sample. Everyone and everything here is made up.
+# Lines starting with "# " are comments: they are never exported.
+#
+# AUTHOR, ADDRESS, EMAIL and PHONE make the letterhead, and AUTHOR signs the
+# letter. DATE is free text. Each TO line is one line of the recipient block, in
+# order. TITLE is the subject line. EXPORT_TEMPLATE names the template this file
+# is set in.
+#+TITLE: Application for Principal Designer, Digital Services
+#+AUTHOR: Mateo Okafor
+#+ADDRESS: Chicago, Illinois
+#+EMAIL: mateo.okafor@example.com
+#+PHONE: (312) 555-0147
+#+DATE: 27 November 2026
+#+TO: Ms Ingrid Sollberger
+#+TO: Director of Digital Services
+#+TO: Great Lakes Transit Authority
+#+TO: 200 Harbor Drive, Chicago, Illinois 60601
+#+LANGUAGE: en
+#+EXPORT_TEMPLATE: cover-letter
+
+# The paragraph starting "Dear" is the salutation.
+Dear Ms Sollberger,
+
+I am applying for the post of Principal Designer. I ride your buses to work, and
+I have spent the last eight years making public and health services easier to
+use for people who have no choice but to use them.
+
+At Lakefront Health Network I led the redesign of patient intake across fourteen
+clinics. We cut the time it takes from nineteen minutes to seven, and half as
+many forms now come back incomplete. Before that, I designed a rental assistance
+application that served 23,000 households in its first year.
+
+Three things I would bring to your team:
+
+- research done at bus stops and counters, not only in meeting rooms;
+- a design system that engineers want to use;
+- accessibility treated as a condition of release.
+
+I would welcome the chance to talk about the fare and paratransit services you
+plan to rebuild next year.
+
+# The last paragraph is the closing. The signature follows it.
+Yours sincerely,

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# The linker for x86_64 Linux builds (.cargo/config.toml, target.x86_64-unknown-linux-gnu.linker). It is cc with mold:
+# every tests/*.rs file is its own 150 MB executable linking gpui and wgpu, and GNU ld links those several times slower.
+# Four threads per link, as rcatalog's cargo shim does, because cargo runs many links side by side.
+# Set in `linker`, not in rustflags, so that a RUSTFLAGS env var set by a caller cannot replace it.
+# Where mold is not installed (another machine, a CI runner) it is plain cc.
+if command -v mold >/dev/null 2>&1; then
+  exec cc -fuse-ld=mold -Wl,--thread-count=4 "$@"
+fi
+exec cc "$@"
