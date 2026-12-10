@@ -6,7 +6,7 @@
 editor and organiser for plain `.org` files, written in Rust on [GPUI](https://www.gpui.rs). It works on the
 files you already have and doesn't need Emacs. Use it with Emacs keys or with Windows or macOS keys.
 
-**[Website](https://ezjones.github.io/orgzero/)** · **[Downloads](https://github.com/ezjones/orgzero/releases)** ·
+**[Website](https://ezjones.github.io/orgmodezero/)** · **[Downloads](https://github.com/ezjones/orgmodezero/releases)** ·
 [Build from source](#build-from-source)
 
 ![The editor: the folder sidebar on the left, an Org outline with TODO headings on the right](website/screenshots/editor-light.png)
@@ -186,7 +186,7 @@ More in [Safety](#safety).
 ## Install
 
 Download a build from the
-[releases page](https://github.com/ezjones/orgzero/releases), or build from source as below.
+[releases page](https://github.com/ezjones/orgmodezero/releases), or build from source as below.
 
 - **Windows 10/11 (x64):** unzip `orgzero-<version>-windows-x64.zip` and run `orgzero.exe`. The
   build isn't signed, so SmartScreen will warn: choose *More info*, then *Run anyway*.

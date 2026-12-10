@@ -18,7 +18,7 @@ for a in "$@"; do
   case $a in --prerelease) pre=(--prerelease) ;; --dry-run) dry=1 ;; *) die "unknown argument $a" ;; esac
 done
 
-PUBLIC="${RELEASE_REPO:-ezjones/orgzero}"
+PUBLIC="${RELEASE_REPO:-ezjones/orgmodezero}"
 NAME=orgzero
 tag="v$v"
 root=$(git rev-parse --show-toplevel); cd "$root"
