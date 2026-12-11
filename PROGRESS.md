@@ -17,9 +17,14 @@
 - **Public since 2026-12-10:** `ezjones/org-mode-zero` is public (GPL-3.0-or-later). The site in `website/` is
   served by GitHub Pages at https://ezjones.github.io/org-mode-zero/ (`.github/workflows/pages.yml` deploys on a push
   that touches `website/`). Everything pushed is public at once: scan before pushing.
-- **Not done:** v0.1.0 is not released, so the site's download links are dead until `tools/release.sh` runs;
-  the Windows build with the path remap is unchecked; `ezjones/orgsidian-releases` still exists and is now
-  unused; the old open issues worth keeping are not re-filed (backup in `.superpowers/archive-2026-12-10/`).
+- **Renamed 2026-12-10:** the product is Org Mode Zero ("Same taste, zero Emacs"; a soda parody the user chose).
+  Repo `ezjones/org-mode-zero`, binary `orgzero` / `orgzero-cli`, app data folder `orgzero/` (renamed once from
+  `orgsidian/` or `emacsnext/`). Naming notes and the original images are local only, in `.superpowers/`.
+- **Released:** v0.1.0 (pre-release) is published for Windows and Linux with `SHA256SUMS`; the remapped Windows
+  and Linux binaries were checked for build-machine paths by `tools/release.sh`.
+- **Not done:** `ezjones/orgsidian-releases` still exists and is unused; the old open issues worth keeping are
+  not re-filed (backup in `.superpowers/archive-2026-12-10/`); the site's screenshots were taken before the
+  rename; the macOS build has never been run on a real Mac.
 - **Old unmerged worktrees** (old history, local only): `inline-images`, `plan8-motion`, `plan9-views`,
   `quality-gates`. To continue one, re-apply its diff on the new main; never push the old branch.
 - **Standing user rules:** loops never stop for checks; merge + push once the gate passes; clean up worktrees and
