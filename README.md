@@ -161,6 +161,20 @@ subtree. The dot stays filled while you are inside; a click on it widens again.
 
 ![A short clip: Shift+Tab folds the file to its top headings, Tab opens and closes one, Shift+Tab cycles on](website/screenshots/fold.gif)
 
+## Count the words while you write
+
+The properties panel sits at the right of the page. It shows the properties of the heading you are in and,
+under them, the writing stats: words, characters and reading time for the file and for that heading.
+
+![An essay beside the properties panel: 366 words of at least 600 for the file, 139 of at least 150 for the heading, each with a ring](website/screenshots/writing-stats.png)
+
+- **Word goals with a ring.** Put `#+WORD_GOAL: 600` in a file, or a `WORD_GOAL` property on a heading, and
+  a ring fills as you get there.
+- **Counts prose, not markup.** Keywords, drawers, planning lines, comments and source blocks are left out;
+  a link counts as the text you see.
+- **The selection too.** Select a passage and its own count joins the list.
+- **One key.** `C-c p` shows and hides the panel; `Ctrl+I` in the Windows preset, `Cmd+I` on macOS.
+
 ## Same taste: the Org you already know, checked against Emacs
 
 Org's own behaviour is the specification. More than 600 before-and-after cases are produced by running

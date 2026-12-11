@@ -7,7 +7,8 @@ use gpui_kit::*;
 const RING_PX: f32 = 14.;
 
 pub(crate) fn section(s: StatsSection, p: &Palette) -> impl IntoElement {
-    let line = |text: String| div().min_w_0().overflow_hidden().whitespace_nowrap().text_ellipsis().child(text);
+    // The counts wrap inside the panel's width: a cut-off line would hide the reading time.
+    let line = |text: String| div().min_w_0().child(text);
     let row = |row: StatsRow, ring_selector: &'static str| {
         let ring = row.ring.map(|r| {
             div()
