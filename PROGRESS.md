@@ -14,8 +14,8 @@
   `docs/demo`, demo scripts) plus the last scrub. Quick gate passed on it.
 - **Release builds** remap the home folder (`tools/release.sh`, `tools/run-windows.sh --build`), and `release.sh`
   fails when a packed binary names a build-machine path. The Linux build is checked; the Windows build is not yet.
-- **Public since 2026-12-10:** `ezjones/orgmodezero` is public (GPL-3.0-or-later). The site in `website/` is
-  served by GitHub Pages at https://ezjones.github.io/orgmodezero/ (`.github/workflows/pages.yml` deploys on a push
+- **Public since 2026-12-10:** `ezjones/org-mode-zero` is public (GPL-3.0-or-later). The site in `website/` is
+  served by GitHub Pages at https://ezjones.github.io/org-mode-zero/ (`.github/workflows/pages.yml` deploys on a push
   that touches `website/`). Everything pushed is public at once: scan before pushing.
 - **Not done:** v0.1.0 is not released, so the site's download links are dead until `tools/release.sh` runs;
   the Windows build with the path remap is unchecked; `ezjones/orgsidian-releases` still exists and is now

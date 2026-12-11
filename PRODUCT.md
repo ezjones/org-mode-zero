@@ -27,7 +27,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 - Desktop knowledge work, long-form writing, project planning, and daily task management across local folders of `.org` files (`~/org` or any `--root <folder>`).
 - Coexists safely alongside Emacs (respects `.#` lock files, preserves CRLF/LF endings and UTF-8 BOM, detects external edits by hash before saving).
-- Free and open source (GPL-3.0-or-later); desktop binaries via GitHub Releases (`ezjones/orgmodezero`) with `SHA256SUMS` verification.
+- Free and open source (GPL-3.0-or-later); desktop binaries via GitHub Releases (`ezjones/org-mode-zero`) with `SHA256SUMS` verification.
 
 ## Capabilities and Constraints
 
@@ -51,7 +51,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 - Real prebuilt desktop app binary (the release build of `en-app`) and demo Org corpus (`.worktrees/go-public/docs/demo/`) for capturing real screenshots (`website/screenshots/`).
 - Real release-build benchmarks in `docs/perf.md` (3.7 ms parse of 1.87 MB `.org` file; 0.9 ms caret/scroll frame on 3.5 MB journal; 34 ms cold index of 537 files; 2.4 ms full-text search across 18.7 MB corpus).
-- Public release channel: `https://github.com/ezjones/orgmodezero/releases` with `SHA256SUMS`.
+- Public release channel: `https://github.com/ezjones/org-mode-zero/releases` with `SHA256SUMS`.
 - **Absences (do not fabricate):** No user testimonials, press quotes, download counts, or signed macOS builds exist yet.
 
 ## Product Principles

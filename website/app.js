@@ -2,7 +2,7 @@
   'use strict';
 
   const RELEASE_CONFIG = {
-    repo: 'ezjones/orgmodezero',
+    repo: 'ezjones/org-mode-zero',
     version: '0.1.0',
     autoCheckLatest: true,
   };
