@@ -46,13 +46,6 @@
       light: 'screenshots/reader-export.png',
       altLight: 'Real screenshot of Org Mode Zero live Typst Reader and PDF export preview',
     },
-    search: {
-      title: 'Instant Fuzzy Search',
-      desc: 'Full-text, heading, file, and tab search powered by nucleo-matcher with a live rendered preview pane beside every match.',
-      hasDark: false,
-      light: 'screenshots/search-light.png',
-      altLight: 'Real screenshot of Org Mode Zero instant fuzzy search with live preview pane',
-    },
   };
 
   /* ------------------------------------------------------------------------

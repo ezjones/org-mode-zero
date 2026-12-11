@@ -237,7 +237,6 @@
               <button type="button" role="tab" class="tab-btn is-active" data-plate="agenda" aria-selected="true">Visual Agenda</button>
               <button type="button" role="tab" class="tab-btn" data-plate="editor" aria-selected="false">Outline Editor</button>
               <button type="button" role="tab" class="tab-btn" data-plate="reader" aria-selected="false">Reader &amp; Typst</button>
-              <button type="button" role="tab" class="tab-btn" data-plate="search" aria-selected="false">Fuzzy Search</button>
             </div>
 
             <div class="segmented" id="gallery-theme-toggle" role="group" aria-label="Theme variant">
@@ -285,10 +284,36 @@
             <img src="screenshots/reader-export.png" alt="" width="320" height="192" loading="lazy">
             <span>Reader &amp; Typst PDF</span>
           </button>
-          <button type="button" class="contact-thumb" data-plate="search">
-            <img src="screenshots/search-light.png" alt="" width="320" height="192" loading="lazy">
-            <span>Instant Fuzzy Search</span>
-          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUZZY SEARCH -->
+    <section id="search" class="section">
+      <div class="shell">
+        <div class="feature-pair feature-pair--flip">
+          <div class="feature-copy">
+            <h2 class="section-title">Find anything in the folder as you type</h2>
+            <p class="section-lead">
+              One search window covers every file. Type a few letters, in any order you half remember, and the matches
+              narrow with each key; the note itself is shown beside the list before you open it.
+            </p>
+            <ul class="feature-points">
+              <li><strong>Four sources, one window.</strong> Text, headings, files and open tabs. <kbd>Tab</kbd> moves between them without retyping.</li>
+              <li><strong>See it before you go.</strong> The pane on the right shows the match in place, drawn as Org with its headings and folds.</li>
+              <li><strong>From the title bar or a key.</strong> <kbd>C-\</kbd> searches text, <kbd>M-r</kbd> headings, <kbd>C-c s</kbd> files; in the Windows preset <kbd>Ctrl+Shift+F</kbd>, <kbd>Ctrl+T</kbd> and <kbd>Ctrl+P</kbd>.</li>
+              <li><strong>It never blocks typing.</strong> Large searches run in the background and an old answer is dropped when you type on.</li>
+            </ul>
+          </div>
+
+          <figure class="feature-media">
+            <div class="plate-frame">
+              <div class="plate-media">
+                <img src="screenshots/search-light.png" alt="Real screenshot of the search window: the query garden, tabs for Text, Headings, Files and Tabs, five matches from different files on the left and a preview of the Ideas file on the right with the match marked" width="2384" height="1432" loading="lazy" decoding="async" data-zoomable>
+              </div>
+            </div>
+            <figcaption class="plate-bar"><span>Searching the text of every file for <code>garden</code>, with the preview beside it</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -315,10 +340,10 @@
             <figure class="feature-figure">
               <div class="plate-frame">
                 <div class="plate-media">
-                  <img src="screenshots/quick-capture-desktop.jpg" alt="The quick capture window floating over another app on a desktop: one Body field holding 'Call the plumber about the kitchen tap', with the hints Enter files, Tab for the form, Esc hides. The desktop behind it is an illustration" width="1600" height="780" loading="lazy" decoding="async" data-zoomable>
+                  <img src="screenshots/quick-capture-desktop.jpg" alt="The quick capture window on a desktop wallpaper: one Body field holding 'Call the plumber about the kitchen tap', with the hints Enter files, Tab for the form, Esc hides. The wallpaper is an illustration" width="1600" height="620" loading="lazy" decoding="async" data-zoomable>
                 </div>
               </div>
-              <figcaption class="plate-bar"><span>The capture window over whatever you are doing (desktop drawn for the picture)</span></figcaption>
+              <figcaption class="plate-bar"><span>The whole capture window, on top of whatever you are doing (wallpaper drawn for the picture)</span></figcaption>
             </figure>
 
             <figure class="feature-figure">
