@@ -28,6 +28,7 @@ jobs:
       - name: AppDir
         run: |
           app=dist/OrgModeZero.AppDir
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
           mkdir -p "$app/usr/bin" "$app/usr/share/licenses/orgzero" "$app/usr/share/applications" "$app/usr/share/icons/hicolor/512x512/apps"
           cp target/release/orgzero target/release/orgzero-cli "$app/usr/bin/"
           strip "$app/usr/bin/orgzero" "$app/usr/bin/orgzero-cli"
@@ -35,6 +36,14 @@ jobs:
             if grep -a -q -F -e "$needle" "$app/usr/bin/orgzero"; then echo "a build-machine path is in the binary"; exit 1; fi
           done
           cp crates/en-app/licenses/* "$app/usr/share/licenses/orgzero/"
+          # The same list of bundled crates the tarball and the zip carry (tools/release.sh).
+          {
+            echo "Org Mode Zero $v bundles the Rust crates below, each under the licence named."
+            echo "MPL-2.0 crates are unmodified; their source is at the repository listed."
+            echo "Fonts, Typst, doom-themes and Lucide licences are beside this file."
+            echo
+            cargo metadata --format-version 1 | jq -r '.packages[] | select(.source != null) | "\(.name) \(.version): \(.license // "see \(.license_file)") \(.repository // "")"' | sort -u
+          } > "$app/usr/share/licenses/orgzero/THIRD-PARTY-LICENSES.txt"
           desktop-file-validate packaging/linux/orgzero.desktop
           cp packaging/linux/orgzero.desktop "$app/"
           cp packaging/linux/orgzero.desktop "$app/usr/share/applications/"

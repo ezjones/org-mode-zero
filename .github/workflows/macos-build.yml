@@ -24,6 +24,14 @@ jobs:
           strip "$app/Contents/MacOS/orgzero" "$app/Contents/MacOS/orgzero-cli"
           if grep -a -q -F -e "/Users/runner/" "$app/Contents/MacOS/orgzero"; then echo "a build-machine path is in the binary"; exit 1; fi
           cp crates/en-app/licenses/* "$app/Contents/Resources/licenses/"
+          # The same list of bundled crates the tarball and the zip carry (tools/release.sh).
+          {
+            echo "Org Mode Zero $v bundles the Rust crates below, each under the licence named."
+            echo "MPL-2.0 crates are unmodified; their source is at the repository listed."
+            echo "Fonts, Typst, doom-themes and Lucide licences are beside this file."
+            echo
+            cargo metadata --format-version 1 | jq -r '.packages[] | select(.source != null) | "\(.name) \(.version): \(.license // "see \(.license_file)") \(.repository // "")"' | sort -u
+          } > "$app/Contents/Resources/licenses/THIRD-PARTY-LICENSES.txt"
           sed "s/__VERSION__/$v/g" packaging/macos/Info.plist > "$app/Contents/Info.plist"
           plutil -lint "$app/Contents/Info.plist"
           # The icon: every size the 512 px mark can give.
