@@ -70,7 +70,26 @@ impl DisplayLine {
         if display >= self.text.len() {
             return self.segs.last().map_or(self.line_start, |s| s.1 + s.2);
         }
+        // A synthetic byte: a chip's pad goes to the raw byte next to it (the next run's start, else
+        // the previous run's end); other synthetic text keeps mapping to the line start.
+        if self.is_pad(display) {
+            if let Some(&(_, rs, _)) = self.segs.get(i) {
+                return rs;
+            }
+            if let Some(&(_, rs, n)) = self.segs.last() {
+                return rs + n;
+            }
+        }
         self.line_start
+    }
+
+    /// Whether display byte `d` is a pad (a synthetic space at the end of a padded chip face).
+    fn is_pad(&self, d: usize) -> bool {
+        self.spans.iter().any(|s| {
+            s.chip
+                && matches!(s.face, Face::Todo | Face::Done | Face::Priority | Face::Tag)
+                && (d == s.range.start || d + 1 == s.range.end)
+        })
     }
 
     /// Raw byte to display byte (hidden raw bytes go to the next shown byte).
@@ -207,6 +226,15 @@ impl B {
     fn synth(&mut self, s: &str, face: Face, chip: bool) {
         self.push(s, None, face, chip);
     }
+    /// A chip: the raw range padded with one synthetic space at each end, inside the chip span (the
+    /// pads are display only; the raw bytes around the chip stay outside it).
+    fn chip(&mut self, t: &str, r: Range<usize>, face: Face) {
+        if r.start < r.end && t.get(r.clone()).is_some() {
+            self.synth(" ", face, true);
+            self.raw(t, r, face, true);
+            self.synth(" ", face, true);
+        }
+    }
     /// Raw range shown with the inline objects applied.
     fn objs(
         &mut self,
@@ -311,23 +339,18 @@ fn heading(
         match which {
             0 => {
                 let done = doc.settings.is_done(&t[r.clone()]);
-                b.raw(
-                    t,
-                    r.clone(),
-                    if done { Face::Done } else { Face::Todo },
-                    true,
-                );
+                b.chip(t, r.clone(), if done { Face::Done } else { Face::Todo });
             }
-            1 => b.raw(t, r.clone(), Face::Priority, true),
+            1 => b.chip(t, r.clone(), Face::Priority),
             2 => b.objs(t, r.clone(), Face::Heading(h.level), objs, revealed),
-            _ if markup => b.raw(t, r.clone(), Face::Tag, true),
+            _ if markup => b.chip(t, r.clone(), Face::Tag),
             _ => {
                 let s = &t[r.clone()];
                 let mut at = 0;
                 for part in s.split(':') {
                     let ps = r.start + at;
                     if !part.is_empty() {
-                        b.raw(t, ps..ps + part.len(), Face::Tag, true);
+                        b.chip(t, ps..ps + part.len(), Face::Tag);
                     }
                     at += part.len();
                     if at < s.len() {

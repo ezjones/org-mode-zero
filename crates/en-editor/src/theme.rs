@@ -38,7 +38,8 @@ impl EditorTheme {
     /// face, except that a TODO or DONE keyword with an entry in `keyword_colors` is bold in that colour.
     pub fn span_style(&self, text: &str, span: &org_view::Span) -> (Hsla, Option<Hsla>, FontWeight, bool) {
         if matches!(span.face, Face::Todo | Face::Done) {
-            if let Some(c) = text.get(span.range.clone()).and_then(|k| self.keyword_colors.get(k)) {
+            // The chip's display text carries a pad at each end (org-view's `chip`); the keyword is what is between.
+            if let Some(c) = text.get(span.range.clone()).and_then(|k| self.keyword_colors.get(k.trim_matches(' '))) {
                 return (*c, Some(blend_hsla(*c, self.bg, 0.2)), FontWeight::BOLD, false);
             }
         }

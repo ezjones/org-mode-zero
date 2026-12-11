@@ -43,6 +43,9 @@ fn todo_faces_default_colours() {
     let (fg, bg, w, _) = th.span_style("WAITING x", &Span { range: 0..7, face: Face::Todo, chip: true });
     assert_eq!((fg, w), (col(0xff00ff), FontWeight::BOLD));
     assert_eq!(bg, Some(col(en_app::doom::blend(0xff00ff, 0x282c34, 0.2))));
+    // the chip's display text is padded with a space at each end: the keyword is still found
+    let (fg, _, w, _) = th.span_style(" WAITING  x", &Span { range: 0..9, face: Face::Todo, chip: true });
+    assert_eq!((fg, w), (col(0xff00ff), FontWeight::BOLD));
     // a keyword with no face keeps the theme's todo face
     let p = palette();
     assert_eq!(run_of(&th, "OTHER", Face::Todo).color, p.org.todo.fg);

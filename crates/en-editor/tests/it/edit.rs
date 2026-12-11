@@ -163,3 +163,18 @@ fn replace_document_resets(cx: &mut TestAppContext) {
         assert!(!e.drawn_rows().iter().any(|r| r.text == "z"), "{:?}", e.drawn_rows());
     });
 }
+
+#[gpui_kit::test]
+fn typing_after_a_padded_keyword_changes_source_only(cx: &mut TestAppContext) {
+    let (ed, _ev, _s) = open(cx, "* TODO x\n", Startup::ShowAll);
+    ed.update(cx, |e, cx| e.set_point(6, cx));
+    assert!(ed.update(cx, |e, cx| e.insert_at_point("S", cx)));
+    cx.run_until_parked();
+    ed.read_with(cx, |e, cx| {
+        assert_eq!(e.text(cx), "* TODOS x\n");
+        assert_eq!(e.point(), 7);
+    });
+    ed.update(cx, |e, cx| e.undo(cx));
+    cx.run_until_parked();
+    ed.read_with(cx, |e, cx| assert_eq!(e.text(cx), "* TODO x\n"));
+}

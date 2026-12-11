@@ -217,6 +217,9 @@ fn fade_runs(runs: Vec<TextRun>, spans: &[Range<usize>], alpha: f32) -> Vec<Text
     out
 }
 
+/// What a chip's pill is trimmed by at the top and at the bottom, as a share of the line height.
+const CHIP_TRIM: f32 = 0.13;
+
 /// Chip quads for a span over `lines`, one per visual line it covers.
 fn chip_bounds(lines: &Shaped, range: &Range<usize>, origin: Point<Pixels>, width: Pixels, lh: Pixels) -> Vec<Bounds<Pixels>> {
     let mut out = Vec::new();
@@ -392,11 +395,15 @@ impl Element for RowElement {
                 quads.push((idx, b));
             }
         }
+        // A chip is a pill around its text (the padding is real layout space, see org-view's `chip`),
+        // trimmed at the top and the bottom.
+        let trim = lh * CHIP_TRIM;
         for sp in self.line.spans.iter().filter(|s| s.chip) {
             let Some(bg) = self.theme.span_style(&self.line.text, sp).1 else { continue };
             for b in chip_bounds(lines, &sp.range, bounds.origin, bounds.size.width, lh) {
-                window.paint_quad(quad(b, px(4.), bg, 0., gpui_kit::transparent_black(), BorderStyle::default()));
-                quads.push((idx, b));
+                let pill = Bounds::new(point(b.origin.x, b.origin.y + trim), size(b.size.width, b.size.height - trim * 2.));
+                window.paint_quad(quad(pill, px(5.), bg, 0., gpui_kit::transparent_black(), BorderStyle::default()));
+                quads.push((idx, pill));
             }
         }
         for u in &self.underlines {

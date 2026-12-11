@@ -105,13 +105,14 @@ fn bare_and_angle_links() {
 fn heading_chips() {
     let mut f = fx("** TODO [#A] Title :x:y:\n", Startup::ShowAll);
     let d = f.row_with("**", None);
-    assert_eq!(d.text, "** TODO [#A] Title x y");
+    // Keyword, priority and tag chips carry a display-only space at each end.
+    assert_eq!(d.text, "**  TODO   [#A]  Title  x   y ");
     assert_eq!(face_of(&d, "**").0, Face::Stars);
     assert_eq!(face_of(&d, "TODO"), (Face::Todo, true));
     assert_eq!(face_of(&d, "[#A]"), (Face::Priority, true));
-    let tags = d.text.find("x y").unwrap();
-    assert_eq!(face_of(&d, "x y"), (Face::Tag, true));
-    let y = tags + 2;
+    let tags = d.text.find("x   y").unwrap();
+    assert_eq!(face_of(&d, "x   y"), (Face::Tag, true));
+    let y = tags + 4;
     let s = d.spans.iter().find(|s| s.range.start <= y && y < s.range.end).unwrap();
     assert_eq!((s.face, s.chip), (Face::Tag, true));
     assert_eq!(face_of(&d, "Title").0, Face::Heading(2));
@@ -264,7 +265,8 @@ fn show_markup_conceals_nothing() {
     assert_eq!(g.row_with("see", Some(1000)).text, "see X and b");
     let mut h = fx("** A :x:y:\n", Startup::ShowAll);
     h.styler = Styler::with_options(MARKUP);
-    assert_eq!(h.row_with("**", Some(1000)).text, "** A :x:y:");
+    // nothing is hidden; the tag chip still carries its display-only pads
+    assert_eq!(h.row_with("**", Some(1000)).text, "** A  :x:y: ");
 }
 
 #[test]
@@ -281,4 +283,31 @@ fn link_at_heading_title() {
     assert!(f.styler.link_at(&f.doc, &f.lines, end - 1).is_some());
     assert!(f.styler.link_at(&f.doc, &f.lines, end).is_none(), "just past ]] is not the link");
     assert!(f.styler.link_at(&f.doc, &f.lines, 0).is_none());
+}
+
+fn chip_texts(d: &DisplayLine) -> Vec<&str> {
+    d.spans.iter().filter(|s| s.chip).map(|s| &d.text[s.range.clone()]).collect()
+}
+
+#[test]
+fn heading_chips_are_padded_in_display_text() {
+    let mut f = fx("** DONE [#B] Pick a spot :home:garden:\n   CLOSED: [2026-01-02 Fri]\n", Startup::ShowAll);
+    let d = f.row_with("** DONE", None);
+    assert_eq!(chip_texts(&d), [" DONE ", " [#B] ", " home ", " garden "]);
+    let p = f.row_with("   CLOSED", None);
+    assert!(chip_texts(&p).iter().all(|t| !t.starts_with(' ') && !t.ends_with(' ')), "{:?}", chip_texts(&p));
+}
+
+#[test]
+fn padded_keyword_edges_round_trip() {
+    let mut f = fx("* TODO Pick\n", Startup::ShowAll);
+    let d = f.row_with("* TODO", None);
+    let (ks, ke) = (2, 6);
+    assert_eq!(d.raw_of(d.display_of(ks)), ks);
+    assert_eq!(d.raw_of(d.display_of(ke)), ke);
+    assert_eq!(&d.text[d.display_of(ks)..d.display_of(ks) + 4], "TODO");
+    // The pads map to the raw byte beside them.
+    let lead = d.text.find(" TODO").unwrap();
+    assert_eq!(d.raw_of(lead), ks);
+    assert_eq!(d.raw_of(lead + 5), ke);
 }
