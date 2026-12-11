@@ -400,7 +400,24 @@ impl Element for RowElement {
         let trim = lh * CHIP_TRIM;
         for sp in self.line.spans.iter().filter(|s| s.chip) {
             let Some(bg) = self.theme.span_style(&self.line.text, sp).1 else { continue };
-            for b in chip_bounds(lines, &sp.range, bounds.origin, bounds.size.width, lh) {
+            let mut segs = chip_bounds(lines, &sp.range, bounds.origin, bounds.size.width, lh);
+            // A wrap can leave a pad alone at a line's end or start: then the pill is drawn around the
+            // chip's own text only, so no empty pill is left behind.
+            let padded = self.line.text.get(sp.range.clone()).is_some_and(|t| t.len() > 2 && t.starts_with(' ') && t.ends_with(' '));
+            if segs.len() > 1 && padded {
+                let inner = sp.range.start + 1..sp.range.end - 1;
+                segs = chip_bounds(lines, &inner, bounds.origin, bounds.size.width, lh);
+                // The text's first byte sits on a wrap boundary when its pad was left on the line above: the
+                // layout then reports it at that line's end. Where its second character is tells the two apart.
+                let second = inner.start + self.line.text[inner.clone()].chars().next().map_or(0, char::len_utf8);
+                let at = chip_bounds(lines, &(second..second), bounds.origin, bounds.size.width, lh);
+                if let (true, Some(at)) = (segs.len() > 1, at.first()) {
+                    if segs[0].origin.y != at.origin.y {
+                        segs.remove(0);
+                    }
+                }
+            }
+            for b in segs {
                 let pill = Bounds::new(point(b.origin.x, b.origin.y + trim), size(b.size.width, b.size.height - trim * 2.));
                 window.paint_quad(quad(pill, px(5.), bg, 0., gpui_kit::transparent_black(), BorderStyle::default()));
                 quads.push((idx, pill));
