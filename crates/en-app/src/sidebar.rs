@@ -105,6 +105,16 @@ pub struct DragState {
     pub hover: Option<Hover>,
 }
 
+/// Left edge of a sidebar row's content at `depth`: the sidebar's own margin, then one step per level.
+pub(crate) const ROW_PAD: f32 = 10.;
+/// What each level of the tree indents by.
+pub(crate) const ROW_STEP: f32 = 12.;
+
+/// Where a row at `depth` starts, in px from the sidebar's left edge (rows, drop lines and cards share it).
+pub(crate) fn row_indent(depth: usize) -> f32 {
+    ROW_PAD + ROW_STEP * depth as f32
+}
+
 /// What a row draws for `mark`: `into` is the accent wash, `line` is (line at the row's top?, depth).
 pub fn mark_for(mark: &Mark, ix: usize, rows_len: usize) -> (bool, Option<(bool, usize)>) {
     match *mark {
@@ -419,7 +429,7 @@ pub fn row_el(ix: usize, row: &Row, c: RowCtx, cx: &mut Context<Workspace>) -> A
         .flex_row()
         .items_center()
         .gap(px(4.))
-        .pl(px(2. + 12. * row.depth as f32))
+        .pl(px(row_indent(row.depth)))
         .pr_3()
         .py(px(3.))
         .cursor_pointer()

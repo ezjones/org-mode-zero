@@ -41,7 +41,7 @@ fn heading_weights_come_from_the_theme() {
     use gpui_kit::*;
     let p = theme::palette_of(en_app::doom::theme("doom-one").unwrap());
     assert_eq!(p.heading_weights, [FontWeight::BOLD, FontWeight::SEMIBOLD]);
-    assert_eq!((p.text_font, p.mono_font), (fonts::IA.text, fonts::IA.mono));
+    assert_eq!((p.text_font, p.mono_font), (fonts::GEIST.text, fonts::GEIST.mono));
 }
 
 #[gpui_kit::test]
@@ -50,8 +50,8 @@ fn kit_chrome_is_set_in_the_ui_family_after_init_and_switch(cx: &mut TestAppCont
     cx.update(|cx| {
         en_app::init(cx);
         // Menus, inputs, buttons and tips are chrome: the UI family in every theme, never the document's.
-        assert_eq!(Theme::global(cx).font_family.as_ref(), fonts::IA.ui);
-        assert_eq!(Theme::global(cx).mono_font_family.as_ref(), fonts::IA.ui_mono);
+        assert_eq!(Theme::global(cx).font_family.as_ref(), fonts::GEIST.ui);
+        assert_eq!(Theme::global(cx).mono_font_family.as_ref(), fonts::GEIST.ui_mono);
         for id in ["doom-one", "doom-one-light", "doom-molokai"] {
             let t = en_app::doom::theme(id).unwrap();
             theme::install(cx, t, &Default::default());

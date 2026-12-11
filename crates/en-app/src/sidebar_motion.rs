@@ -299,7 +299,7 @@ pub(crate) fn mark_els(c: &RowCtx, accent: Hsla, cx: &App) -> Vec<AnyElement> {
     let draw = move |into: bool, line: Option<(bool, usize)>, alpha: f32| {
         let wash = into.then(|| div().absolute().top_0().left_0().size_full().bg(accent.opacity(0.18 * alpha)));
         let bar = line.map(|(top, depth)| {
-            let bar = div().absolute().left(px(2. + 12. * depth as f32)).right_0().h(px(2.)).bg(accent.opacity(alpha));
+            let bar = div().absolute().left(px(crate::sidebar::row_indent(depth))).right_0().h(px(2.)).bg(accent.opacity(alpha));
             if top { bar.top_0() } else { bar.bottom_0() }
         });
         div().absolute().top_0().left_0().size_full().children(wash).children(bar).into_any_element()

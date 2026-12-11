@@ -73,7 +73,7 @@ fn library_row(ix: usize, row: &LibRow, selected: bool, p: Palette, cx: &mut Con
         .flex_row()
         .items_center()
         .gap(px(4.))
-        .pl(px(2. + 12. * row.depth as f32))
+        .pl(px(crate::sidebar::row_indent(row.depth)))
         .pr(px(6.))
         .rounded(px(6.))
         .cursor_pointer()

@@ -9,7 +9,7 @@ fn palette_gives_geist_ui_families_in_every_theme() {
         assert_eq!((p.ui_font, p.ui_mono_font), ("Geist", "Geist Mono"), "{id}");
     }
     let doom = en_app::theme::palette_of(en_app::doom::theme("doom-one").unwrap());
-    assert_eq!(doom.text_font, "iA Writer Quattro S", "the notes keep the theme's font");
+    assert_eq!(doom.text_font, "Geist", "the notes keep the theme's font");
 }
 
 #[test]
