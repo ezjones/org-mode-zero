@@ -1,24 +1,43 @@
-<p align="center"><img src="website/brand/org-mode-zero.jpg" alt="Org Mode Zero" width="520"></p>
+<p align="center"><img src="website/brand/org-mode-zero-readme.jpg" alt="Org Mode Zero" width="580"></p>
 
-# Org Mode Zero
+<h1 align="center">Org Mode Zero</h1>
 
-**Same taste, zero Emacs.** Org mode without Emacs: all of the Org, none of the Emacs fat. A fast, GPU-drawn
-editor and organiser for plain `.org` files, written in Rust on [GPUI](https://www.gpui.rs). It works on the
-files you already have and doesn't need Emacs. Use it with Emacs keys or with Windows or macOS keys.
+<p align="center"><b>Same taste. Zero Emacs.</b></p>
 
-**[Website](https://ezjones.github.io/org-mode-zero/)** · **[Downloads](https://github.com/ezjones/org-mode-zero/releases)** ·
-[Build from source](#build-from-source)
+<p align="center">
+Org mode without Emacs: a fast, GPU-drawn desktop editor and organiser for your plain <code>.org</code> files,<br>
+written in Rust on <a href="https://www.gpui.rs">GPUI</a>. Free for Windows, Linux and macOS.
+</p>
+
+<p align="center">
+<a href="https://ezjones.github.io/org-mode-zero/"><b>Website</b></a> ·
+<a href="https://github.com/ezjones/org-mode-zero/releases"><b>Download</b></a> ·
+<a href="#build-from-source">Build from source</a>
+</p>
 
 ![The editor: the folder sidebar on the left, an Org outline with TODO headings on the right](website/screenshots/editor-light.png)
 
 > **Pre-release.** Org Mode Zero is young. Back up your notes before you point it at them.
 
-## Org Facts
+## All of the Org, none of the Emacs
 
-The label on the back of the can. Every line is true of the app; the figures are release-build medians
-(method in [`docs/perf.md`](docs/perf.md)).
+| What is in the can | What we left out |
+|---|---|
+| Plain `.org` files on disk: no lock-in, no hidden database. | No Emacs to install, no packages to manage, no `init.el` to maintain. |
+| Outlines, folding, narrowing, refiling, TODO logging, dates, priorities and tables, checked against Emacs 30.2. | No dropped frames on multi-megabyte files: a scroll or caret frame takes about 1 ms of a 16 ms budget. |
+| An Emacs key preset for every command, beside Windows and macOS presets. | No setup before the first line: unpack one app, open your folder, write. |
 
-| Amount per serving (1 folder of `.org` files) | |
+## Read the label
+
+Every can of Org Mode Zero lists what is inside. The numbers are measured, not rounded for taste: they are
+release-build medians, and the method is in [`docs/perf.md`](docs/perf.md).
+
+<table>
+<tr>
+<td width="40%"><img src="website/brand/ad-beach.jpg" alt="A black soda can labelled Org Mode Zero standing in the surf on a beach"></td>
+<td>
+
+| Org Facts: 1 folder of `.org` files | |
 |---|---:|
 | **Emacs** | **0 g** |
 | &nbsp;&nbsp;Emacs Lisp | 0 lines |
@@ -32,22 +51,44 @@ The label on the back of the can. Every line is true of the app; the figures are
 | Cold index, 537 files | 34 ms |
 
 **Ingredients:** Rust, GPUI, your own `.org` files, Emacs key bindings (optional), Windows and macOS key
-bindings, ten Doom themes, GPL-3.0-or-later. **Contains no:** Emacs, Lisp, database. May contain traces of
-`C-c C-c`. Please recycle your `init.el`.
+bindings, ten Doom themes, GPL-3.0-or-later.
 
-## Screenshots
+**Contains no:** Emacs, Lisp, database. May contain traces of `C-c C-c`. Please recycle your `init.el`.
 
-| | |
+</td>
+</tr>
+</table>
+
+## Look inside the can
+
+| The week agenda | The reader and export |
 |---|---|
 | ![The week agenda: a card per day, with deadlines and overdue items](website/screenshots/agenda-week-light.png) | ![The reader: the exported document beside its source](website/screenshots/reader-export.png) |
-| ![The editor in a dark theme](website/screenshots/editor-dark.png) | ![Search across the folder](website/screenshots/search-light.png) |
+| **The same week, dark** | **The editor, dark** |
+| ![The week agenda in a dark theme](website/screenshots/agenda-week-dark.png) | ![The editor in a dark theme](website/screenshots/editor-dark.png) |
+
+## Find anything in the folder as you type
+
+One search window covers every file. Type a few letters and the matches narrow with each key; the note
+itself is shown beside the list before you open it.
+
+![A short clip: text search opens, the word garden is typed, the matches narrow and one is opened](website/screenshots/search.gif)
+
+- **Four sources, one window.** Text, headings, files and open tabs. `Tab` moves between them without
+  retyping.
+- **See it before you go.** The pane on the right shows the match in place, drawn as Org with its headings
+  and folds.
+- **From the title bar or a key.** `C-\` searches text, `M-r` headings, `C-c s` files; in the Windows
+  preset `Ctrl+Shift+F`, `Ctrl+T` and `Ctrl+P`.
+- **It never blocks typing.** Large searches run in the background, and an old answer is dropped when you
+  type on.
 
 ## Capture from anywhere
 
 Press `Ctrl+Alt+Space` in any app and a small capture window opens on top of what you are doing. Type the
 thought, press `Enter`, and it is filed in your Org folder. The main window stays where it is.
 
-![Quick capture: the whole window is one line](website/screenshots/quick-capture-line.png)
+![The quick capture window on a desktop wallpaper: one line to type in (the wallpaper is drawn for the picture)](website/screenshots/quick-capture-desktop.jpg)
 
 - **One line, or the whole form.** `Tab` opens the template's fields: target, tags, dates, TODO keyword
   and priority.
@@ -59,14 +100,28 @@ thought, press `Enter`, and it is filed in your Org folder. The main window stay
 Org Mode Zero has to be running. The key is a setting; a system-wide key is not available on Wayland, where
 capture stays inside the app (`C-c c`).
 
+## Or capture without leaving the page
+
+Inside the app, `C-c c` (`Ctrl+Shift+C` on Windows) opens a capture panel under the text you are reading.
+Write the entry as Org, press `C-c C-c`, and it is filed where the template says.
+
+![The capture panel under the editor, titled Capture: Todo with its target, holding a TODO entry](website/screenshots/capture-panel.png)
+
+- **Templates like Org's.** A heading in a file, an outline path, a date tree, or a daily file that is made
+  when it is missing. Todo and Daily come set up.
+- **Change your mind.** `C-c C-w` picks another target before filing; `C-c C-k` cancels. The header has
+  the same three as buttons.
+- **A real Org editor.** The panel is the same editor as the page: TODO keywords, tags, dates and lists
+  work while you type.
+- **Careful with your files.** Capture only adds text. Into an open file it changes the buffer; a closed
+  file is written only if it is unchanged on disk and not locked by Emacs.
+
 ## Refile by dragging in the sidebar
 
 The sidebar holds the outline of every file. Drag a heading onto another heading and it is filed under
 it; the text moves in the open buffer at once, cut from the old place and written at the new one.
 
-| While dragging | After the drop |
-|---|---|
-| ![Dragging a heading onto another in the sidebar](website/screenshots/sidebar-drag.png) | ![The heading filed under its new parent, in the sidebar and in the text](website/screenshots/sidebar-after.png) |
+![A short clip: the heading Paint the panels is dragged in the sidebar and dropped on Website refresh](website/screenshots/sidebar-refile.gif)
 
 - **Three kinds of drop.** On a heading to file under it, between two headings to reorder, or on a file to
   put it at that file's top.
@@ -81,11 +136,7 @@ it; the text moves in the open buffer at once, cut from the old place and writte
 Pick up a tab and move it toward a side of a pane. A shaded frame shows where it will land before you let
 go; drop it and the pane splits there.
 
-![A five-second clip: a tab is dragged to the right half of a pane and opens in its own pane](website/screenshots/panes-drag.gif)
-
-| While dragging | After the drop |
-|---|---|
-| ![Dragging the journal.org tab: a shaded frame marks the right half of the pane](website/screenshots/panes-drag.png) | ![After the drop: journal.org in its own pane on the right](website/screenshots/panes-after.png) |
+![A short clip: a tab is dragged to the right half of a pane and opens in its own pane](website/screenshots/panes-drag.gif)
 
 - **You see it first.** The frame covers the half the tab will take. Move away and nothing changes.
 - **Or drop on a tab strip.** The tab moves into that pane, at that place among its tabs.
@@ -99,9 +150,7 @@ go; drop it and the pane splits there.
 Hover a heading and a dot appears beside it. Click it and the view narrows to that heading and its
 subtree. The dot stays filled while you are inside; a click on it widens again.
 
-| Hover: Narrow | Inside: Widen |
-|---|---|
-| ![The dot beside a heading, with the tooltip Narrow](website/screenshots/narrow-hover.png) | ![The narrowed view: the filled dot, with the tooltip Widen](website/screenshots/narrow-widen.png) |
+![A short clip: the dot beside a heading is clicked to narrow to it, then clicked again to widen](website/screenshots/narrow.gif)
 
 - **The same dot in the sidebar.** Every heading row there has it at its right end.
 - **By key.** `C-x n s` narrows and `C-x n w` widens; in the Windows preset `Ctrl+Shift+N` and
@@ -110,11 +159,9 @@ subtree. The dot stays filled while you are inside; a click on it widens again.
   everything. The `tab_fold` setting gives Org's three-step `Tab` cycle instead.
 - **Remembered.** Folds are kept per file between sessions; each pane has its own folds and narrowing.
 
-| After `Shift+Tab` | `Tab` on one heading |
-|---|---|
-| ![The file folded to its top headings](website/screenshots/fold-overview.png) | ![One heading opened with Tab; the rest stay folded](website/screenshots/fold-open.png) |
+![A short clip: Shift+Tab folds the file to its top headings, Tab opens and closes one, Shift+Tab cycles on](website/screenshots/fold.gif)
 
-## The Org you already know, checked against Emacs
+## Same taste: the Org you already know, checked against Emacs
 
 Org's own behaviour is the specification. More than 600 before-and-after cases are produced by running
 Emacs 30.2, and Org Mode Zero has to give the same text for each one. The commands keep Org's names and, in
@@ -134,15 +181,15 @@ the Emacs preset, Org's keys.
 | Export structure | `org-export-preview` | `C-c C-e` | 16 |
 
 Where Org Mode Zero differs from Org on purpose, the difference is listed in the test suite with its reason.
-Not in v0.1.0: clocking, archiving, sorting, column view and running source blocks. Links and blocks
+Not there yet: clocking, archiving, sorting, column view and running source blocks. Links and blocks
 never execute anything. A fuller table is [below](#compared-with-org-mode-in-emacs).
 
-## Familiar if you come from Emacs
+## Zero Emacs does not mean zero Emacs keys
 
 `M-x` opens a minibuffer with every command under the name Emacs gives it, its key beside it. Type `org-`
 and the list is the one you expect.
 
-![M-x in the Emacs preset: commands under their Emacs names, each with its key](website/screenshots/mx-commands.png)
+![A short clip: M-x opens the command list, org-agenda is typed and Enter opens the agenda](website/screenshots/mx.gif)
 
 - **The keys in your fingers.** `C-x C-f` `C-x b` `C-x C-s` `C-s` `C-g`, the kill ring with `C-w` `M-w`
   `C-y` `M-y`, and windows with `C-x 2` `C-x 3` `C-x o` `C-x 0` `C-x 1`.
@@ -151,7 +198,7 @@ and the list is the one you expect.
 - **Keep Emacs open beside it.** Org Mode Zero respects Emacs `.#` lock files and notices edits made elsewhere
   before it saves, so both can work on the same folder.
 
-## Measured performance
+## Refreshingly fast, and measured
 
 Styling and inline parsing run only for the rows on screen. Every figure is a release-build median,
 measured on a real 537-file Org folder and a generated 3.5 MB journal (method and machine in
@@ -166,35 +213,33 @@ measured on a real 537-file Org folder and a generated 3.5 MB journal (method an
 | Warm folder index | 537 files · cached | 16–20 ms | < 2,000 ms |
 | Text search, per query | 537 files · 18.7 MB | 2.4–21 ms | < 50 ms |
 
-## Your files stay untouched
+## Nothing artificial: your files stay untouched
 
 Your `.org` files are the truth. Org Mode Zero never rewrites your text from a model of it.
 
-- An edit is a list of byte splices on the file's own text. Bytes you didn't touch stay exactly as they
-  were: spacing, line endings (LF or CRLF), a UTF-8 BOM, odd markup.
-- There is no database and no import. The folder index and the fold memory are caches in the app data
-  folder, and they can be deleted at any time.
-- You can edit the same files in Emacs, a phone app or `git` and nothing needs to be converted back.
-
-- A save goes to a temporary file, is flushed to disk and then renamed over the target, so a partial write
-  cannot happen. A change made elsewhere is caught by hash before the save, and an Emacs `.#` lock is
+- **Only what you changed.** An edit is a list of byte splices on the file's own text. Bytes you didn't
+  touch stay exactly as they were: spacing, line endings (LF or CRLF), a UTF-8 BOM, odd markup.
+- **No database, no import.** The folder index and the fold memory are caches in the app data folder, and
+  they can be deleted at any time.
+- **Nothing to convert back.** Edit the same files in Emacs, a phone app or `git`.
+- **Saves cannot be half done.** A save goes to a temporary file, is flushed to disk and then renamed over
+  the target. A change made elsewhere is caught by hash before the save, and an Emacs `.#` lock is
   respected.
-- Line endings and a BOM are kept as they are. A file that is not UTF-8 opens read-only and is never saved.
+- **No lossy saves.** A file that is not UTF-8 opens read-only and is never saved.
 
 More in [Safety](#safety).
 
-## Install
+## Crack one open
 
-Download a build from the
-[releases page](https://github.com/ezjones/org-mode-zero/releases), or build from source as below.
+Download a build from the [releases page](https://github.com/ezjones/org-mode-zero/releases), or build
+from source as below. No deposit, no refill.
 
-- **Windows 10/11 (x64):** unzip `orgzero-<version>-windows-x64.zip` and run `orgzero.exe`. The
-  build isn't signed, so SmartScreen will warn: choose *More info*, then *Run anyway*.
-- **Linux (x64):** unpack `orgzero-<version>-linux-x64.tar.gz` and run `./orgzero`. It needs a recent
-  distribution (see the release notes for the glibc version), Vulkan, and Wayland or X11.
-- **macOS (Apple silicon):** unpack `orgzero-<version>-macos-arm64.tar.gz` and run `./orgzero`. This build
-  comes from a GitHub runner and has never been run on a real Mac, so expect rough edges. It isn't signed:
-  macOS will refuse it until you allow it in *System Settings › Privacy & Security*.
+| System | File | To run it |
+|---|---|---|
+| **Windows 10/11** (x64) | `orgzero-<version>-windows-x64.zip` | Unzip and run `orgzero.exe`. The build isn't signed, so SmartScreen will warn: choose *More info*, then *Run anyway*. |
+| **Linux** (x64) | `orgzero-<version>-linux-x64.AppImage` | `chmod +x` it and run it. Needs Vulkan, and Wayland or X11. `--cli` as the first argument runs the command-line tool. |
+| **Linux** (x64), tarball | `orgzero-<version>-linux-x64.tar.gz` | Unpack and run `./orgzero`. Needs a recent distribution (glibc 2.39 or newer). |
+| **macOS** (Apple silicon) | `orgzero-<version>-macos-arm64.dmg` | Open it and drag Org Mode Zero to Applications. Built on a GitHub runner and never run on a real Mac, so expect rough edges. It isn't signed with a developer identity: allow it in *System Settings › Privacy & Security*. |
 
 `SHA256SUMS` in each release lists the checksums.
 

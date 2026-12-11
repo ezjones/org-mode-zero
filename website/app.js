@@ -3,7 +3,7 @@
 
   const RELEASE_CONFIG = {
     repo: 'ezjones/org-mode-zero',
-    version: '0.1.0',
+    version: '0.1.1',
     autoCheckLatest: true,
   };
 
@@ -55,8 +55,9 @@
     const tag = `v${version}`;
     const base = `https://github.com/${RELEASE_CONFIG.repo}/releases/download/${tag}`;
     const winFile = `orgzero-${version}-windows-x64.zip`;
-    const macFile = `orgzero-${version}-macos-arm64.tar.gz`;
-    const linuxFile = `orgzero-${version}-linux-x64.tar.gz`;
+    const macFile = `orgzero-${version}-macos-arm64.dmg`;
+    const linuxFile = `orgzero-${version}-linux-x64.AppImage`;
+    const linuxTarFile = `orgzero-${version}-linux-x64.tar.gz`;
     return {
       tag,
       winFile,
@@ -64,8 +65,9 @@
       linuxFile,
       winUrl: `${base}/${winFile}`,
       macUrl: `${base}/${macFile}`,
-      hasMac: false,
+      hasMac: true,
       linuxUrl: `${base}/${linuxFile}`,
+      linuxTarUrl: `${base}/${linuxTarFile}`,
       sumsUrl: `${base}/SHA256SUMS`,
     };
   }
@@ -84,7 +86,7 @@
     });
     document.querySelectorAll('[data-dl-windows]').forEach((el) => el.setAttribute('href', urls.winUrl));
     document.querySelectorAll('[data-dl-windows-name]').forEach((el) => { el.textContent = urls.winFile; });
-    // No macOS build is made yet: its button shows only when a release carries one.
+    // The macOS button shows only when the release carries a macOS build.
     document.querySelectorAll('[data-dl-macos]').forEach((el) => {
       el.hidden = !urls.hasMac;
       if (urls.hasMac) el.setAttribute('href', urls.macUrl);
@@ -95,6 +97,7 @@
     }
     document.querySelectorAll('[data-dl-linux]').forEach((el) => el.setAttribute('href', urls.linuxUrl));
     document.querySelectorAll('[data-dl-linux-name]').forEach((el) => { el.textContent = urls.linuxFile; });
+    document.querySelectorAll('[data-dl-linux-tar]').forEach((el) => el.setAttribute('href', urls.linuxTarUrl));
     document.querySelectorAll('[data-dl-sums]').forEach((el) => el.setAttribute('href', urls.sumsUrl));
 
     const os = detectOS();
@@ -146,11 +149,14 @@
       if (Array.isArray(latest.assets)) {
         const winAsset = latest.assets.find((a) => a.name?.endsWith('windows-x64.zip'));
         const macAsset = latest.assets.find((a) => /macos|darwin/i.test(a.name || '') && /\.(dmg|zip|tar\.gz)$/i.test(a.name || ''));
-        const linuxAsset = latest.assets.find((a) => a.name?.endsWith('linux-x64.tar.gz'));
+        urls.hasMac = false;
+        const linuxAsset = latest.assets.find((a) => a.name?.endsWith('linux-x64.AppImage'));
+        const linuxTarAsset = latest.assets.find((a) => a.name?.endsWith('linux-x64.tar.gz'));
         const sumsAsset = latest.assets.find((a) => a.name === 'SHA256SUMS');
         if (winAsset?.browser_download_url) { urls.winUrl = winAsset.browser_download_url; urls.winFile = winAsset.name; }
         if (macAsset?.browser_download_url) { urls.macUrl = macAsset.browser_download_url; urls.macFile = macAsset.name; urls.hasMac = true; }
         if (linuxAsset?.browser_download_url) { urls.linuxUrl = linuxAsset.browser_download_url; urls.linuxFile = linuxAsset.name; }
+        if (linuxTarAsset?.browser_download_url) { urls.linuxTarUrl = linuxTarAsset.browser_download_url; }
         if (sumsAsset?.browser_download_url) { urls.sumsUrl = sumsAsset.browser_download_url; }
       }
       applyReleaseMetadata(urls);
@@ -184,63 +190,6 @@
         });
       });
     });
-  }
-
-  /* ------------------------------------------------------------------------
-     2b. Narrow and Fold: two-step screenshots
-     ------------------------------------------------------------------------ */
-  const NARROW_STEPS = {
-    a: {
-      src: 'screenshots/narrow-hover.png',
-      alt: 'Real screenshot: the pointer is over the dot beside the heading Garden shed and a tooltip reads Narrow',
-      caption: 'Hover a heading: the dot says <code>Narrow</code>',
-    },
-    b: {
-      src: 'screenshots/narrow-widen.png',
-      alt: 'Real screenshot of the narrowed view: only Garden shed and its subtree, the dot filled with a halo and a tooltip that reads Widen',
-      caption: 'Narrowed to <code>Garden shed</code>: the filled dot says <code>Widen</code>',
-    },
-  };
-
-  const FOLD_STEPS = {
-    a: {
-      src: 'screenshots/fold-overview.png',
-      alt: 'Real screenshot: projects.org folded to its four top headings, each ending in an ellipsis',
-      caption: 'After <kbd>Shift+Tab</kbd>: the file as its top headings',
-    },
-    b: {
-      src: 'screenshots/fold-open.png',
-      alt: 'Real screenshot: the heading Website refresh opened with Tab, showing its three tasks, while the other top headings stay folded',
-      caption: '<kbd>Tab</kbd> on <code>Website refresh</code> opens it; the rest stay folded',
-    },
-  };
-
-  // A plate with a two-step switch: the buttons carry `attr`, the image and caption have ids.
-  function bindSteps(attr, imgId, captionId, steps) {
-    const img = document.getElementById(imgId);
-    const caption = document.getElementById(captionId);
-    if (!img || !caption) return;
-
-    const buttons = document.querySelectorAll('[' + attr + ']');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cfg = steps[btn.getAttribute(attr)];
-        if (!cfg) return;
-        img.src = cfg.src;
-        img.alt = cfg.alt;
-        caption.innerHTML = cfg.caption;
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-      });
-    });
-  }
-
-  function initRefilePlate() {
-    bindSteps('data-narrow-step', 'narrow-screenshot', 'narrow-caption', NARROW_STEPS);
-    bindSteps('data-fold-step', 'fold-screenshot', 'fold-caption', FOLD_STEPS);
   }
 
   /* ------------------------------------------------------------------------
@@ -410,7 +359,6 @@
 
   applyReleaseMetadata(buildReleaseUrls(RELEASE_CONFIG.version));
   initHeroPlate();
-  initRefilePlate();
   initGallery();
   initPresetTable();
   initLightbox();
