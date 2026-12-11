@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Org Mode Zero
+GenericName=Org-mode editor
+Comment=A fast editor and organiser for plain .org files
+Exec=orgzero %F
+Icon=orgzero
+Terminal=false
+Categories=Office;TextEditor;
+MimeType=text/org;text/x-org;
+StartupWMClass=orgzero

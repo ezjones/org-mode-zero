@@ -1,0 +1,8 @@
+#!/bin/sh
+# Entry point of the AppImage. `--cli` as the first argument runs the command-line tool instead of the app.
+here="$(dirname "$(readlink -f "$0")")"
+if [ "$1" = "--cli" ]; then
+  shift
+  exec "$here/usr/bin/orgzero-cli" "$@"
+fi
+exec "$here/usr/bin/orgzero" "$@"

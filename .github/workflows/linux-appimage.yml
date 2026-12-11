@@ -1,0 +1,61 @@
+# Builds the Linux x64 AppImage by hand. It is built on an older Ubuntu than the tarball's build machine, so it
+# runs on older distributions (the job prints the glibc it needs). It is thin: the app, the command-line tool,
+# the licences, a desktop entry and the icon; the system supplies Vulkan, X11 or Wayland and the font libraries.
+name: linux-appimage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  APPIMAGETOOL_VERSION: "1.9.1"
+  APPIMAGETOOL_SHA256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config cmake clang \
+            libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libfreetype-dev libfontconfig1-dev libwayland-dev \
+            libvulkan-dev desktop-file-utils
+      - name: toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: build
+        # The home folder is remapped so the binaries name no build-machine path.
+        run: RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/src" cargo build --release -p en-app -p en-cli
+      - name: AppDir
+        run: |
+          app=dist/OrgModeZero.AppDir
+          mkdir -p "$app/usr/bin" "$app/usr/share/licenses/orgzero" "$app/usr/share/applications" "$app/usr/share/icons/hicolor/512x512/apps"
+          cp target/release/orgzero target/release/orgzero-cli "$app/usr/bin/"
+          strip "$app/usr/bin/orgzero" "$app/usr/bin/orgzero-cli"
+          for needle in "/home/runner/" "$PWD/"; do
+            if grep -a -q -F -e "$needle" "$app/usr/bin/orgzero"; then echo "a build-machine path is in the binary"; exit 1; fi
+          done
+          cp crates/en-app/licenses/* "$app/usr/share/licenses/orgzero/"
+          desktop-file-validate packaging/linux/orgzero.desktop
+          cp packaging/linux/orgzero.desktop "$app/"
+          cp packaging/linux/orgzero.desktop "$app/usr/share/applications/"
+          cp website/logo-512.png "$app/orgzero.png"
+          cp website/logo-512.png "$app/usr/share/icons/hicolor/512x512/apps/orgzero.png"
+          ln -s orgzero.png "$app/.DirIcon"
+          install -m 755 packaging/linux/AppRun "$app/AppRun"
+          echo "needs $(objdump -T "$app/usr/bin/orgzero" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+      - name: AppImage
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
+          curl -fsSL -o appimagetool "https://github.com/AppImage/appimagetool/releases/download/$APPIMAGETOOL_VERSION/appimagetool-x86_64.AppImage"
+          echo "$APPIMAGETOOL_SHA256  appimagetool" | sha256sum -c -
+          chmod +x appimagetool
+          out="dist/orgzero-$v-linux-x64.AppImage"
+          ARCH=x86_64 VERSION="$v" APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool --no-appstream dist/OrgModeZero.AppDir "$out"
+          chmod +x "$out"
+          # Run what was packed: the command-line tool answers from inside the image.
+          APPIMAGE_EXTRACT_AND_RUN=1 "$out" --cli --help | head -3
+          sha256sum "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-appimage
+          path: dist/*.AppImage
