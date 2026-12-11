@@ -194,39 +194,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     2b. Sidebar Refile: While Dragging / After the Drop
+     2b. Narrow and Fold: two-step screenshots
      ------------------------------------------------------------------------ */
-  const REFILE_STEPS = {
-    drag: {
-      src: 'screenshots/sidebar-drag.png',
-      alt: "Real screenshot: the heading 'Paint the panels' is dragged in the sidebar onto 'Website refresh'; the text still shows it under Garden shed",
-      caption: 'Dragging <code>Paint the panels</code> onto <code>Website refresh</code>',
-    },
-    after: {
-      src: 'screenshots/sidebar-after.png',
-      alt: "Real screenshot after the drop: 'Paint the panels' is gone from Garden shed in the sidebar and in the text, and the status line reads Moved Paint the panels",
-      caption: 'The text has moved with it; the status line reads <code>Moved Paint the panels</code>',
-    },
-  };
-
-  const PANES_STEPS = {
-    play: {
-      src: 'screenshots/panes-drag.gif',
-      alt: 'Short clip: the tab journal.org is picked up and dragged to the right; a shaded frame covers the right half of the pane, and on release journal.org opens in its own pane there',
-      caption: 'Five seconds: pick up <code>journal.org</code>, drop it on the right',
-    },
-    a: {
-      src: 'screenshots/panes-drag.png',
-      alt: 'Real screenshot: the tab journal.org is dragged over the right half of the editor; a shaded blue frame covers that half and a small journal.org tag follows the pointer',
-      caption: 'Dragging <code>journal.org</code>: the frame marks the right half',
-    },
-    b: {
-      src: 'screenshots/panes-after.png',
-      alt: 'Real screenshot after the drop: projects.org on the left and journal.org in a new pane on the right',
-      caption: 'Dropped: <code>journal.org</code> has its own pane on the right',
-    },
-  };
-
   const NARROW_STEPS = {
     a: {
       src: 'screenshots/narrow-hover.png',
@@ -277,8 +246,6 @@
   }
 
   function initRefilePlate() {
-    bindSteps('data-refile-step', 'refile-screenshot', 'refile-caption', REFILE_STEPS);
-    bindSteps('data-panes-step', 'panes-screenshot', 'panes-caption', PANES_STEPS);
     bindSteps('data-narrow-step', 'narrow-screenshot', 'narrow-caption', NARROW_STEPS);
     bindSteps('data-fold-step', 'fold-screenshot', 'fold-caption', FOLD_STEPS);
   }

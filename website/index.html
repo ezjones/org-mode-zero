@@ -38,11 +38,7 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#plates">Screenshots</a>
-        <a href="#parity">Org parity</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#safety">File Safety</a>
+        <a href="#plates">Features</a>
         <a href="https://github.com/ezjones/org-mode-zero" target="_blank" rel="noopener">GitHub</a>
         <a href="#download" class="nav-cta">Download</a>
       </nav>
@@ -58,9 +54,9 @@
           <h1 class="hero-title">Same taste.<br>Zero Emacs.</h1>
 
           <p class="hero-lead">
-            Org mode without Emacs: all of the Org, none of the Emacs fat. A fast, GPU-drawn desktop editor
+            Org mode without Emacs. A fast, GPU-drawn desktop editor
             and organiser for your plain <code>.org</code> files, written in Rust on GPUI with lossless outlines,
-            visual agenda, instant fuzzy search, and live Typst publishing. Free for Windows and Linux.
+            visual agenda, instant fuzzy search, and live Typst publishing. Free for Windows, Linux and macOS.
           </p>
 
           <div class="hero-actions">
@@ -94,10 +90,6 @@
         <!-- Hero Real App Plate with Live Light / Dark Theme Switch -->
         <figure class="hero-plate">
           <div class="plate-frame">
-            <span class="tick tick--tl" aria-hidden="true"></span>
-            <span class="tick tick--tr" aria-hidden="true"></span>
-            <span class="tick tick--bl" aria-hidden="true"></span>
-            <span class="tick tick--br" aria-hidden="true"></span>
 
             <div class="plate-media">
               <img
@@ -257,10 +249,6 @@
 
         <figure class="gallery-stage">
           <div class="plate-frame plate-frame--large">
-            <span class="tick tick--tl" aria-hidden="true"></span>
-            <span class="tick tick--tr" aria-hidden="true"></span>
-            <span class="tick tick--bl" aria-hidden="true"></span>
-            <span class="tick tick--br" aria-hidden="true"></span>
             <div class="plate-media">
               <img
                 id="gallery-img"
@@ -326,23 +314,15 @@
           <div class="feature-media feature-media--stack">
             <figure class="feature-figure">
               <div class="plate-frame">
-                <span class="tick tick--tl" aria-hidden="true"></span>
-                <span class="tick tick--tr" aria-hidden="true"></span>
-                <span class="tick tick--bl" aria-hidden="true"></span>
-                <span class="tick tick--br" aria-hidden="true"></span>
                 <div class="plate-media">
-                  <img src="screenshots/quick-capture-line.png" alt="Real screenshot of the quick capture window: one Body field holding 'Call the plumber about the kitchen tap', with the hints Enter files, Tab for the form, Esc hides" width="1360" height="168" loading="lazy" decoding="async" data-zoomable>
+                  <img src="screenshots/quick-capture-desktop.jpg" alt="The quick capture window floating over another app on a desktop: one Body field holding 'Call the plumber about the kitchen tap', with the hints Enter files, Tab for the form, Esc hides. The desktop behind it is an illustration" width="1600" height="780" loading="lazy" decoding="async" data-zoomable>
                 </div>
               </div>
-              <figcaption class="plate-bar"><span>The whole window: one line, then <kbd>Enter</kbd></span></figcaption>
+              <figcaption class="plate-bar"><span>The capture window over whatever you are doing (desktop drawn for the picture)</span></figcaption>
             </figure>
 
             <figure class="feature-figure">
               <div class="plate-frame">
-                <span class="tick tick--tl" aria-hidden="true"></span>
-                <span class="tick tick--tr" aria-hidden="true"></span>
-                <span class="tick tick--bl" aria-hidden="true"></span>
-                <span class="tick tick--br" aria-hidden="true"></span>
                 <div class="plate-media">
                   <img src="screenshots/quick-capture-form.png" alt="Real screenshot of the quick capture form: templates Todo and Daily, the target tasks.org / INBOX, a Target search field, the Body field and a File button" width="1360" height="560" loading="lazy" decoding="async" data-zoomable>
                 </div>
@@ -352,7 +332,32 @@
           </div>
         </div>
 
-        <div class="feature-pair feature-pair--flip" id="refile">
+        <div class="feature-pair feature-pair--flip" id="capture-panel">
+          <div class="feature-copy">
+            <h2 class="section-title">Or capture without leaving the page</h2>
+            <p class="section-lead">
+              Inside the app, <kbd>C-c c</kbd> (<kbd>Ctrl+Shift+C</kbd> on Windows) opens a capture panel under the text you are reading.
+              Write the entry as Org, press <kbd>C-c C-c</kbd>, and it is filed where the template says.
+            </p>
+            <ul class="feature-points">
+              <li><strong>Templates like Org's.</strong> A heading in a file, an outline path, a date tree, or a daily file that is made when it is missing. Todo and Daily come set up.</li>
+              <li><strong>Change your mind.</strong> <kbd>C-c C-w</kbd> picks another target before filing; <kbd>C-c C-k</kbd> cancels. The header has the same three as buttons.</li>
+              <li><strong>A real Org editor.</strong> The panel is the same editor as the page: TODO keywords, tags, dates and lists work while you type.</li>
+              <li><strong>Careful with your files.</strong> Capture only adds text. Into an open file it changes the buffer; a closed file is written only if it is unchanged on disk and not locked by Emacs.</li>
+            </ul>
+          </div>
+
+          <figure class="feature-media">
+            <div class="plate-frame">
+              <div class="plate-media">
+                <img src="screenshots/capture-panel.png" alt="Real screenshot: the capture panel open under projects.org, titled Capture: Todo with the target tasks.org / INBOX, holding the entry TODO Book the plate compactor for Saturday, and the buttons Refile, Cancel and File it" width="2384" height="1432" loading="lazy" decoding="async" data-zoomable>
+              </div>
+            </div>
+            <figcaption class="plate-bar"><span>The capture panel: target in the header, <kbd>C-c C-c</kbd> files it</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="feature-pair" id="refile">
           <div class="feature-copy">
             <h2 class="section-title">Refile by dragging in the sidebar</h2>
             <p class="section-lead">
@@ -369,34 +374,17 @@
 
           <figure class="feature-media">
             <div class="plate-frame">
-              <span class="tick tick--tl" aria-hidden="true"></span>
-              <span class="tick tick--tr" aria-hidden="true"></span>
-              <span class="tick tick--bl" aria-hidden="true"></span>
-              <span class="tick tick--br" aria-hidden="true"></span>
               <div class="plate-media">
-                <img
-                  id="refile-screenshot"
-                  src="screenshots/sidebar-drag.png"
-                  alt="Real screenshot: the heading 'Paint the panels' is dragged in the sidebar onto 'Website refresh'; the text still shows it under Garden shed"
-                  width="1790"
-                  height="1432"
-                  loading="lazy"
-                  decoding="async"
-                  data-zoomable
-                >
+                <img id="refile-screenshot" src="screenshots/sidebar-refile.gif" alt="Short clip: the heading Paint the panels is picked up in the sidebar and dropped on Website refresh; it leaves Garden shed in the sidebar and in the text, and the status line reads Moved Paint the panels" width="900" height="720" loading="lazy" decoding="async">
               </div>
             </div>
             <figcaption class="plate-bar">
-              <span id="refile-caption">Dragging <code>Paint the panels</code> onto <code>Website refresh</code></span>
-              <div class="segmented" role="group" aria-label="Switch refile screenshot">
-                <button type="button" class="seg-btn is-active" data-refile-step="drag" aria-pressed="true">While dragging</button>
-                <button type="button" class="seg-btn" data-refile-step="after" aria-pressed="false">After the drop</button>
-              </div>
+              <span id="refile-caption">Seven seconds: <code>Paint the panels</code> is dropped on <code>Website refresh</code></span>
             </figcaption>
           </figure>
         </div>
 
-        <div class="feature-pair" id="panes">
+        <div class="feature-pair feature-pair--flip" id="panes">
           <div class="feature-copy">
             <h2 class="section-title">Drag a tab into a side pane</h2>
             <p class="section-lead">
@@ -413,26 +401,17 @@
 
           <figure class="feature-media">
             <div class="plate-frame">
-              <span class="tick tick--tl" aria-hidden="true"></span>
-              <span class="tick tick--tr" aria-hidden="true"></span>
-              <span class="tick tick--bl" aria-hidden="true"></span>
-              <span class="tick tick--br" aria-hidden="true"></span>
               <div class="plate-media">
                 <img id="panes-screenshot" src="screenshots/panes-drag.gif" alt="Short clip: the tab journal.org is picked up and dragged to the right; a shaded frame covers the right half of the pane, and on release journal.org opens in its own pane there" width="900" height="541" loading="lazy" decoding="async" data-zoomable>
               </div>
             </div>
             <figcaption class="plate-bar">
               <span id="panes-caption">Five seconds: pick up <code>journal.org</code>, drop it on the right</span>
-              <div class="segmented" role="group" aria-label="Switch pane screenshot">
-                <button type="button" class="seg-btn is-active" data-panes-step="play" aria-pressed="true">Watch</button>
-                <button type="button" class="seg-btn" data-panes-step="a" aria-pressed="false">While dragging</button>
-                <button type="button" class="seg-btn" data-panes-step="b" aria-pressed="false">After the drop</button>
-              </div>
             </figcaption>
           </figure>
         </div>
 
-        <div class="feature-pair feature-pair--flip" id="focus">
+        <div class="feature-pair" id="focus">
           <div class="feature-copy">
             <h2 class="section-title">Narrow to a heading, Tab to fold</h2>
             <p class="section-lead">
@@ -450,10 +429,6 @@
           <div class="feature-media feature-media--stack">
           <figure class="feature-figure">
             <div class="plate-frame">
-              <span class="tick tick--tl" aria-hidden="true"></span>
-              <span class="tick tick--tr" aria-hidden="true"></span>
-              <span class="tick tick--bl" aria-hidden="true"></span>
-              <span class="tick tick--br" aria-hidden="true"></span>
               <div class="plate-media">
                 <img id="narrow-screenshot" src="screenshots/narrow-hover.png" alt="Real screenshot: the pointer is over the dot beside the heading Garden shed and a tooltip reads Narrow" width="1560" height="600" loading="lazy" decoding="async" data-zoomable>
               </div>
@@ -469,10 +444,6 @@
 
           <figure class="feature-figure">
             <div class="plate-frame">
-              <span class="tick tick--tl" aria-hidden="true"></span>
-              <span class="tick tick--tr" aria-hidden="true"></span>
-              <span class="tick tick--bl" aria-hidden="true"></span>
-              <span class="tick tick--br" aria-hidden="true"></span>
               <div class="plate-media">
                 <img id="fold-screenshot" src="screenshots/fold-overview.png" alt="Real screenshot: projects.org folded to its four top headings, each ending in an ellipsis" width="1560" height="640" loading="lazy" decoding="async" data-zoomable>
               </div>
@@ -595,10 +566,6 @@
 
         <figure class="gallery-stage">
           <div class="plate-frame plate-frame--large">
-            <span class="tick tick--tl" aria-hidden="true"></span>
-            <span class="tick tick--tr" aria-hidden="true"></span>
-            <span class="tick tick--bl" aria-hidden="true"></span>
-            <span class="tick tick--br" aria-hidden="true"></span>
             <div class="plate-media">
               <img src="screenshots/mx-commands.png" alt="Real screenshot of M-x with 'org-' typed: org-todo, org-cycle, org-agenda, org-refile, org-capture, org-deadline, org-schedule and more, each with its key such as C-c C-t and a one-line description" width="2384" height="1056" loading="lazy" decoding="async" data-zoomable>
             </div>
@@ -841,8 +808,7 @@
             <h2 class="section-title">Crack one open: Org Mode Zero <span class="ver-accent" data-release-tag>v0.1.0</span></h2>
             <p class="section-lead">
               Free desktop binaries for personal and everyday use. No deposit, no refill.
-              An unsigned macOS build for Apple silicon, never yet run on a real Mac, is on the
-              <a class="inline-link" href="https://github.com/ezjones/org-mode-zero/releases" target="_blank" rel="noopener">release page</a>. The source is
+              The source is
               <a class="inline-link" href="https://github.com/ezjones/org-mode-zero" target="_blank" rel="noopener">on GitHub</a> under GPL-3.0-or-later.
               Each archive ships both <code>orgzero</code> and <code>orgzero-cli</code> with bundled third-party licences.
             </p>
@@ -901,12 +867,12 @@
             </ul>
           </article>
 
-          <!-- macOS: no build in this release; app.js shows the button if a release ever carries one -->
+          <!-- macOS: app.js shows the button when the release carries a macOS archive -->
           <article class="dl-col" data-platform="macos">
             <div class="dl-col-top">
               <div>
                 <h3>macOS</h3>
-                <p class="dl-arch">No build in <span data-release-tag>v0.1.0</span></p>
+                <p class="dl-arch">Apple silicon tarball, unsigned</p>
               </div>
               <span class="os-tag" hidden>Detected OS</span>
             </div>
@@ -919,9 +885,9 @@
             </a>
 
             <ul class="dl-details">
-              <li data-mac-missing>This release is built for Windows and Linux only.</li>
-              <li>The app already has a macOS key preset; a Mac build is not made or tested yet.</li>
-              <li>Watch <a href="https://github.com/ezjones/org-mode-zero/releases" target="_blank" rel="noopener">the releases page</a> for one.</li>
+              <li>Unpack and run <code>./orgzero</code> from the extracted directory.</li>
+              <li>Built on a CI runner and <strong>never run on a real Mac</strong>: expect rough edges and tell us what breaks.</li>
+              <li>Not signed or notarised: clear the quarantine flag with <code>xattr -dr com.apple.quarantine</code> on the folder, or allow it in Privacy &amp; Security.</li>
             </ul>
           </article>
         </div>

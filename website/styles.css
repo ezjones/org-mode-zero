@@ -351,19 +351,6 @@ code, kbd, pre { font-family: var(--font-mono); }
   padding: 14px;
 }
 
-/* Subtle survey plate corner registration ticks */
-.tick {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-}
-
-.tick--tl { top: -5px; left: -5px; border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule-strong); }
-.tick--tr { top: -5px; right: -5px; border-top: 1px solid var(--rule-strong); border-right: 1px solid var(--rule-strong); }
-.tick--bl { bottom: -5px; left: -5px; border-bottom: 1px solid var(--rule-strong); border-left: 1px solid var(--rule-strong); }
-.tick--br { bottom: -5px; right: -5px; border-bottom: 1px solid var(--rule-strong); border-right: 1px solid var(--rule-strong); }
-
 .plate-media {
   overflow: hidden;
   border-radius: var(--radius-sm);
