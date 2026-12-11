@@ -1550,8 +1550,8 @@ html { scrollbar-color: rgba(12, 12, 13, 0.3) var(--ground); }
 .section--facts { background: var(--paper-pure); border-bottom: 1px solid var(--rule); }
 .facts-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 330px) minmax(0, 420px);
-  gap: 44px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px) minmax(0, 400px);
+  gap: 40px;
   align-items: center;
 }
 .facts-aside { margin: 22px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-muted); max-width: 52ch; }
@@ -1605,13 +1605,14 @@ html { scrollbar-color: rgba(12, 12, 13, 0.3) var(--ground); }
 .hero .seg-btn.is-active { background: #ffffff; color: #000000; }
 .hero .btn-primary, .hero .btn-primary:hover { box-shadow: none; }
 
-.facts-poster { margin: 0; }
-.facts-poster img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); cursor: zoom-in; }
+/* The picture is as tall as the label beside it: it takes the row's height and crops to fit. */
+.facts-poster { margin: 0; align-self: stretch; position: relative; min-height: 420px; border: 3px solid #000000; overflow: hidden; }
+.facts-poster img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; cursor: zoom-in; }
 @media (max-width: 1100px) {
   .facts-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
   .facts-copy { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .facts-grid { grid-template-columns: 1fr; }
-  .facts-poster { max-width: 330px; }
+  .facts-poster { max-width: 440px; aspect-ratio: 3 / 4; min-height: 0; }
 }
