@@ -1604,3 +1604,16 @@ html { scrollbar-color: rgba(12, 12, 13, 0.3) var(--ground); }
 .hero .seg-btn:hover { color: #ffffff; }
 .hero .seg-btn.is-active { background: #ffffff; color: #000000; }
 .hero .btn-primary, .hero .btn-primary:hover { box-shadow: none; }
+
+/* Ad break: four parody ads */
+.section--ads { background: var(--soda-black); }
+.section--ads .section-title { color: #ffffff; }
+.section--ads .section-lead { color: var(--soda-silver-text); }
+.ads-head { margin-bottom: 34px; }
+.ads-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.ad-card { margin: 0; }
+.ad-card img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid #2a2b2e; cursor: zoom-in; }
+.ad-card figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--soda-silver-text); }
+.ad-card figcaption code { font-family: var(--font-mono); font-size: 0.9em; color: #ffffff; }
+.ads-foot { margin: 28px 0 0; font-size: 13px; color: var(--soda-silver); }
+@media (max-width: 900px) { .ads-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
