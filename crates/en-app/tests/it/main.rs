@@ -117,3 +117,4 @@ mod todos_bulk;
 mod todos_view;
 mod quick_capture;
 mod quick_capture_window;
+mod window_class;

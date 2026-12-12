@@ -566,6 +566,7 @@ fn popup_options(size: Size<Pixels>, below: f32, cx: &App) -> WindowOptions {
         is_minimizable: false,
         focus: true,
         show: true,
+        app_id: Some(crate::APP_ID.into()),
         ..Default::default()
     }
 }

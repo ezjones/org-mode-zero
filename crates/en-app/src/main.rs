@@ -34,6 +34,7 @@ fn main() {
                     titlebar: Some(TitlebarOptions { title: Some("Org Mode Zero".into()), ..gpui_kit::component::TitleBar::title_bar_options() }),
                     window_decorations: Some(WindowDecorations::Client),
                     app_owns_titlebar_drag: true,
+                    app_id: Some(en_app::APP_ID.into()),
                     ..Default::default()
                 };
                 let (win, ws) = gpui_kit::open_window(options, cx, |window, cx| en_app::Workspace::build(args, window, cx))

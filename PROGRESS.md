@@ -25,8 +25,8 @@
   (`linux-appimage`, `macos-build`), downloaded and attached with `gh release upload`; `SHA256SUMS` lists all four.
   The site shows it. v0.1.0 and v0.1.1 stay up.
 - **AppImage catalog:** a bot proposed the app (AppImage/appimage.github.io#13426). v0.1.1 failed their test
-  (`libxkbcommon-x11` missing; then a black window on Ubuntu 22.04 with no GPU); v0.1.2 fixes both and `/retest`
-  was asked for.
+  (`libxkbcommon-x11` missing; then a black window on Ubuntu 22.04 with no GPU); v0.1.2 fixed both, but its
+  `/retest` counted no window: the app set no window class. Fixed on `fix/window-class`, needs v0.1.3.
 - **Not done:** the tarball has the same two Linux problems (only the AppImage carries the fix); the bundled
   libxkbcommon logs a few Compose errors on newer distros; the dmg has never been opened on a real Mac;
   `ezjones/orgsidian-releases` still exists and is unused; the old open issues worth keeping are not re-filed

@@ -1,4 +1,8 @@
 //! Org Mode Zero app shell (plan 2).
+/// The class of every window the app opens (`WM_CLASS` on X11, `app_id` on Wayland); the Linux desktop
+/// entry's `StartupWMClass` names the same.
+pub const APP_ID: &str = "orgzero";
+
 pub mod agenda_actions;
 pub mod agenda_day;
 pub mod agenda_month;
