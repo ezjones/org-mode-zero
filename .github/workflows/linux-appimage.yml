@@ -1,6 +1,7 @@
 # Builds the Linux x64 AppImage by hand. It is built on an older Ubuntu than the tarball's build machine, so it
 # runs on older distributions (the job prints the glibc it needs). It is thin: the app, the command-line tool,
-# the licences, a desktop entry and the icon; the system supplies Vulkan, X11 or Wayland and the font libraries.
+# the licences, a desktop entry, the icon and the xkbcommon libraries (packaging/linux/bundle-libs.sh); the system
+# supplies Vulkan or OpenGL, X11 or Wayland and the font libraries.
 name: linux-appimage
 on:
   workflow_dispatch:
@@ -19,7 +20,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential pkg-config cmake clang \
             libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libfreetype-dev libfontconfig1-dev libwayland-dev \
-            libvulkan-dev desktop-file-utils
+            libvulkan-dev desktop-file-utils patchelf
       - name: toolchain
         run: rustup show active-toolchain || rustup toolchain install
       - name: build
@@ -51,7 +52,13 @@ jobs:
           cp website/logo-512.png "$app/usr/share/icons/hicolor/512x512/apps/orgzero.png"
           ln -s orgzero.png "$app/.DirIcon"
           install -m 755 packaging/linux/AppRun "$app/AppRun"
+          packaging/linux/bundle-libs.sh "$app"
           echo "needs $(objdump -T "$app/usr/bin/orgzero" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+      - name: libraries resolve on a bare system
+        # Not on the runner itself: the -dev packages above would hide a library that was left out.
+        run: |
+          docker run --rm -v "$PWD/dist/OrgModeZero.AppDir:/app:ro" -v "$PWD/packaging/linux:/pk:ro" ubuntu:22.04 \
+            sh -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends libxcb1 >/dev/null && /pk/check-libs.sh /app'
       - name: AppImage
         run: |
           v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)

@@ -5,4 +5,19 @@ if [ "$1" = "--cli" ]; then
   shift
   exec "$here/usr/bin/orgzero-cli" "$@"
 fi
+# With no GPU the only Vulkan driver is the software one, and Mesa 23.2's (Ubuntu 22.04) draws a black window.
+# Hide Vulkan there, so the app draws with OpenGL, but only if Mesa's OpenGL driver is installed: without it
+# Vulkan is all there is. A GPU shows as a render node, an NVIDIA device, or /dev/dxg (WSL); with any of them,
+# or with a Vulkan driver list of your own, nothing changes.
+if [ -z "${VK_ICD_FILENAMES:-}${VK_DRIVER_FILES:-}" ]; then
+  gpu=
+  gl=
+  for vendor in /usr/share/glvnd/egl_vendor.d/*mesa*.json; do
+    if [ -e "$vendor" ]; then gl=1; fi
+  done
+  for dev in /dev/dri/renderD* /dev/nvidia* /dev/dxg; do
+    if [ -e "$dev" ]; then gpu=1; fi
+  done
+  if [ -z "$gpu" ] && [ -n "$gl" ]; then export VK_ICD_FILENAMES=/nonexistent; fi
+fi
 exec "$here/usr/bin/orgzero" "$@"
