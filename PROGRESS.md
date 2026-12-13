@@ -20,13 +20,14 @@
 - **Renamed 2026-12-10:** the product is Org Mode Zero ("Same taste, zero Emacs"; a soda parody the user chose).
   Repo `ezjones/org-mode-zero`, binary `orgzero` / `orgzero-cli`, app data folder `orgzero/` (renamed once from
   `orgsidian/` or `emacsnext/`). Naming notes and the original images are local only, in `.superpowers/`.
-- **Released:** v0.1.2 (pre-release, 2026-12-12) is published: Windows zip and Linux tarball from
-  `tools/release.sh`, plus the AppImage and dmg, which are built by hand-started GitHub workflows
-  (`linux-appimage`, `macos-build`), downloaded and attached with `gh release upload`; `SHA256SUMS` lists all four.
-  The site shows it. v0.1.0 and v0.1.1 stay up.
+- **Released:** v0.1.3 (pre-release, 2026-12-13) is published: Windows zip and Linux tarball from
+  `tools/release.sh`, plus the AppImage and dmg from the hand-started GitHub workflows (`linux-appimage`,
+  `macos-build`), attached with `gh release upload`; `SHA256SUMS` lists all four. The site shows it.
+  v0.1.0, v0.1.1 and v0.1.2 stay up.
 - **AppImage catalog:** a bot proposed the app (AppImage/appimage.github.io#13426). v0.1.1 failed their test
   (`libxkbcommon-x11` missing; then a black window on Ubuntu 22.04 with no GPU); v0.1.2 fixed both, but its
-  `/retest` counted no window: the app set no window class. Fixed on `fix/window-class`, needs v0.1.3.
+  `/retest` counted no window because the app set no window class. Fixed in v0.1.3 (every window sets the
+  `orgzero` class); ready for `/retest`.
 - **Not done:** the tarball has the same two Linux problems (only the AppImage carries the fix); the bundled
   libxkbcommon logs a few Compose errors on newer distros; the dmg has never been opened on a real Mac;
   `ezjones/orgsidian-releases` still exists and is unused; the old open issues worth keeping are not re-filed
