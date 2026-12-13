@@ -186,6 +186,12 @@ impl Completion {
         }
     }
 
+    pub fn select_match(&mut self, index: usize) {
+        if index < self.matches.len() {
+            self.selected = Some(index);
+        }
+    }
+
     fn move_to(&mut self, f: impl FnOnce(usize, usize, usize) -> usize) {
         let n = self.matches.len();
         if n > 0 {

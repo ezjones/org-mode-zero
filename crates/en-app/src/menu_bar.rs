@@ -96,8 +96,12 @@ fn row_item(r: &MenuRow, p: Palette, ws: WeakEntity<Workspace>) -> PopupMenuItem
     .disabled(!r.enabled)
     .on_click(move |_, window, cx| {
         if let Some(ws) = ws.upgrade() {
-            ws.update(cx, |w, cx| {
-                let _ = w.run_command(id, window, cx);
+            window.defer(cx, move |window, cx| {
+                ws.update(cx, |w, cx| {
+                    w.open_menu(None, window, cx);
+                    w.abort_minibuffers(window, cx);
+                    let _ = w.run_command(id, window, cx);
+                });
             });
         }
     })

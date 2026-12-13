@@ -352,3 +352,121 @@ fn ctrl_x_prefix_inside_minibuffer(cx: &mut TestAppContext) {
     fx.park(cx);
     assert_eq!(input_text(&fx, cx), "");
 }
+
+fn click(vcx: &mut gpui_kit::VisualTestContext, sel: &str) {
+    let sel: &'static str = Box::leak(sel.to_string().into_boxed_str());
+    let b = vcx.debug_bounds(sel).unwrap_or_else(|| panic!("{sel} drawn"));
+    vcx.simulate_click(b.center(), Default::default());
+    vcx.run_until_parked();
+}
+
+#[gpui_kit::test]
+fn click_candidate_selects_and_accepts(cx: &mut TestAppContext) {
+    let fx = build(cx);
+    let got: Got = Rc::default();
+    fx.read(cx, req(&["alpha", "beta", "gamma"], &got));
+    let mut vcx = gpui_kit::VisualTestContext::from_window(fx.win, cx);
+    vcx.run_until_parked();
+    let idx = fx
+        .ws
+        .read_with(&vcx, |w, _| w.minibuffer().cloned())
+        .unwrap()
+        .read_with(&vcx, |m, _| {
+            m.drawn_rows()
+                .into_iter()
+                .filter_map(|r| match r {
+                    MbRow::Cand { text, .. } => Some(text),
+                    MbRow::Header(_) => None,
+                })
+                .position(|t| t == "beta")
+                .unwrap()
+        });
+    click(&mut vcx, &format!("mb-content-{idx}"));
+    let want = Candidate { text: "beta".into(), annotation: None, payload: Payload::None };
+    assert_eq!(*got.borrow(), [Accepted::Candidate(want)]);
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 0);
+}
+
+#[gpui_kit::test]
+fn click_close_button_dismisses_and_restores(cx: &mut TestAppContext) {
+    let fx = build(cx);
+    let got: Got = Rc::default();
+    let restored = Rc::new(RefCell::new(0usize));
+    let r_flag = restored.clone();
+    let mut r = req(&["alpha", "beta"], &got);
+    r.restore = Some(Rc::new(move |_, _, _, _| *r_flag.borrow_mut() += 1));
+    fx.read(cx, r);
+    let mut vcx = gpui_kit::VisualTestContext::from_window(fx.win, cx);
+    vcx.run_until_parked();
+    click(&mut vcx, "mb-close");
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 0);
+    assert!(got.borrow().is_empty());
+    assert_eq!(*restored.borrow(), 1);
+}
+
+#[gpui_kit::test]
+fn click_header_in_minibuffer_keeps_focus(cx: &mut TestAppContext) {
+    let fx = build(cx);
+    let got: Got = Rc::default();
+    fx.read(cx, two_sources(&got));
+    let mut vcx = gpui_kit::VisualTestContext::from_window(fx.win, cx);
+    vcx.run_until_parked();
+    // Clicking the minibuffer header/chrome must not steal focus to Workspace.
+    let panel = vcx.debug_bounds("minibuffer").expect("minibuffer drawn");
+    vcx.simulate_click(gpui_kit::point(panel.left() + gpui_kit::px(4.), panel.top() + gpui_kit::px(4.)), Default::default());
+    vcx.run_until_parked();
+    vcx.simulate_keystrokes("escape");
+    vcx.run_until_parked();
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 0, "Escape still works after clicking minibuffer chrome");
+}
+
+#[gpui_kit::test]
+fn click_directory_navigates_when_dir_enter(cx: &mut TestAppContext) {
+    let fx = build(cx);
+    let got: Got = Rc::default();
+    let mut r = req(&["sub/", "a.org"], &got);
+    r.dir_enter = true;
+    fx.read(cx, r);
+    let mut vcx = gpui_kit::VisualTestContext::from_window(fx.win, cx);
+    vcx.run_until_parked();
+    let idx = fx
+        .ws
+        .read_with(&vcx, |w, _| w.minibuffer().cloned())
+        .unwrap()
+        .read_with(&vcx, |m, _| {
+            m.drawn_rows()
+                .into_iter()
+                .filter_map(|r| match r {
+                    MbRow::Cand { text, .. } => Some(text),
+                    MbRow::Header(_) => None,
+                })
+                .position(|t| t == "sub/")
+                .unwrap()
+        });
+    click(&mut vcx, &format!("mb-content-{idx}"));
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 1, "dir_enter keeps minibuffer open");
+    assert_eq!(
+        fx.ws.read_with(&vcx, |w, cx| w.minibuffer().unwrap().read(cx).input_text(cx)),
+        "sub/",
+    );
+    assert!(got.borrow().is_empty());
+    // Focus stays in the minibuffer so Escape still dismisses it.
+    vcx.simulate_keystrokes("escape");
+    vcx.run_until_parked();
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 0);
+}
+
+#[gpui_kit::test]
+fn recursive_minibuffer_refocuses_outer_even_when_prior_was_editor(cx: &mut TestAppContext) {
+    let fx = build(cx);
+    let got: Got = Rc::default();
+    fx.read(cx, req(&["aa", "bb"], &got));
+    // Simulate focus having moved out of the outer minibuffer before an inner one opens.
+    fx.focus_editor(cx);
+    fx.read(cx, req(&["cc", "dd"], &got));
+    assert_eq!(fx.ws.read_with(cx, |w, _| w.minibuffer_depth()), 2);
+    fx.keys(cx, "escape");
+    assert_eq!(fx.ws.read_with(cx, |w, _| w.minibuffer_depth()), 1);
+    fx.keys(cx, "escape");
+    assert!(fx.closed(cx), "outer minibuffer received focus back and closed on Escape");
+}

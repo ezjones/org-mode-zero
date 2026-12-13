@@ -1,8 +1,9 @@
 //! Plan 11, Task 10h: sample documents and "New from Template".
 use en_app::export_run::PathPicker;
+use en_app::minibuffer::MbRow;
 use en_app::workspace::{Args, Workspace};
 use en_editor::OrgEditor;
-use gpui_kit::{AnyWindowHandle, App, AppContext as _, Context, Entity, Task, TestAppContext, Window};
+use gpui_kit::{AnyWindowHandle, App, AppContext as _, Context, Entity, Task, TestAppContext, VisualTestContext, Window};
 use org_export::builtin;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -178,4 +179,90 @@ fn sample_tab_is_read_only(cx: &mut TestAppContext) {
     cx.executor().advance_clock(std::time::Duration::from_secs(10));
     cx.run_until_parked();
     assert!(listing(fx.root.path()).is_empty());
+}
+
+fn click(vcx: &mut VisualTestContext, sel: &str) {
+    let sel: &'static str = Box::leak(sel.to_string().into_boxed_str());
+    let b = vcx.debug_bounds(sel).unwrap_or_else(|| panic!("{sel} drawn"));
+    vcx.simulate_click(b.center(), Default::default());
+    vcx.run_until_parked();
+}
+
+fn cand_index(fx: &Fx, vcx: &VisualTestContext, label: &str) -> usize {
+    let mb = fx.ws.read_with(vcx, |w, _| w.minibuffer().cloned()).expect("minibuffer open");
+    mb.read_with(vcx, |m, _| {
+        m.drawn_rows()
+            .into_iter()
+            .filter_map(|r| match r {
+                MbRow::Cand { text, .. } => Some(text),
+                MbRow::Header(_) => None,
+            })
+            .position(|t| t == label)
+            .unwrap_or_else(|| panic!("no candidate {label}"))
+    })
+}
+
+#[gpui_kit::test]
+fn new_from_template_click_with_mouse(cx: &mut TestAppContext) {
+    let fx = open(cx);
+    let book = fx.root.path().join("clicked.org");
+    fx.ws.update(cx, |w, _| w.set_export_picker(Rc::new(Fixed(book.clone()))));
+    let mut vcx = VisualTestContext::from_window(fx.win, cx);
+    vcx.run_until_parked();
+
+    click(&mut vcx, "menu-File");
+    click(&mut vcx, "menu-item-New from Template\u{2026}");
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 1, "template picker opened");
+
+    let idx = cand_index(&fx, &vcx, "Novel");
+    click(&mut vcx, &format!("mb-content-{idx}"));
+
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 0, "picker closed after click");
+    assert_eq!(std::fs::read(&book).unwrap(), sample("novel").as_bytes());
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.echo().map(|s| s.to_string()).unwrap_or_default()), "Created clicked.org");
+}
+
+#[gpui_kit::test]
+fn new_from_template_reopen_from_menu_does_not_stack(cx: &mut TestAppContext) {
+    let fx = open(cx);
+    let book = fx.root.path().join("reopened.org");
+    fx.ws.update(cx, |w, _| w.set_export_picker(Rc::new(Fixed(book.clone()))));
+    let mut vcx = VisualTestContext::from_window(fx.win, cx);
+    vcx.run_until_parked();
+
+    click(&mut vcx, "menu-File");
+    click(&mut vcx, "menu-item-New from Template\u{2026}");
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 1);
+
+    // Invoking File > New from Template a second time replaces the open picker instead of stacking one over it.
+    click(&mut vcx, "menu-File");
+    click(&mut vcx, "menu-item-New from Template\u{2026}");
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 1, "no duplicate stacked picker");
+
+    let idx = cand_index(&fx, &vcx, "Novel");
+    click(&mut vcx, &format!("mb-content-{idx}"));
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 0, "no old picker left behind");
+    assert_eq!(std::fs::read(&book).unwrap(), sample("novel").as_bytes());
+}
+
+#[gpui_kit::test]
+fn menu_dismiss_restores_focus_to_open_minibuffer(cx: &mut TestAppContext) {
+    let fx = open(cx);
+    let mut vcx = VisualTestContext::from_window(fx.win, cx);
+    vcx.run_until_parked();
+
+    click(&mut vcx, "menu-File");
+    click(&mut vcx, "menu-item-New from Template\u{2026}");
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 1);
+
+    // Opening and cancelling a menu must not strand the minibuffer unfocused.
+    click(&mut vcx, "menu-File");
+    vcx.simulate_keystrokes("escape");
+    vcx.run_until_parked();
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.opened_menu()), None);
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 1);
+
+    vcx.simulate_keystrokes("escape");
+    vcx.run_until_parked();
+    assert_eq!(fx.ws.read_with(&vcx, |w, _| w.minibuffer_depth()), 0, "Escape still dismisses the minibuffer");
 }

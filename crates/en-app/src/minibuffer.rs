@@ -11,6 +11,7 @@ use en_search::completion::{Accept, Cand, Completion, Group, SYNC_MAX, Visible};
 use en_search::orderless::Mark;
 use en_search::sort::{History, SortMode};
 use gpui_kit::component::input::{Input, InputEvent, InputState};
+use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 use std::ops::Range;
 use std::rc::Rc;
@@ -24,6 +25,12 @@ pub const PREVIEW_MS: u64 = 50;
 pub enum MbRow {
     Header(String),
     Cand { text: String, annotation: Option<String>, selected: bool, marks: Vec<Mark> },
+}
+
+#[derive(Debug, Clone, Copy)]
+enum RowClick {
+    Match(usize),
+    Narrow(char),
 }
 
 pub struct Minibuffer {
@@ -198,6 +205,47 @@ impl Minibuffer {
         self.input.update(cx, |s, cx| s.focus(window, cx));
     }
 
+    pub(crate) fn history_key(&self) -> &'static str {
+        self.history_key
+    }
+
+    /// Marks the minibuffer closed for an external abort and hands back its `restore` hook.
+    pub(crate) fn take_abort(&mut self, cx: &mut Context<Self>) -> Option<Hook<()>> {
+        self.preview_task = None;
+        self.closing = Some(false);
+        cx.notify();
+        self.restore.take()
+    }
+
+    /// Keeps keyboard focus on the prompt input when the minibuffer is clicked so Workspace's
+    /// `track_focus` cannot steal it.
+    fn keep_focus(&self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.closing.is_some() {
+            return;
+        }
+        cx.stop_propagation();
+        if !self.input.read(cx).focus_handle(cx).is_focused(window) {
+            self.focus_input(window, cx);
+        }
+    }
+
+    /// Selects and activates the clicked candidate row (or narrows on a `<` help row).
+    fn click_row(&mut self, action: RowClick, window: &mut Window, cx: &mut Context<Self>) {
+        if self.closing.is_some() {
+            return;
+        }
+        if self.embark.take().is_some() {
+            cx.notify();
+        }
+        match action {
+            RowClick::Narrow(k) => self.set_text(format!("{k} "), window, cx),
+            RowClick::Match(m) => {
+                self.comp.select_match(m);
+                self.accept_selected(window, cx);
+            }
+        }
+    }
+
     /// The count label, a space, the prompt.
     pub fn prompt_line(&self) -> String {
         let outer = if self.depth > 1 { format!("[{}] ", self.depth) } else { String::new() };
@@ -210,12 +258,21 @@ impl Minibuffer {
 
     /// Rows top to bottom as drawn.
     pub fn drawn_rows(&self) -> Vec<MbRow> {
+        self.render_rows().into_iter().map(|(r, _)| r).collect()
+    }
+
+    fn render_rows(&self) -> Vec<(MbRow, Option<RowClick>)> {
         if self.comp.showing_narrow_help() {
             return self
                 .comp
                 .narrow_keys()
                 .into_iter()
-                .map(|(k, name)| MbRow::Cand { text: format!("{k} {name}"), annotation: None, selected: false, marks: Vec::new() })
+                .map(|(k, name)| {
+                    (
+                        MbRow::Cand { text: format!("{k} {name}"), annotation: None, selected: false, marks: Vec::new() },
+                        Some(RowClick::Narrow(k)),
+                    )
+                })
                 .collect();
         }
         let cands = self.comp.cands();
@@ -223,16 +280,19 @@ impl Minibuffer {
             .visible(self.reverse)
             .into_iter()
             .map(|v| match v {
-                Visible::Header(h) => MbRow::Header(h),
+                Visible::Header(h) => (MbRow::Header(h), None),
                 Visible::Row { m, selected } => {
                     let mat = &self.comp.matches()[m];
                     let i = mat.index as usize;
-                    MbRow::Cand {
-                        text: cands[i].text.clone(),
-                        annotation: self.flat[i].annotation.clone(),
-                        selected,
-                        marks: mat.marks.clone(),
-                    }
+                    (
+                        MbRow::Cand {
+                            text: cands[i].text.clone(),
+                            annotation: self.flat[i].annotation.clone(),
+                            selected,
+                            marks: mat.marks.clone(),
+                        },
+                        Some(RowClick::Match(m)),
+                    )
                 }
             })
             .collect()
@@ -495,8 +555,8 @@ impl Render for Minibuffer {
         };
         let now = cx.background_executor().now();
         let level = Motion::level(cx);
-        let drawn = self.drawn_rows();
-        let selected_at = drawn.iter().position(|r| matches!(r, MbRow::Cand { selected: true, .. }));
+        let drawn = self.render_rows();
+        let selected_at = drawn.iter().position(|(r, _)| matches!(r, MbRow::Cand { selected: true, .. }));
         if self.cascade_pending && !drawn.is_empty() && level != Level::Off {
             self.cascade_pending = false;
             self.cascade.restart(now);
@@ -520,7 +580,7 @@ impl Render for Minibuffer {
         let serial = self.serial;
         let mut idx = 0usize;
         let mut rows: Vec<AnyElement> = Vec::new();
-        for (at, r) in drawn.into_iter().enumerate() {
+        for (at, (r, click)) in drawn.into_iter().enumerate() {
             match r {
                 MbRow::Header(h) => rows.push(div().px_3().text_color(p.muted).font_weight(FontWeight::BOLD).child(h).into_any_element()),
                 MbRow::Cand { text, annotation, selected, marks } => {
@@ -529,9 +589,14 @@ impl Render for Minibuffer {
                     // The text is flex-1 / min-w-0 and truncates first; the annotation is flex-none (truncated
                     // only when it alone is wider than the row), so it always ends at the content's right edge.
                     let row = div()
+                        .id(("mb-row", i))
                         .px_3()
+                        .cursor_pointer()
                         .bg(if selected && !glide_on { p.selection } else if glide_on { gpui_kit::transparent_black() } else { p.bg_alt })
+                        .when(!selected, |d| d.hover(move |s| s.bg(p.border)))
                         .text_color(p.fg)
+                        .on_mouse_down(MouseButton::Left, cx.listener(|t, _, window, cx| t.keep_focus(window, cx)))
+                        .when_some(click, |d, action| d.on_click(cx.listener(move |t, _, window, cx| t.click_row(action, window, cx))))
                         .child(
                             div()
                                 .debug_selector(move || format!("mb-content-{i}"))
@@ -594,7 +659,25 @@ impl Render for Minibuffer {
             .items_center()
             .child(div().flex_none().text_color(p.muted).child(self.prompt_line()))
             .child(div().flex_1().child(Input::new(&self.input).appearance(false).bordered(false).focus_bordered(false)))
-            .children(self.hint(cx).map(|h| div().flex_none().pl_3().text_color(p.muted).child(h)));
+            .children(self.hint(cx).map(|h| div().flex_none().pl_3().text_color(p.muted).child(h)))
+            .child(
+                div()
+                    .id(("mb-close", self.serial))
+                    .debug_selector(|| "mb-close".to_string())
+                    .flex_none()
+                    .ml_2()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .size(px(18.))
+                    .rounded(px(3.))
+                    .cursor_pointer()
+                    .text_color(p.muted)
+                    .hover(move |s| s.bg(p.border).text_color(p.fg))
+                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(cx.listener(|t, _, window, cx| t.close(None, window, cx)))
+                    .child(gpui_kit::component::Icon::new(gpui_kit::component::IconName::Close).size(px(11.))),
+            );
         let reverse = self.reverse;
         let list = div().relative().flex().flex_col().children(glide_quad).children(rows);
         let (above, below) = if reverse { (Some(list), None) } else { (None, Some(list)) };
@@ -602,6 +685,7 @@ impl Render for Minibuffer {
             .id(("mb-panel", self.serial))
             .debug_selector(|| "minibuffer".to_string())
             .key_context("Minibuffer")
+            .on_mouse_down(MouseButton::Left, cx.listener(|t, _, window, cx| t.keep_focus(window, cx)))
             .on_action(cx.listener(move |t, _: &act::Next, _, cx| t.mv(|c| if reverse { c.prev() } else { c.next() }, cx)))
             .on_action(cx.listener(move |t, _: &act::Prev, _, cx| t.mv(|c| if reverse { c.next() } else { c.prev() }, cx)))
             .on_action(cx.listener(move |t, _: &act::PageDown, _, cx| {

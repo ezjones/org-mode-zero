@@ -56,6 +56,7 @@ fn pick_template(ws: &mut Workspace, prompt: &'static str, then: Picked, window:
                 }
             });
             let sources = vec![Source { name: "Templates", narrow: None, candidates }];
+            w.abort_minibuffer_if("export-template", window, cx);
             w.completing_read(Request::new(prompt, "export-template", sources, accept), window, cx);
         })
         .ok();

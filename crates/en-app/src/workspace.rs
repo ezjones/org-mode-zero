@@ -1457,9 +1457,13 @@ impl Workspace {
                 self.record_choice(key, &text, cx);
             }
         }
-        match prior {
-            Some(h) => h.focus(window, cx),
-            None => self.focus_workspace(window, cx),
+        if let Some(outer) = self.minibuffer().cloned() {
+            outer.update(cx, |m, cx| m.focus_input(window, cx));
+        } else {
+            match prior {
+                Some(h) => h.focus(window, cx),
+                None => self.focus_workspace(window, cx),
+            }
         }
         cx.notify();
         match accepted {
@@ -1468,6 +1472,53 @@ impl Workspace {
                 if let Some(r) = restore {
                     r((), self, window, cx);
                 }
+            }
+        }
+    }
+
+    /// Cancels every open minibuffer (runs each one's `restore` hook) and restores focus.
+    pub(crate) fn abort_minibuffers(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.minibuffers.is_empty() {
+            return;
+        }
+        let mut last_prior = None;
+        while let Some((mb, prior)) = self.minibuffers.pop() {
+            let restore = mb.update(cx, |m, cx| m.take_abort(cx));
+            last_prior = prior;
+            if let Some(r) = restore {
+                r((), self, window, cx);
+            }
+        }
+        self.closing_mb = None;
+        match last_prior {
+            Some(h) => h.focus(window, cx),
+            None => match self.editor.as_ref().map(|e| e.read(cx).focus_handle().clone()) {
+                Some(h) => h.focus(window, cx),
+                None => self.focus_workspace(window, cx),
+            },
+        }
+        cx.notify();
+    }
+
+    /// Cancels the innermost minibuffer when its history key matches `key`, so re-invoking the same
+    /// picker replaces it instead of stacking a duplicate.
+    pub(crate) fn abort_minibuffer_if(&mut self, key: &str, window: &mut Window, cx: &mut Context<Self>) {
+        if self.minibuffer().is_some_and(|m| m.read(cx).history_key() == key) {
+            if let Some((mb, prior)) = self.minibuffers.pop() {
+                let restore = mb.update(cx, |m, cx| m.take_abort(cx));
+                self.closing_mb = None;
+                if let Some(outer) = self.minibuffer().cloned() {
+                    outer.update(cx, |m, cx| m.focus_input(window, cx));
+                } else {
+                    match prior {
+                        Some(h) => h.focus(window, cx),
+                        None => self.focus_workspace(window, cx),
+                    }
+                }
+                if let Some(r) = restore {
+                    r((), self, window, cx);
+                }
+                cx.notify();
             }
         }
     }
@@ -2029,11 +2080,16 @@ impl Workspace {
         }
         self.menu = m;
         if let Some((popup, _)) = self.menu_popup.take() {
-            // Dismissed by Escape or a click elsewhere: focus goes back to the editor, else the workspace.
+            // Dismissed by Escape or a click elsewhere: focus goes back to an open minibuffer,
+            // else the editor, else the workspace.
             if popup.focus_handle(cx).contains_focused(window, cx) {
-                match self.editor.as_ref().map(|e| e.read(cx).focus_handle().clone()) {
-                    Some(h) => h.focus(window, cx),
-                    None => self.focus.focus(window, cx),
+                if let Some(mb) = self.minibuffer().cloned() {
+                    mb.update(cx, |m, cx| m.focus_input(window, cx));
+                } else {
+                    match self.editor.as_ref().map(|e| e.read(cx).focus_handle().clone()) {
+                        Some(h) => h.focus(window, cx),
+                        None => self.focus.focus(window, cx),
+                    }
                 }
             }
         }
@@ -2700,9 +2756,13 @@ impl Workspace {
     pub(crate) fn pop_minibuffer(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some((mb, prior)) = self.minibuffers.pop() else { return };
         self.keep_closing(mb, cx);
-        match prior {
-            Some(h) => h.focus(window, cx),
-            None => self.focus_workspace(window, cx),
+        if let Some(outer) = self.minibuffer().cloned() {
+            outer.update(cx, |m, cx| m.focus_input(window, cx));
+        } else {
+            match prior {
+                Some(h) => h.focus(window, cx),
+                None => self.focus_workspace(window, cx),
+            }
         }
         cx.notify();
     }
