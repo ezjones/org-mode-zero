@@ -3,7 +3,7 @@
 
   const RELEASE_CONFIG = {
     repo: 'ezjones/org-mode-zero',
-    version: '0.1.3',
+    version: '0.1.5',
     autoCheckLatest: true,
   };
 

@@ -59,8 +59,12 @@ jobs:
           v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
           ln -s /Applications dist/stage/Applications
           out="dist/orgzero-$v-macos-arm64.dmg"
+          df -h .
+          # Name the size: left to guess it from the folder, hdiutil makes the volume too small now and then
+          # ("No space left on device"). The room to spare is compressed away.
+          mb=$(( $(du -sm dist/stage | cut -f1) * 3 / 2 + 50 ))
           for try in 1 2 3; do
-            hdiutil create -volname "Org Mode Zero" -srcfolder dist/stage -ov -format UDZO "$out" && break
+            hdiutil create -volname "Org Mode Zero" -srcfolder dist/stage -size "${mb}m" -fs HFS+ -ov -format UDZO "$out" && break
             sleep 5
           done
           test -f "$out"
