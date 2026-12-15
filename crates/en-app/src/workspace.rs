@@ -3487,7 +3487,8 @@ impl Render for Workspace {
                 });
             })
         };
-        let preview = self.toolbar(p, cx);
+        let room = crate::title_bar::Room::of(window);
+        let preview = self.toolbar(room, p, cx);
         let search = || {
             let ws = cx.entity();
             let key = en_ext::key_label(self.settings.preset, "search::text");
@@ -3507,9 +3508,9 @@ impl Render for Workspace {
         let with_toggle = |rest: AnyElement| div().h_full().flex_none().flex().items_center().child(toggle).child(rest).into_any_element();
         let (top_bar, menu_bar_strip) = match menu_bar {
             Some(b) if zen => (None, Some(div().absolute().top_0().left_0().right_0().child(crate::menu_bar::strip(b, p)))),
-            Some(b) => (Some(crate::title_bar::render(title, with_toggle(b.into_any_element()), preview, search(), p)), None),
+            Some(b) => (Some(crate::title_bar::render(title, with_toggle(b.into_any_element()), preview, search(), room, p)), None),
             None if zen => (None, None),
-            None => (Some(crate::title_bar::render(title, with_toggle(div().into_any_element()), preview, search(), p)), None),
+            None => (Some(crate::title_bar::render(title, with_toggle(div().into_any_element()), preview, search(), room, p)), None),
         };
         let panel = (self.settings.panel_open && !zen).then(|| {
             let lines = self.properties_lines(cx);

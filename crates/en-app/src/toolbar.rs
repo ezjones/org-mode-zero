@@ -65,11 +65,12 @@ impl Workspace {
         }
     }
 
-    /// The toolbar, or `None` in zen.
-    pub(crate) fn toolbar(&self, p: Palette, cx: &mut Context<Self>) -> Option<AnyElement> {
+    /// The toolbar, or `None` in zen. Without full `room` the buttons are their icons alone.
+    pub(crate) fn toolbar(&self, room: crate::title_bar::Room, p: Palette, cx: &mut Context<Self>) -> Option<AnyElement> {
         if self.zen() {
             return None;
         }
+        let words = room == crate::title_bar::Room::Full;
         let (usable, open) = self.preview_button_state(cx);
         let overdue = self.toolbar_overdue();
         // The badge pops when its number changes, never for the first number it shows.
@@ -127,7 +128,7 @@ impl Workspace {
             });
             button(sel)
                 .outline()
-                .px(px(12.))
+                .px(px(if words { 12. } else { 8. }))
                 .bg(p.bg)
                 .border_color(p.border)
                 .text_color(p.fg)
@@ -142,7 +143,7 @@ impl Workspace {
                         .text_size(px(13.))
                         .font_weight(FontWeight::MEDIUM)
                         .child(Icon::new(icon).size(px(15.)))
-                        .child(label)
+                        .children(words.then_some(label))
                         .children(badge),
                 )
         };
@@ -157,7 +158,7 @@ impl Workspace {
                 .on_click(run(cmd))
                 .child(icon.size(px(17.)))
         };
-        let preview = crate::title_bar::preview_button(usable, open, self.preview_button_tip(), p, {
+        let preview = crate::title_bar::preview_button(usable, open, words, self.preview_button_tip(), p, {
             let ws = cx.entity();
             move |window, cx| {
                 ws.update(cx, |w, cx| {
@@ -226,7 +227,7 @@ impl Workspace {
                 .flex_none()
                 .flex()
                 .items_center()
-                .gap(px(6.))
+                .gap(px(if room == crate::title_bar::Room::Tight { 2. } else { 6. }))
                 .mr_1()
                 .child(word("toolbar-capture", "capture", IconName::Plus, "Capture", "app::capture", self.tip_of("Capture", "app::capture")))
                 .child(word("toolbar-agenda", "agenda", IconName::Calendar, "Agenda", "app::agenda", self.tip_of("Agenda", "app::agenda")))

@@ -130,3 +130,42 @@ fn toolbar_clicks_leave_the_editor_focused(cx: &mut TestAppContext) {
     assert!(fx.ws.read_with(cx, |w, _| w.zen()));
     assert!(focused(cx), "zen");
 }
+
+/// The window controls the kit draws on Windows: three buttons, 34 px each. The test platform draws none, so the
+/// tests take them off the window's width.
+const CONTROLS: f32 = 102.;
+
+#[gpui_kit::test]
+fn the_top_bar_fits_every_window_width(cx: &mut TestAppContext) {
+    // With the overdue badge, the widest the toolbar gets.
+    let fx = open(cx, LATE);
+    let mut vcx = VisualTestContext::from_window(fx.win, cx);
+    // From the smallest window (`window_min_size` in main.rs) up.
+    for real in (760..=1600).step_by(20) {
+        let w = real as f32 - CONTROLS;
+        vcx.simulate_resize(gpui_kit::size(gpui_kit::px(w), gpui_kit::px(600.)));
+        vcx.run_until_parked();
+        let mut at = |sel: &'static str| vcx.debug_bounds(sel).unwrap_or_else(|| panic!("{sel} is drawn at {w}"));
+        let (bar, menus, search, tools) = (at("top-bar"), at("menu-bar"), at("title-search"), at("toolbar"));
+        let last = at("toolbar-settings");
+        assert!(bar.right() <= gpui_kit::px(w + 0.5), "the bar ends inside a {w} px window: {bar:?}");
+        assert!(last.right() <= bar.right(), "the last button is inside the bar at {w}: {last:?}");
+        assert!(search.left() >= menus.right() && search.right() <= tools.left(), "search sits between at {w}: {search:?} {menus:?} {tools:?}");
+        assert!(search.size.width >= gpui_kit::px(30.), "search can still be clicked at {w}: {search:?}");
+    }
+    assert_eq!(vcx.debug_bounds("title-search").unwrap().size.width, gpui_kit::px(420.), "full width when there is room");
+}
+
+#[gpui_kit::test]
+fn buttons_work_without_their_words(cx: &mut TestAppContext) {
+    let fx = open(cx, "* One\n");
+    let mut vcx = VisualTestContext::from_window(fx.win, cx);
+    let wide = vcx.debug_bounds("toolbar").unwrap().size.width;
+    vcx.simulate_resize(gpui_kit::size(gpui_kit::px(760.), gpui_kit::px(600.)));
+    vcx.run_until_parked();
+    assert!(vcx.debug_bounds("toolbar").unwrap().size.width < wide, "the words are gone");
+    fx.click(cx, "toolbar-agenda");
+    assert!(fx.ws.read_with(cx, |w, cx| w.agenda_state(cx)).is_some());
+    fx.click(cx, "title-search");
+    assert!(fx.ws.read_with(cx, |w, _| w.search_overlay().is_some()), "the search opens from its icon");
+}
