@@ -3,11 +3,19 @@
 name: macos-build
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        # GitHub drops a job that no Mac picks up in 15 minutes ("not acquired by Runner"). Each label has its own
+        # machines: when one is short, start the build on the other. Both are Apple silicon.
+        description: Which Macs to build on
+        type: choice
+        options: [macos-15, macos-26]
+        default: macos-15
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner }}
     steps:
       - uses: actions/checkout@v4
       - name: toolchain
