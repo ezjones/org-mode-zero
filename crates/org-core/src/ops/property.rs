@@ -20,6 +20,17 @@ fn check_value(value: &str) -> Result<&str, OpError> {
     }
 }
 
+/// Returns whether `key` is a valid Org property name: non-empty base before any trailing `+`,
+/// with no whitespace (including newlines) or `:` characters.
+pub fn is_valid_property_name(key: &str) -> bool {
+    check_key(key).is_ok()
+}
+
+/// Returns whether `value` is a valid Org property value (single-line; contains no `\n` or `\r`).
+pub fn is_valid_property_value(value: &str) -> bool {
+    check_value(value).is_ok()
+}
+
 /// Org's `org-property-format` (`"%-10s %s"`); an empty value leaves just `:KEY:`, as Emacs does.
 fn format_line(key: &str, value: &str) -> String {
     if value.is_empty() { format!(":{key}:") } else { format!("{:<10} {}", format!(":{key}:"), value) }
@@ -155,4 +166,64 @@ pub fn update_properties(doc: &Document, idx: usize, changes: &[(&str, Option<&s
         }
     };
     Ok(OpResult { splices, caret })
+}
+
+/// Lists the effective local properties in heading `idx`'s `:PROPERTIES:` drawer, in drawer order.
+///
+/// Mirrors `drawer::properties_with_file_level` for the heading's own drawer: `KEY+` entries whose
+/// base `KEY` is present in the same drawer are already merged into the base entry's value and
+/// omitted as separate rows, and duplicate keys keep the first entry (case-insensitive). Returns an
+/// empty `Vec` if `idx` is out of bounds or the heading has no property drawer.
+pub fn heading_properties(doc: &Document, idx: usize) -> Vec<(String, String)> {
+    let Some(drawer) = doc.outline.headlines.get(idx).and_then(|h| h.properties.as_ref()) else {
+        return Vec::new();
+    };
+    let mut out: Vec<(String, String)> = Vec::new();
+    for p in &drawer.entries {
+        let is_plus_with_base = p
+            .key
+            .strip_suffix('+')
+            .is_some_and(|b| drawer.entries.iter().any(|q| q.key.eq_ignore_ascii_case(b)));
+        if is_plus_with_base || out.iter().any(|(k, _)| k.eq_ignore_ascii_case(&p.key)) {
+            continue;
+        }
+        out.push((p.key.clone(), p.value.clone()));
+    }
+    out
+}
+
+/// Collects all distinct property key names used anywhere in `doc` (`#+PROPERTY:` lines, the
+/// file-level property drawer, and every headline's property drawer), stripping any trailing `+`
+/// accumulation suffix. Deduplicated case-insensitively (first-seen casing wins) and sorted
+/// case-insensitively for deterministic completion lists.
+pub fn document_property_keys(doc: &Document) -> Vec<String> {
+    let mut keys: Vec<String> = Vec::new();
+    let mut push = |raw: &str| {
+        let base = raw.strip_suffix('+').unwrap_or(raw);
+        if !base.is_empty() && !keys.iter().any(|k| k.eq_ignore_ascii_case(base)) {
+            keys.push(base.to_string());
+        }
+    };
+    for (k, _) in &doc.settings.properties {
+        push(k);
+    }
+    if let Some(d) = &doc.outline.file_properties {
+        for p in &d.entries {
+            push(&p.key);
+        }
+    }
+    for h in &doc.outline.headlines {
+        if let Some(d) = &h.properties {
+            for p in &d.entries {
+                push(&p.key);
+            }
+        }
+    }
+    keys.sort_by(|a, b| {
+        a.bytes()
+            .map(|c| c.to_ascii_lowercase())
+            .cmp(b.bytes().map(|c| c.to_ascii_lowercase()))
+            .then_with(|| a.cmp(b))
+    });
+    keys
 }
