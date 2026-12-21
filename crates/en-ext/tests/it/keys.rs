@@ -173,7 +173,8 @@ fn menus_follow_the_design() {
         [
             "Undo", "Redo", "Cut", "Copy", "Paste", "Select All", "Find", "Find in Files", "New Heading", "Move Subtree Up",
             "Move Subtree Down", "Promote Subtree", "Demote Subtree", "Refile…", "Tick / Realign", "Insert Timestamp…",
-            "Schedule…", "Deadline…"
+            "Schedule…", "Deadline…", "Set Tags…", "Set Property…", "Delete Property…", "Archive Subtree",
+            "Clock In", "Clock Out"
         ]
     );
     let edit = menu_items(Menu::Edit);
@@ -443,6 +444,12 @@ fn edit_menu_outline_items() {
             ("Insert Timestamp\u{2026}", 84, false, When::HasTab),
             ("Schedule\u{2026}", 86, false, When::HasTab),
             ("Deadline\u{2026}", 88, false, When::HasTab),
+            ("Set Tags\u{2026}", 90, true, When::HasTab),
+            ("Set Property\u{2026}", 92, false, When::HasTab),
+            ("Delete Property\u{2026}", 94, false, When::HasTab),
+            ("Archive Subtree", 96, true, When::HasTab),
+            ("Clock In", 98, true, When::HasTab),
+            ("Clock Out", 100, false, When::HasTab),
         ]
     );
     assert_eq!(key_label(Preset::Emacs, "editor::insert_heading").as_deref(), Some("C-RET"));
@@ -929,4 +936,61 @@ fn reload_and_refresh_folder_commands_registered() {
     assert_eq!(keys_of(Preset::Windows, "file::refresh_folder", "Workspace"), ["f5"]);
     assert_eq!(keys_of(Preset::MacOs, "file::refresh_folder", "Workspace"), ["cmd-shift-r", "f5"]);
 }
+
+#[test]
+fn tags_and_property_commands_registered() {
+    let table = [
+        ("org::set_tags", "org-set-tags", "Set tags on heading", "Set Tags\u{2026}", "ctrl-c ctrl-q", "ctrl-alt-q", "ctrl-c ctrl-q"),
+        ("org::set_property", "org-set-property", "Set property on heading", "Set Property\u{2026}", "ctrl-c ctrl-x p", "ctrl-alt-shift-p", "ctrl-c ctrl-x p"),
+        ("org::delete_property", "org-delete-property", "Delete property on heading", "Delete Property\u{2026}", "ctrl-c ctrl-x d", "ctrl-alt-shift-d", "ctrl-c ctrl-x d"),
+    ];
+    for (id, name, desc, label, e, w, m) in table {
+        let c = command(id).unwrap_or_else(|| panic!("{id} missing"));
+        assert_eq!(c.name, name);
+        assert_eq!(c.description, desc);
+        assert!(c.in_mx);
+        assert_eq!(c.enabled, When::HasTab);
+        assert_eq!(c.menu.as_ref().map(|x| (x.menu, x.label)), Some((Menu::Edit, label)));
+        assert_eq!(command_by_name(name).map(|x| x.id), Some(id));
+        assert_eq!(keys_of(Preset::Emacs, id, "OrgEditor"), [e], "{id} emacs");
+        assert_eq!(keys_of(Preset::Windows, id, "OrgEditor"), [w], "{id} windows");
+        assert_eq!(keys_of(Preset::MacOs, id, "OrgEditor"), [m], "{id} macos");
+    }
+    for p in Preset::ALL {
+        let b = bindings(p);
+        assert!(conflicts(&b).is_empty(), "{p:?}: {:?}", conflicts(&b));
+        assert!(shadowed(&b).is_empty(), "{p:?}: {:?}", shadowed(&b));
+        assert!(prefix_clashes(&b).is_empty(), "{p:?}: {:?}", prefix_clashes(&b));
+    }
+}
+
+#[test]
+fn archive_and_clock_commands_registered() {
+    let table = [
+        ("org::archive_subtree", "org-archive-subtree", "Archive subtree", Some((Menu::Edit, "Archive Subtree")), "ctrl-c ctrl-x ctrl-a", "ctrl-alt-shift-a", "ctrl-c ctrl-x ctrl-a"),
+        ("org::clock_in", "org-clock-in", "Clock in on heading", Some((Menu::Edit, "Clock In")), "ctrl-c ctrl-x ctrl-i", "ctrl-alt-shift-i", "ctrl-c ctrl-x ctrl-i"),
+        ("org::clock_out", "org-clock-out", "Clock out", Some((Menu::Edit, "Clock Out")), "ctrl-c ctrl-x ctrl-o", "ctrl-alt-shift-o", "ctrl-c ctrl-x ctrl-o"),
+        ("org::clock_cancel", "org-clock-cancel", "Cancel open clock", None, "ctrl-c ctrl-x ctrl-q", "ctrl-alt-shift-q", "ctrl-c ctrl-x ctrl-q"),
+    ];
+    for (id, name, desc, menu, e, w, m) in table {
+        let c = command(id).unwrap_or_else(|| panic!("{id} missing"));
+        assert_eq!(c.name, name);
+        assert_eq!(c.description, desc);
+        assert!(c.in_mx);
+        assert_eq!(c.enabled, When::HasTab);
+        assert_eq!(c.menu.as_ref().map(|x| (x.menu, x.label)), menu);
+        assert_eq!(command_by_name(name).map(|x| x.id), Some(id));
+        assert_eq!(keys_of(Preset::Emacs, id, "OrgEditor"), [e], "{id} emacs");
+        assert_eq!(keys_of(Preset::Windows, id, "OrgEditor"), [w], "{id} windows");
+        assert_eq!(keys_of(Preset::MacOs, id, "OrgEditor"), [m], "{id} macos");
+    }
+    for p in Preset::ALL {
+        let b = bindings(p);
+        assert!(conflicts(&b).is_empty(), "{p:?}: {:?}", conflicts(&b));
+        assert!(shadowed(&b).is_empty(), "{p:?}: {:?}", shadowed(&b));
+        assert!(prefix_clashes(&b).is_empty(), "{p:?}: {:?}", prefix_clashes(&b));
+    }
+}
+
+
 

@@ -110,6 +110,30 @@ pub mod file {
     );
 }
 
+/// Actions of namespace `org` (heading tags, properties, archiving, and clocking).
+pub mod org {
+    use gpui_kit::*;
+    actions!(
+    org,
+    [
+        #[action(name = "set_tags")]
+        SetTags,
+        #[action(name = "set_property")]
+        SetProperty,
+        #[action(name = "delete_property")]
+        DeleteProperty,
+        #[action(name = "archive_subtree")]
+        ArchiveSubtree,
+        #[action(name = "clock_in")]
+        ClockIn,
+        #[action(name = "clock_out")]
+        ClockOut,
+        #[action(name = "clock_cancel")]
+        ClockCancel,
+    ]
+    );
+}
+
 /// Actions of namespace `capture` (the capture panel's commands; Task 9b+ owns the behaviour).
 pub mod capture {
     use gpui_kit::*;
@@ -479,6 +503,15 @@ pub fn register(mut el: Div, cx: &mut Context<Workspace>) -> Div {
     }));
     el = el.on_action(cx.listener(|w, _: &file::Reload, _, cx| w.reload_active(cx)));
     el = el.on_action(cx.listener(|w, _: &file::RefreshFolder, _, cx| w.refresh_folder_command(cx)));
+    el = el.on_action(cx.listener(|w, _: &org::SetTags, window, cx| w.org_set_tags(window, cx)));
+    el = el.on_action(cx.listener(|w, _: &org::SetProperty, window, cx| w.org_set_property(window, cx)));
+    el = el.on_action(cx.listener(|w, _: &org::DeleteProperty, window, cx| w.org_delete_property(window, cx)));
+    el = el.on_action(cx.listener(|w, _: &org::ArchiveSubtree, _, cx| {
+        w.org_archive_subtree(cx).detach();
+    }));
+    el = el.on_action(cx.listener(|w, _: &org::ClockIn, _, cx| w.org_clock_in(cx)));
+    el = el.on_action(cx.listener(|w, _: &org::ClockOut, _, cx| w.org_clock_out(cx)));
+    el = el.on_action(cx.listener(|w, _: &org::ClockCancel, _, cx| w.org_clock_cancel(cx)));
     el = el.on_action(cx.listener(|w, _: &RevealInFileManager, _, cx| w.reveal_active(cx)));
     el = el.on_action(cx.listener(|w, _: &IconAndColour, window, cx| w.icon_and_colour_active(window, cx)));
     el = el.on_action(cx.listener(|w, _: &HeadingIconAndColour, window, cx| w.heading_icon_and_colour_at_point(window, cx)));

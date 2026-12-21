@@ -1,5 +1,21 @@
 # Org Mode Zero progress
 
+## Checkpoint — 2026-12-21 (Waves 1–4)
+
+- **Wave 1 (Sync, CI/release & docs):** Added external folder-index refresh on focus and file changes, manual
+  `file::reload` (`revert-buffer`) and `file::refresh_folder` (`refresh-folder`) commands, CI/release workflow
+  improvements, and user documentation (`docs/user/settings.md`, `capture.md`, `syncing.md`, `cli.md`).
+- **Wave 2 (`org-core` lossless ops):** Implemented splice-based tag editing (`set_tags`, `parse_tags_input`),
+  property helpers (`heading_properties`, `document_property_keys`, `remove_property`), subtree archiving
+  (`archive_subtree`, `ArchiveMeta`, `archive_rel_path`), and clocking (`clock_in`, `clock_out`, `clock_cancel`,
+  `find_open_clock`, `heading_clock_minutes`).
+- **Wave 3 (`en-app` refactor):** Split `workspace.rs` into 7 cohesive submodules under `crates/en-app/src/workspace/`.
+- **Wave 4 (Tags, properties, archiving & clocking UI):** Wired interactive `org-set-tags` (`C-c C-q`),
+  `org-set-property` (`C-c C-x p`), `org-delete-property` (`C-c C-x d`), target-first safe `org-archive-subtree`
+  (`C-c C-x C-a` to `<file>_archive`), and `org-clock-in` / `org-clock-out` / `org-clock-cancel`
+  (`C-c C-x C-i` / `C-o` / `C-q`) with a footer active-clock indicator, headless integration tests, and updated
+  `README.md` parity and key tables.
+
 ## Resume here — 2026-12-15
 
 - **v0.1.5 is out** (pre-release, 2026-12-15, commit `24940ff`), with all four downloads and a full `SHA256SUMS`:

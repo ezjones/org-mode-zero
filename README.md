@@ -195,7 +195,7 @@ the Emacs preset, Org's keys.
 | Export structure | `org-export-preview` | `C-c C-e` | 16 |
 
 Where Org Mode Zero differs from Org on purpose, the difference is listed in the test suite with its reason.
-Not there yet: clocking, archiving, sorting, column view and running source blocks. Links and blocks
+Not there yet: clock reports, sorting, column view and running source blocks. Links and blocks
 never execute anything. A fuller table is [below](#compared-with-org-mode-in-emacs).
 
 ## Zero Emacs does not mean zero Emacs keys
@@ -294,6 +294,8 @@ shows the whole table for your preset. A selection of the main keys:
 | Command palette | `M-x` | `Ctrl+Shift+P` | `Cmd+Shift+P` |
 | Open folder | `C-x d` | `Ctrl+Shift+O` | `Cmd+Shift+O` |
 | Save | `M-s`, `C-x C-s` | `Ctrl+S` | `Cmd+S` |
+| Reload file | `C-c r` | `Ctrl+R` | `Cmd+R` |
+| Refresh folder | `F5` | `F5` | `Cmd+Shift+R`, `F5` |
 | Fold / unfold heading | `Tab` | `Tab` | `Tab` |
 | Cycle the whole buffer | `Shift+Tab` | `Shift+Tab` | `Shift+Tab` |
 | Narrow / widen | `C-x n s` / `C-x n w` | `Ctrl+Shift+N` / `Ctrl+Shift+W` | `C-x n s` / `C-x n w` |
@@ -303,7 +305,11 @@ shows the whole table for your preset. A selection of the main keys:
 | TODO state | `C-c C-t` | `Ctrl+Shift+T` | `C-c C-t` |
 | Schedule / deadline | `C-c C-s` / `C-c C-d` | `Ctrl+Alt+S` / `Ctrl+Alt+D` | `C-c C-s` / `C-c C-d` |
 | Timestamp | `C-c .` | `Ctrl+Alt+.` | `C-c .` |
+| Set tags | `C-c C-q` | `Ctrl+Alt+Q` | `C-c C-q` |
+| Set / delete property | `C-c C-x p` / `d` | `Ctrl+Alt+Shift+P` / `D` | `C-c C-x p` / `d` |
 | Refile | `C-c C-w` | `Ctrl+Shift+R` | `C-c C-w` |
+| Archive subtree | `C-c C-x C-a` | `Ctrl+Alt+Shift+A` | `C-c C-x C-a` |
+| Clock in / out / cancel | `C-c C-x C-i` / `C-o` / `C-q` | `Ctrl+Alt+Shift+I` / `O` / `Q` | `C-c C-x C-i` / `C-o` / `C-q` |
 | Follow link | `C-c C-o` | `F12` | `C-c C-o` |
 | Find in file | `C-s` | `Ctrl+F` | `Cmd+F` |
 | Search all files (text) | `C-\` | `Ctrl+Shift+F` | `Cmd+Shift+F` |
@@ -389,7 +395,7 @@ doesn't run Emacs Lisp, and it doesn't aim to cover all of Org. **Yes** means it
 | Outline and folding | Yes | Heading folds, drawer and block folds, `#+STARTUP`, remembered fold state, no depth cap |
 | Cycling and narrowing | Yes | `Tab`, `Shift+Tab`, narrow to subtree, widen; a `tab_fold` setting picks toggle or Org's cycle |
 | TODO and logging | Yes | Keywords and sets, `#+TODO`, state-change logging with notes, repeating tasks |
-| Priorities and tags | Partial | Priorities yes; tags are shown, searched and filtered, but there is no tag-setting command |
+| Priorities and tags | Yes | Priorities (`C-c ,`), tag setting (`C-c C-q`) with folder completion, tag search and filtering |
 | Lists and checkboxes | Yes | Items, renumbering, indent, move, checkboxes, statistics cookies |
 | Tables | Partial | Create, realign, hlines; `#+TBLFM:` lines are kept in place, not calculated |
 | Timestamps and repeaters | Yes | Active and inactive, ranges, `+`, `++`, `.+` repeaters, warnings, schedule and deadline |
@@ -397,8 +403,8 @@ doesn't run Emacs Lisp, and it doesn't aim to cover all of Org. **Yes** means it
 | Capture | Yes | Templates, drafts, refile from the panel; not every Org template escape |
 | Refile | Yes | Within and across files, by key or drag; scope setting |
 | Links | Partial | Internal, `file:`, `id:` and web links; links never run code (no `elisp:` or `shell:`) |
-| Properties and drawers | Partial | Parsed, folded and shown in a panel; no general property editing command |
-| Clocking | No | No `CLOCK` entries or clock reports |
+| Properties and drawers | Yes | Parsed, folded and shown in a panel; set (`C-c C-x p`) and delete (`C-c C-x d`) properties on any heading |
+| Clocking | Partial | Clock in (`C-c C-x C-i`), clock out (`C-c C-x C-o`) and cancel (`C-c C-x C-q`) in `:LOGBOOK:` with footer indicator; no clock reports yet |
 | Column view | No | |
 | Babel | No | Source blocks are styled and exported, never executed or tangled |
 | Export formats | Partial | PDF, Word, EPUB, HTML, Markdown with a live reader; no LaTeX, ODT or the export dispatcher's options |
@@ -409,7 +415,8 @@ doesn't run Emacs Lisp, and it doesn't aim to cover all of Org. **Yes** means it
 | Motion | Yes | Fold, move and pane effects; reduced and off modes |
 | Startup speed and big files | Yes | Cached index; typing in a 3.5 MB file measured inside one frame (`docs/perf.md`) |
 | Inline images, saved query views and boards | Planned | On unmerged branches; not in any release |
-| Archiving, footnote editing, habits | No | |
+| Archiving | Yes | `C-c C-x C-a` appends releveled subtree with `:ARCHIVE_*:` metadata to `<file>_archive` before removing from source |
+| Footnote editing, habits | No | |
 
 ## Settings and app data
 
