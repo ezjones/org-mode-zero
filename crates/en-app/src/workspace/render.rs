@@ -251,6 +251,15 @@ impl Render for Workspace {
             .child({
                 // One footer row: the echo area (messages) with the status at its right end. The minibuffer takes
                 // the echo area's place while it is open.
+                let clock_badge = (!zen).then(|| self.active_clock_label(cx)).flatten().map(|label| {
+                    div()
+                        .debug_selector(|| "clock-status".to_string())
+                        .flex_none()
+                        .text_size(px(12.))
+                        .text_color(p.accent)
+                        .whitespace_nowrap()
+                        .child(label)
+                });
                 let status = (!zen).then(|| {
                     div()
                         .debug_selector(|| "status-line".to_string())
@@ -267,7 +276,18 @@ impl Render for Workspace {
                         .border_t_1()
                         .border_color(p.border)
                         .child(mb)
-                        .children(status.map(|s| div().px_3().py(px(3.)).border_t_1().border_color(p.border).flex().child(s)))
+                        .children(status.map(|s| {
+                            div()
+                                .px_3()
+                                .py(px(3.))
+                                .border_t_1()
+                                .border_color(p.border)
+                                .flex()
+                                .items_center()
+                                .gap_3()
+                                .children(clock_badge)
+                                .child(s)
+                        }))
                         .into_any_element(),
                     None => div()
                         .w_full()
@@ -290,6 +310,7 @@ impl Render for Workspace {
                                 .whitespace_nowrap()
                                 .children(echo),
                         )
+                        .children(clock_badge)
                         .children(status)
                         .into_any_element(),
                 }
