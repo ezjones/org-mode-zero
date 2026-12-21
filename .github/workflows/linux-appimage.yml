@@ -5,6 +5,7 @@
 name: linux-appimage
 on:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 env:
@@ -22,9 +23,12 @@ jobs:
             libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libfreetype-dev libfontconfig1-dev libwayland-dev \
             libvulkan-dev desktop-file-utils patchelf
       - name: toolchain
-        run: rustup show active-toolchain || rustup toolchain install
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          tools/check-toolchain.sh
+      - uses: Swatinem/rust-cache@v2
       - name: build
-        # The home folder is remapped so the binaries name no build-machine path.
+        # The home and workspace folders are remapped so the binaries name no build-machine path.
         run: RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/src" cargo build --release -p en-app -p en-cli
       - name: AppDir
         run: |
@@ -33,8 +37,13 @@ jobs:
           mkdir -p "$app/usr/bin" "$app/usr/share/licenses/orgzero" "$app/usr/share/applications" "$app/usr/share/icons/hicolor/512x512/apps"
           cp target/release/orgzero target/release/orgzero-cli "$app/usr/bin/"
           strip "$app/usr/bin/orgzero" "$app/usr/bin/orgzero-cli"
-          for needle in "/home/runner/" "$PWD/"; do
-            if grep -a -q -F -e "$needle" "$app/usr/bin/orgzero"; then echo "a build-machine path is in the binary"; exit 1; fi
+          for bin in "$app/usr/bin/orgzero" "$app/usr/bin/orgzero-cli"; do
+            for needle in "$HOME/" "/home/runner/" "$PWD/"; do
+              if grep -a -q -F -e "$needle" "$bin"; then
+                echo "a build-machine path ($needle) is in $(basename "$bin")" >&2
+                exit 1
+              fi
+            done
           done
           cp crates/en-app/licenses/* "$app/usr/share/licenses/orgzero/"
           # The same list of bundled crates the tarball and the zip carry (tools/release.sh).

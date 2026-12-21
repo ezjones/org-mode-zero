@@ -11,17 +11,27 @@ on:
         type: choice
         options: [macos-15, macos-26]
         default: macos-15
+  workflow_call:
+    inputs:
+      runner:
+        description: Which Macs to build on
+        type: string
+        required: false
+        default: macos-15
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
       - name: toolchain
-        run: rustup show active-toolchain || rustup toolchain install
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          tools/check-toolchain.sh
+      - uses: Swatinem/rust-cache@v2
       - name: build
-        # The home folder is remapped so the binaries name no build-machine path.
+        # The home and workspace folders are remapped so the binaries name no build-machine path.
         run: RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/src" cargo build --release -p en-app -p en-cli
       - name: app bundle
         run: |
@@ -30,7 +40,14 @@ jobs:
           mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/licenses"
           cp target/release/orgzero target/release/orgzero-cli "$app/Contents/MacOS/"
           strip "$app/Contents/MacOS/orgzero" "$app/Contents/MacOS/orgzero-cli"
-          if grep -a -q -F -e "/Users/runner/" "$app/Contents/MacOS/orgzero"; then echo "a build-machine path is in the binary"; exit 1; fi
+          for bin in "$app/Contents/MacOS/orgzero" "$app/Contents/MacOS/orgzero-cli"; do
+            for needle in "$HOME/" "/Users/runner/" "$PWD/"; do
+              if grep -a -q -F -e "$needle" "$bin"; then
+                echo "a build-machine path ($needle) is in $(basename "$bin")" >&2
+                exit 1
+              fi
+            done
+          done
           cp crates/en-app/licenses/* "$app/Contents/Resources/licenses/"
           # The same list of bundled crates the tarball and the zip carry (tools/release.sh).
           {

@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest an Org-mode feature, workflow improvement, or UI enhancement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement!
+        Note: Org Mode Zero operates directly on plain `.org` files without executing Emacs Lisp or Babel code blocks.
+        **Privacy reminder:** Please keep examples synthetic — no real note names, private paths, or usernames.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or task are you trying to accomplish?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Describe how you would expect this feature to work in Org Mode Zero.
+    validations:
+      required: true
+
+  - type: textarea
+    id: org_reference
+    attributes:
+      label: Emacs / Org-mode reference (optional)
+      description: If this matches an Emacs or Org-mode command, variable, or syntax convention, mention its name and behaviour.
+    validations:
+      required: false
+
+  - type: textarea
+    id: presets
+    attributes:
+      label: Keybinding or preset considerations (optional)
+      description: Note any expected bindings across the Emacs, Windows, or macOS presets.
+    validations:
+      required: false

@@ -371,6 +371,13 @@ format, `c` contents, `o` jump to source, `+` / `-` zoom, `w` fit width, `p` fit
 - Writing stats with word goals, zen mode and a properties panel.
 - Motion that is paint only: it can be set to `system`, `full`, `reduced` or `off`.
 
+### Command-line tool (`orgzero-cli`)
+- Ships beside the desktop app (or via the Linux AppImage with `--cli` as the first argument).
+- `check <dir>...` verifies `.org` files read-only (outline invariants and round-trip outline edits);
+  `index <dir>` warms the folder index cache; `bench`, `bench-view` and `bench-search` time parsing,
+  rendering and search on your own files; `gen-fixtures` creates synthetic test corpora. See
+  [`docs/user/cli.md`](docs/user/cli.md).
+
 ## Compared with Org mode in Emacs
 
 Compared against Emacs 30.2 and Org 9.7. Org Mode Zero is an editor for Org files, not a port of Org: it
@@ -432,6 +439,15 @@ in it is needed to read your notes; delete the cache and it is rebuilt.
 - **Export** never overwrites a file without asking, and never writes over an `.org` file.
 
 Still, it is a pre-release: keep your notes in version control or backed up.
+
+## User guides
+
+- [`docs/user/settings.md`](docs/user/settings.md) — `settings.json` location, every setting key and default, key presets, themes and motion.
+- [`docs/user/capture.md`](docs/user/capture.md) — capture templates, supported `%` escapes, crash-safe drafts, refiling and global Quick Capture.
+- [`docs/user/syncing.md`](docs/user/syncing.md) — atomic saves, conflict bar, Emacs `.#` locks, reloading and coexisting with Emacs, mobile apps, Syncthing, cloud drives and Git.
+- [`docs/user/cli.md`](docs/user/cli.md) — `orgzero-cli` subcommands, AppImage `--cli`, flags, exit codes and scripting examples.
+- [`docs/user/export.md`](docs/user/export.md) — writing Org documents for the built-in export templates.
+- [`docs/user/templates.md`](docs/user/templates.md) — creating your own Typst export templates.
 
 ## Building and the gate
 

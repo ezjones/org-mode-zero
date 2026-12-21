@@ -1,0 +1,256 @@
+# Builds all four release artifacts in parallel (Linux AppImage, Linux tarball, Windows x64 zip,
+# macOS Apple Silicon dmg), writes one unified SHA256SUMS, and on v* tag pushes creates a draft
+# GitHub Release.
+name: release
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      macos_runner:
+        # GitHub drops a job that no Mac picks up in 15 minutes ("not acquired by Runner"). Each
+        # label has its own machines: when one is short, pick the other. Both are Apple silicon.
+        description: Which Macs to build on
+        type: choice
+        options: [macos-15, macos-26]
+        default: macos-15
+      prerelease:
+        description: Mark the GitHub Release as a pre-release
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  linux-appimage:
+    uses: ./.github/workflows/linux-appimage.yml
+    permissions:
+      contents: read
+
+  linux-tarball:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config cmake clang \
+            libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libfreetype-dev libfontconfig1-dev \
+            libwayland-dev libvulkan-dev patchelf
+      - name: toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          tools/check-toolchain.sh
+      - uses: Swatinem/rust-cache@v2
+      - name: build
+        # The home and workspace folders are remapped so the binaries name no build-machine path.
+        run: RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/src" cargo build --release -p en-app -p en-cli
+      - name: stage tarball
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
+          stage="dist/orgzero-$v-linux-x64"
+          mkdir -p "$stage/bin" "$stage/licenses"
+          cp target/release/orgzero "$stage/bin/orgzero"
+          cp target/release/orgzero-cli "$stage/orgzero-cli"
+          strip "$stage/bin/orgzero" "$stage/orgzero-cli"
+          for bin in "$stage/bin/orgzero" "$stage/orgzero-cli"; do
+            for needle in "$HOME/" "/home/runner/" "$PWD/"; do
+              if grep -a -q -F -e "$needle" "$bin"; then
+                echo "a build-machine path ($needle) is in $(basename "$bin")" >&2
+                exit 1
+              fi
+            done
+          done
+          # Same launcher wrapper (no-GPU OpenGL fallback + Compose log level) and bundled xkbcommon
+          # libraries ($ORIGIN rpath) as the AppImage.
+          install -m 755 packaging/linux/AppRun "$stage/orgzero"
+          cp crates/en-app/licenses/* "$stage/licenses/"
+          {
+            echo "Org Mode Zero $v bundles the Rust crates below, each under the licence named."
+            echo "MPL-2.0 crates are unmodified; their source is at the repository listed."
+            echo "Fonts, Typst, doom-themes and Lucide licences are in licenses/."
+            echo
+            cargo metadata --format-version 1 | jq -r '.packages[] | select(.source != null) | "\(.name) \(.version): \(.license // "see \(.license_file)") \(.repository // "")"' | sort -u
+          } > "$stage/THIRD-PARTY-LICENSES.txt"
+          packaging/linux/bundle-libs.sh "$stage"
+          echo "needs $(objdump -T "$stage/bin/orgzero" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+      - name: libraries resolve on a bare system
+        # Not on the runner itself: the -dev packages above would hide a library that was left out.
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
+          docker run --rm -v "$PWD/dist/orgzero-$v-linux-x64:/app:ro" -v "$PWD/packaging/linux:/pk:ro" ubuntu:22.04 \
+            sh -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends libxcb1 >/dev/null && /pk/check-libs.sh /app'
+      - name: tarball
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' crates/en-app/Cargo.toml | head -1)
+          out="dist/orgzero-$v-linux-x64.tar.gz"
+          tar -C dist -czf "$out" "orgzero-$v-linux-x64"
+          # Extract and smoke-test both the CLI binary and the wrapper launcher.
+          tmp=$(mktemp -d)
+          tar -C "$tmp" -xzf "$out"
+          "$tmp/orgzero-$v-linux-x64/orgzero-cli" --help | head -3
+          "$tmp/orgzero-$v-linux-x64/orgzero" --cli --help | head -3
+          rm -rf "$tmp"
+          sha256sum "$out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-tarball
+          path: dist/*.tar.gz
+
+  windows-x64:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: toolchain
+        shell: pwsh
+        run: |
+          rustup show active-toolchain
+          if ($LASTEXITCODE -ne 0) {
+            rustup toolchain install
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: check toolchain
+        shell: bash
+        run: tools/check-toolchain.sh
+      - uses: Swatinem/rust-cache@v2
+      - name: build
+        shell: pwsh
+        run: |
+          # gpui-pre-windows's build.rs needs fxc.exe; pass the newest Windows SDK one if not on PATH.
+          if (-not (Get-Command fxc.exe -ErrorAction SilentlyContinue)) {
+            $fxc = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\10.0.*\x64\fxc.exe" -ErrorAction SilentlyContinue |
+              Sort-Object { [version](Split-Path (Split-Path $_.DirectoryName -Parent) -Leaf) } |
+              Select-Object -Last 1
+            if ($fxc) {
+              $env:GPUI_FXC_PATH = $fxc.FullName
+              Write-Host "Using fxc.exe at $($fxc.FullName)"
+            }
+          }
+          # Remap home, workspace, and cargo paths and strip the full .pdb path from the PE header.
+          $flags = @(
+            "--remap-path-prefix=$($env:USERPROFILE)=C:\build",
+            "--remap-path-prefix=$((Get-Location).Path)=C:\src",
+            "-Clink-arg=/PDBALTPATH:%_PDB%"
+          )
+          if ($env:CARGO_HOME -and -not $env:CARGO_HOME.StartsWith($env:USERPROFILE, [System.StringComparison]::OrdinalIgnoreCase)) {
+            $flags += "--remap-path-prefix=$($env:CARGO_HOME)=C:\cargo"
+          }
+          $env:RUSTFLAGS = $flags -join " "
+          cargo build --release -p en-app -p en-cli
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: zip
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path crates/en-app/Cargo.toml -Pattern '^version = "(.*)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          $stage = "dist\orgzero-$v-windows-x64"
+          New-Item -ItemType Directory -Force -Path "$stage\licenses" | Out-Null
+          Copy-Item target\release\orgzero.exe, target\release\orgzero-cli.exe "$stage\"
+          Copy-Item crates\en-app\licenses\* "$stage\licenses\"
+
+          # Check both binaries for build-machine path leaks.
+          $ws = (Get-Location).Path
+          $needles = @(
+            "Users\runneradmin",
+            "Users/runneradmin",
+            $env:USERPROFILE,
+            ($env:USERPROFILE -replace '\\', '/'),
+            $ws,
+            ($ws -replace '\\', '/')
+          ) | Where-Object { $_ } | Select-Object -Unique
+          foreach ($bin in @("$stage\orgzero.exe", "$stage\orgzero-cli.exe")) {
+            $raw = [System.IO.File]::ReadAllText($bin, [System.Text.Encoding]::Latin1)
+            foreach ($needle in $needles) {
+              if ($raw.IndexOf($needle, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                Write-Error "a build-machine path ($needle) is in $(Split-Path -Leaf $bin)"
+                exit 1
+              }
+            }
+          }
+
+          # Generate THIRD-PARTY-LICENSES.txt in the same format as Linux and macOS.
+          $meta = cargo metadata --format-version 1 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $crates = $meta.packages |
+            Where-Object { $null -ne $_.source } |
+            ForEach-Object {
+              $lic = if ($_.license) { $_.license } else { "see $($_.license_file)" }
+              $repo = if ($_.repository) { $_.repository } else { "" }
+              "$($_.name) $($_.version): $lic $repo"
+            } |
+            Sort-Object -Unique
+          $header = @(
+            "Org Mode Zero $v bundles the Rust crates below, each under the licence named.",
+            "MPL-2.0 crates are unmodified; their source is at the repository listed.",
+            "Fonts, Typst, doom-themes and Lucide licences are in licenses/.",
+            ""
+          )
+          ($header + $crates) | Set-Content -Path "$stage\THIRD-PARTY-LICENSES.txt" -Encoding utf8NoBOM
+
+          # Smoke-test the CLI before packing.
+          $help = & "$stage\orgzero-cli.exe" --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $help | Select-Object -First 3
+
+          $out = "dist\orgzero-$v-windows-x64.zip"
+          Compress-Archive -Path $stage -DestinationPath $out -Force
+          Get-FileHash -Algorithm SHA256 $out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: dist/*.zip
+
+  macos-arm64:
+    uses: ./.github/workflows/macos-build.yml
+    permissions:
+      contents: read
+    with:
+      runner: ${{ inputs.macos_runner || 'macos-15' }}
+
+  publish:
+    needs: [linux-appimage, linux-tarball, windows-x64, macos-arm64]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: checksums
+        run: |
+          (
+            cd release-assets
+            find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+            cat SHA256SUMS
+          )
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-checksums
+          path: release-assets/SHA256SUMS
+      - name: create draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          v="${tag#v}"
+          args=(--draft --title "Org Mode Zero $v")
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            if [ "${PRERELEASE}" = "true" ]; then args+=(--prerelease); fi
+          else
+            case "$tag" in
+              v0.*|*-*) args+=(--prerelease) ;;
+            esac
+          fi
+          if [ -f "docs/releases/$tag.md" ]; then
+            args+=(--notes-file "docs/releases/$tag.md")
+          else
+            args+=(--generate-notes)
+          fi
+          gh release create "$tag" "${args[@]}" release-assets/*

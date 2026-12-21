@@ -167,7 +167,7 @@ fn windows_drops_emacs_motions() {
 #[test]
 fn menus_follow_the_design() {
     let labels = |m| menu_items(m).iter().map(|c| c.menu.as_ref().unwrap().label).collect::<Vec<_>>();
-    assert_eq!(labels(Menu::File), ["Open File…", "Open Folder…", "Capture…", "New from Template…", "Save", "Close Tab", "Move File…", "Reader / Export Preview…", "Export as Markdown…", "Export as HTML…", "Export as PDF…", "Export as Word…", "Export as EPUB…", "Settings", "Reduce Motion", "Quit"]);
+    assert_eq!(labels(Menu::File), ["Open File…", "Open Folder…", "Capture…", "New from Template…", "Save", "Reload File", "Refresh Folder", "Close Tab", "Move File…", "Reader / Export Preview…", "Export as Markdown…", "Export as HTML…", "Export as PDF…", "Export as Word…", "Export as EPUB…", "Settings", "Reduce Motion", "Quit"]);
     assert_eq!(
         labels(Menu::Edit),
         [
@@ -906,3 +906,27 @@ fn quick_capture_rows_live_in_en_ext() {
         assert_eq!(keys_of(Preset::MacOs, id, en_ext::QUICK_CAPTURE), m, "{id}");
     }
 }
+
+#[test]
+fn reload_and_refresh_folder_commands_registered() {
+    let reload = command("file::reload").expect("file::reload");
+    assert_eq!(reload.name, "revert-buffer");
+    assert!(reload.in_mx);
+    assert_eq!(reload.enabled, When::HasTab);
+    assert_eq!(reload.menu.as_ref().map(|m| (m.menu, m.label)), Some((Menu::File, "Reload File")));
+    assert_eq!(command_by_name("revert-buffer").map(|c| c.id), Some("file::reload"));
+    assert_eq!(keys_of(Preset::Emacs, "file::reload", "Workspace"), ["ctrl-c r"]);
+    assert_eq!(keys_of(Preset::Windows, "file::reload", "Workspace"), ["ctrl-r"]);
+    assert_eq!(keys_of(Preset::MacOs, "file::reload", "Workspace"), ["cmd-r"]);
+
+    let refresh = command("file::refresh_folder").expect("file::refresh_folder");
+    assert_eq!(refresh.name, "refresh-folder");
+    assert!(refresh.in_mx);
+    assert_eq!(refresh.enabled, When::Always);
+    assert_eq!(refresh.menu.as_ref().map(|m| (m.menu, m.label)), Some((Menu::File, "Refresh Folder")));
+    assert_eq!(command_by_name("refresh-folder").map(|c| c.id), Some("file::refresh_folder"));
+    assert_eq!(keys_of(Preset::Emacs, "file::refresh_folder", "Workspace"), ["f5"]);
+    assert_eq!(keys_of(Preset::Windows, "file::refresh_folder", "Workspace"), ["f5"]);
+    assert_eq!(keys_of(Preset::MacOs, "file::refresh_folder", "Workspace"), ["cmd-shift-r", "f5"]);
+}
+

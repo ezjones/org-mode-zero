@@ -44,7 +44,7 @@ rm -rf "$dist"; mkdir -p "$dist"
 # messages and line tables. Both builds remap the home folder (Windows: tools/run-windows.sh), and the packed
 # binaries are checked below.
 echo "==> Linux build"
-RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$HOME=/build" \
+RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }--remap-path-prefix=$HOME=/build --remap-path-prefix=$PWD=/src" \
   PATH="$root/tools/cargo-shim:$PATH" cargo build --release -p en-app -p en-cli
 ltgt="$CARGO_TARGET_DIR/release"
 
@@ -73,23 +73,31 @@ pack() { # pack <dir name> <app src> <cli src> <app name> <cli name>
   cp "$dist/THIRD-PARTY-LICENSES.txt" "$d/"
 }
 
-pack "$NAME-$v-linux-x64" "$ltgt/orgzero" "$ltgt/orgzero-cli" "$NAME" "$NAME-cli"
-strip "$dist/$NAME-$v-linux-x64/$NAME" "$dist/$NAME-$v-linux-x64/$NAME-cli"
+ldir="$dist/$NAME-$v-linux-x64"
+mkdir -p "$ldir/bin" "$ldir/licenses"
+cp "$ltgt/orgzero" "$ldir/bin/$NAME"
+cp "$ltgt/orgzero-cli" "$ldir/$NAME-cli"
+strip "$ldir/bin/$NAME" "$ldir/$NAME-cli"
+install -m 755 packaging/linux/AppRun "$ldir/$NAME"
+cp crates/en-app/licenses/* "$ldir/licenses/"
+cp "$dist/THIRD-PARTY-LICENSES.txt" "$ldir/"
+command -v patchelf >/dev/null 2>&1 || die "patchelf is required to bundle Linux xkbcommon libraries"
+packaging/linux/bundle-libs.sh "$ldir"
 tar -C "$dist" -czf "$dist/$NAME-$v-linux-x64.tar.gz" "$NAME-$v-linux-x64"
 
 pack "$NAME-$v-windows-x64" "$wtgt/orgzero.exe" "$wtgt/orgzero-cli.exe" "$NAME.exe" "$NAME-cli.exe"
 (cd "$dist" && zip -qr "$NAME-$v-windows-x64.zip" "$NAME-$v-windows-x64")
 
 echo "==> no personal paths in the binaries"
-for f in "$dist/$NAME-$v-linux-x64/$NAME" "$dist/$NAME-$v-linux-x64/$NAME-cli" \
+for f in "$ldir/bin/$NAME" "$ldir/$NAME-cli" \
          "$dist/$NAME-$v-windows-x64/$NAME.exe" "$dist/$NAME-$v-windows-x64/$NAME-cli.exe"; do
-  for needle in "$HOME/" "/home/$USER/" "Users\\${winuser:-$USER}\\" "Users/${winuser:-$USER}/"; do
+  for needle in "$HOME/" "/home/$USER/" "$PWD/" "Users\\${winuser:-$USER}\\" "Users/${winuser:-$USER}/"; do
     if grep -a -q -i -F -e "$needle" "$f"; then die "$(basename "$f") names a build-machine path ($needle...)"; fi
   done
 done
 
 (cd "$dist" && sha256sum "$NAME-$v-linux-x64.tar.gz" "$NAME-$v-windows-x64.zip" > SHA256SUMS)
-glibc=$(objdump -T "$dist/$NAME-$v-linux-x64/$NAME" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)
+glibc=$(objdump -T "$ldir/bin/$NAME" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)
 echo "==> packed in $dist (Linux needs $glibc)"
 ls -la "$dist"/*.tar.gz "$dist"/*.zip "$dist/SHA256SUMS"
 (( dry )) && { echo "release: dry run, nothing tagged or published"; exit 0; }

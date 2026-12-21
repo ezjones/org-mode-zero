@@ -96,6 +96,20 @@ actions!(
     ]
 );
 
+/// Actions of namespace `file` (manual reload and folder refresh).
+pub mod file {
+    use gpui_kit::*;
+    actions!(
+    file,
+    [
+        #[action(name = "reload")]
+        Reload,
+        #[action(name = "refresh_folder")]
+        RefreshFolder,
+    ]
+    );
+}
+
 /// Actions of namespace `capture` (the capture panel's commands; Task 9b+ owns the behaviour).
 pub mod capture {
     use gpui_kit::*;
@@ -463,6 +477,8 @@ pub fn register(mut el: Div, cx: &mut Context<Workspace>) -> Div {
             w.save_active(crate::saving::Why::Command, cx);
         }
     }));
+    el = el.on_action(cx.listener(|w, _: &file::Reload, _, cx| w.reload_active(cx)));
+    el = el.on_action(cx.listener(|w, _: &file::RefreshFolder, _, cx| w.refresh_folder_command(cx)));
     el = el.on_action(cx.listener(|w, _: &RevealInFileManager, _, cx| w.reveal_active(cx)));
     el = el.on_action(cx.listener(|w, _: &IconAndColour, window, cx| w.icon_and_colour_active(window, cx)));
     el = el.on_action(cx.listener(|w, _: &HeadingIconAndColour, window, cx| w.heading_icon_and_colour_at_point(window, cx)));
