@@ -5,6 +5,6 @@
 # Set in `linker`, not in rustflags, so that a RUSTFLAGS env var set by a caller cannot replace it.
 # Where mold is not installed (another machine, a CI runner) it is plain cc.
 if command -v mold >/dev/null 2>&1; then
-  exec cc -fuse-ld=mold -Wl,--thread-count=4 "$@"
+  exec cc "$@" -fuse-ld=mold -Wl,--thread-count=4
 fi
 exec cc "$@"

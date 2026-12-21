@@ -1,9 +1,17 @@
 #!/bin/sh
-# Entry point of the AppImage. `--cli` as the first argument runs the command-line tool instead of the app.
+# Entry point for both the AppImage (as AppRun) and the Linux tarball (as orgzero).
+# `--cli` as the first argument runs the command-line tool instead of the app.
 here="$(dirname "$(readlink -f "$0")")"
-if [ "$1" = "--cli" ]; then
+if [ -x "$here/usr/bin/orgzero" ]; then
+  app_bin="$here/usr/bin/orgzero"
+  cli_bin="$here/usr/bin/orgzero-cli"
+else
+  app_bin="$here/bin/orgzero"
+  cli_bin="$here/orgzero-cli"
+fi
+if [ "${1:-}" = "--cli" ]; then
   shift
-  exec "$here/usr/bin/orgzero-cli" "$@"
+  exec "$cli_bin" "$@"
 fi
 # With no GPU the only Vulkan driver is the software one, and Mesa 23.2's (Ubuntu 22.04) draws a black window.
 # Hide Vulkan there, so the app draws with OpenGL, but only if Mesa's OpenGL driver is installed: without it
@@ -20,4 +28,13 @@ if [ -z "${VK_ICD_FILENAMES:-}${VK_DRIVER_FILES:-}" ]; then
   done
   if [ -z "$gpu" ] && [ -n "$gl" ]; then export VK_ICD_FILENAMES=/nonexistent; fi
 fi
-exec "$here/usr/bin/orgzero" "$@"
+# The bundled libxkbcommon (from Ubuntu 22.04) predates a handful of keysym names added to
+# /usr/share/X11/locale/*/Compose on newer distributions (e.g. Ubuntu 24.04+, Fedora, Arch).
+# libxkbcommon skips unknown entries and still loads the rest of the host Compose table (so dead keys
+# and ~/.XCompose keep working), but logs each skipped line at ERROR level on stderr. Raising the
+# default log threshold to critical silences that noise while keeping critical errors visible and
+# letting a caller override XKB_LOG_LEVEL when debugging.
+if [ -z "${XKB_LOG_LEVEL:-}" ]; then
+  export XKB_LOG_LEVEL=critical
+fi
+exec "$app_bin" "$@"

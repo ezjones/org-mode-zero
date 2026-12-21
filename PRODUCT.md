@@ -17,7 +17,7 @@ Plain static HTML, CSS & vanilla JS (zero build step, deploy anywhere)
 
 ## Product Purpose
 
-Org Mode Zero is a fast, native, GPU-drawn editor and organiser for plain `.org` files written in Rust on GPUI. The website's job is to introduce **"Org mode without Emacs"** with authentic proof (real app screenshots, Emacs 30.2 golden parity, measured performance, and plain-text file safety) and convert visitors into downloading the free Windows or Linux pre-release binary.
+Org Mode Zero is a fast, native, GPU-drawn editor and organiser for plain `.org` files written in Rust on GPUI. The website's job is to introduce **"Org mode without Emacs"** with authentic proof (real app screenshots, Emacs 30.2 golden parity, measured performance, and plain-text file safety) and convert visitors into downloading the free Windows, Linux, or macOS pre-release binary.
 
 ## Positioning
 
@@ -35,9 +35,9 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 - **Visual agenda & quick capture:** Day, Week, Month, and TODO views; global quick capture (`Ctrl+Alt+Space`) with drafts and refile.
 - **Navigation:** instant fuzzy search (`nucleo-matcher`), `M-x` command palette, `which-key`, link hover previews.
 - **Writing & themes:** writing stats with word goals, zen mode, 10 bundled Doom themes, reduced/disabled motion option, bundled iA Writer & Geist fonts.
-- **Reader & export:** live preview of exported documents with 10 built-in templates (Document, Article, Novel, Standard & Plain Manuscript, Report, Resume, Cover Letter, Letter, Ebook); exports to PDF (Typst), Word (DOCX), EPUB, HTML, and Markdown.
+- **Reader & export:** live preview of exported documents with 12 built-in templates (Document, Article, Report, Novel, Story, Standard & Plain Manuscript, Resume — Classic & Modern, Cover Letter, Letter, Ebook); exports to PDF (Typst), Word (DOCX), EPUB, HTML, and Markdown.
 - **Key presets:** Emacs, Windows, and macOS presets from one unified command registry.
-- **Distribution constraints:** Free to use, open source (GPL-3.0-or-later). Currently pre-release (`v0.1.0`) for **Windows 10/11 (x64)** (unsigned portable zip; SmartScreen warns *More info › Run anyway*), **macOS (Apple Silicon arm64)** (native Metal build; unnotarised pre-release), and **Linux (x64)** (tar.gz built on Fedora 43; requires glibc 2.42+, Vulkan, Wayland or X11). Pre-release warning: users should back up their notes first.
+- **Distribution constraints:** Free to use, open source (GPL-3.0-or-later). Currently on the pre-release channel (`v0.1.5` via GitHub Releases with `SHA256SUMS`) for **Windows 10/11 (x64)** (unsigned portable zip; SmartScreen warns *More info › Run anyway*), **Linux (x64)** (portable AppImage needing Vulkan and Wayland or X11, plus a `tar.gz` archive requiring glibc 2.39+), and **macOS (Apple Silicon arm64)** (native Metal `.dmg` built on GitHub Actions; unnotarised pre-release, allow in *System Settings › Privacy & Security*, not yet tested on a real Mac). Pre-release warning: users should back up their notes first.
 
 ## Brand Commitments
 
@@ -49,7 +49,7 @@ A single native Rust/GPUI desktop binary that operates directly on plain `.org` 
 
 ## Evidence on Hand
 
-- Real prebuilt desktop app binary (the release build of `en-app`) and demo Org corpus (`.worktrees/go-public/docs/demo/`) for capturing real screenshots (`website/screenshots/`).
+- Real prebuilt desktop app binary (the release build of `en-app`) and demo Org corpus (`docs/demo/`) for capturing real screenshots (`website/screenshots/`).
 - Real release-build benchmarks in `docs/perf.md` (3.7 ms parse of 1.87 MB `.org` file; 0.9 ms caret/scroll frame on 3.5 MB journal; 34 ms cold index of 537 files; 2.4 ms full-text search across 18.7 MB corpus).
 - Public release channel: `https://github.com/ezjones/org-mode-zero/releases` with `SHA256SUMS`.
 - **Absences (do not fabricate):** No user testimonials, press quotes, download counts, or signed macOS builds exist yet.

@@ -12,6 +12,16 @@ pub const LOCK_POLL_MS: u64 = 2_000;
 pub const AUTOSAVE_MS: u64 = 2_000;
 /// How long after an edit a visible agenda follows it.
 pub const LIVE_AGENDA_MS: u64 = 400;
+/// Minimum interval between focus-triggered background folder refreshes.
+pub const FOCUS_REFRESH_MS: u64 = 500;
+
+/// Outcome of checking one open file against disk.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum CheckOutcome {
+    Unchanged,
+    Reloaded,
+    Conflict,
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Why {
@@ -448,8 +458,15 @@ impl Workspace {
             std::sync::Arc::make_mut(corpus).set_prepared(&rel, doc);
             self.corpus_status = format!("Search: {} files", self.corpus.as_ref().map_or(0, |c| c.len()));
         }
+        self.sync_index_meta();
         self.rebuild_rows(cx);
+        self.refresh_search(cx);
         cx.notify();
+    }
+
+    /// Whether `path` is currently open with unsaved edits.
+    pub(crate) fn is_open_dirty(&self, path: &Path, cx: &App) -> bool {
+        self.view_for(path, cx).is_some_and(|e| e.read(cx).is_dirty(cx))
     }
 
     /// Saves the active tab's file.
@@ -462,18 +479,129 @@ impl Workspace {
         }
     }
 
+    /// `file::reload` (`revert-buffer`): re-reads the active file from disk. Clean modified tabs reload cleanly
+    /// (keeping folds/point/narrowing); dirty tabs never silently discard edits.
+    pub fn reload_active(&mut self, cx: &mut Context<Self>) {
+        let Some(path) = self.active_path(cx) else {
+            self.message("No file to reload", cx);
+            return;
+        };
+        let Some(buffer) = self.buffer_of(&path, cx).map(|b| b.downgrade()) else {
+            self.message("No file to reload", cx);
+            return;
+        };
+        let name = name_of(&path);
+        let Some(st) = self.files.get(&path) else {
+            self.message("No file to reload", cx);
+            return;
+        };
+        if st.saving || st.moving {
+            self.message(format!("{name} is busy; try again"), cx);
+            return;
+        }
+        let expect = st.expect.clone();
+        let target = path.clone();
+        let defaults = self.defaults();
+        let job = cx.background_spawn(async move {
+            let on_disk = org_store::verify(&target, &expect)?;
+            let doc = match &on_disk {
+                OnDisk::Changed(l) => Some(org_core::Document::parse(l.text.clone(), &defaults)),
+                _ => None,
+            };
+            Ok::<_, std::io::Error>((on_disk, doc))
+        });
+        cx.spawn(async move |this, cx| {
+            let r = job.await;
+            this.update(cx, |w, cx| w.reloaded_active(&path, buffer, r, cx)).ok();
+        })
+        .detach();
+    }
+
+    fn reloaded_active(
+        &mut self,
+        path: &Path,
+        buffer: WeakEntity<Buffer>,
+        r: Result<(OnDisk, Option<org_core::Document>), std::io::Error>,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(ed) = self.view_of_buffer(path, &buffer, cx) else { return };
+        let Some(st) = self.files.get_mut(path) else { return };
+        if st.saving || st.moving {
+            return;
+        }
+        let name = name_of(path);
+        match r {
+            Err(e) => {
+                self.message(format!("Could not reload {name}: {e}"), cx);
+            }
+            Ok((on_disk, doc)) => {
+                let dirty = ed.read(cx).is_dirty(cx);
+                if dirty {
+                    match on_disk {
+                        OnDisk::Changed(l) => {
+                            if !matches!(st.pause, Some(Pause::Conflict(OnDisk::Changed(_)))) {
+                                st.pause = Some(Pause::Conflict(OnDisk::Changed(l)));
+                            }
+                            self.message(format!("Unsaved changes in {name}: save or resolve before reloading"), cx);
+                        }
+                        OnDisk::Missing => {
+                            if !matches!(st.pause, Some(Pause::Conflict(OnDisk::Changed(_)))) {
+                                st.pause = Some(Pause::Conflict(OnDisk::Missing));
+                            }
+                            self.message(format!("Unsaved changes in {name}: {name} was deleted on disk"), cx);
+                        }
+                        OnDisk::Same => {
+                            self.message(format!("Unsaved changes in {name}: save or resolve before reloading"), cx);
+                        }
+                    }
+                    cx.notify();
+                } else {
+                    match on_disk {
+                        OnDisk::Same => {
+                            if matches!(st.pause, Some(Pause::Conflict(_))) {
+                                st.pause = None;
+                            }
+                            self.message("Already up to date", cx);
+                        }
+                        OnDisk::Changed(l) => {
+                            if let Some(doc) = doc {
+                                self.reload_buffer(path, l, doc, cx);
+                            }
+                        }
+                        OnDisk::Missing => {
+                            st.pause = Some(Pause::Conflict(OnDisk::Missing));
+                            if let Ok(rel) = path.strip_prefix(&self.root).map(Path::to_path_buf) {
+                                self.remove_from_index(&rel, None, cx);
+                            }
+                            self.message(format!("{name} was deleted on disk"), cx);
+                            cx.notify();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /// Checks the open file at `path` against the disk: `verify` (a watcher event, `full`) or `quick_check` (focus),
     /// on the background executor, then `decide`. A clean tab reloads; a dirty one or a vanished file pauses on a
     /// conflict. A check made while the file is being saved runs once after the save lands.
     pub fn check_file(&mut self, path: &Path, full: bool, cx: &mut Context<Self>) {
-        let Some(buffer) = self.buffer_of(path, cx).map(|b| b.downgrade()) else { return };
-        let Some(st) = self.files.get_mut(path) else { return };
+        self.check_file_task(path, full, cx).detach();
+    }
+
+    pub(crate) fn check_file_task(&mut self, path: &Path, full: bool, cx: &mut Context<Self>) -> Task<CheckOutcome> {
+        let Some(buffer) = self.buffer_of(path, cx).map(|b| b.downgrade()) else {
+            return Task::ready(CheckOutcome::Unchanged);
+        };
+        let Some(st) = self.files.get_mut(path) else {
+            return Task::ready(CheckOutcome::Unchanged);
+        };
         if st.moving {
-            return; // the move's own events: both paths are ignored while it runs
+            return Task::ready(CheckOutcome::Unchanged); // the move's own events: both paths are ignored while it runs
         }
         if st.saving {
             st.recheck = true;
-            return;
+            return Task::ready(CheckOutcome::Unchanged);
         }
         let expect = st.expect.clone();
         let target = path.to_path_buf();
@@ -488,10 +616,9 @@ impl Workspace {
         });
         let path = path.to_path_buf();
         cx.spawn(async move |this, cx| {
-            let Some((on_disk, doc)) = job.await else { return };
-            this.update(cx, |w, cx| w.checked(&path, buffer, on_disk, doc, cx)).ok();
+            let Some((on_disk, doc)) = job.await else { return CheckOutcome::Unchanged };
+            this.update(cx, |w, cx| w.checked(&path, buffer, on_disk, doc, cx)).unwrap_or(CheckOutcome::Unchanged)
         })
-        .detach();
     }
 
     fn checked(
@@ -501,23 +628,26 @@ impl Workspace {
         on_disk: OnDisk,
         doc: Option<org_core::Document>,
         cx: &mut Context<Self>,
-    ) {
+    ) -> CheckOutcome {
         // The buffer, not a view of it: focus may have moved, but a closed and reopened file is another buffer.
-        let Some(ed) = self.view_of_buffer(path, &buffer, cx) else { return };
-        let Some(st) = self.files.get_mut(path) else { return };
+        let Some(ed) = self.view_of_buffer(path, &buffer, cx) else { return CheckOutcome::Unchanged };
+        let Some(st) = self.files.get_mut(path) else { return CheckOutcome::Unchanged };
         if st.moving {
-            return;
+            return CheckOutcome::Unchanged;
         }
         if st.saving {
             st.recheck = true;
-            return;
+            return CheckOutcome::Unchanged;
         }
         let dirty = ed.read(cx).is_dirty(cx);
         match org_store::decide(on_disk, dirty) {
-            External::Ignore => {}
+            External::Ignore => CheckOutcome::Unchanged,
             External::Reload(l) => {
                 if let Some(doc) = doc {
                     self.reload_buffer(path, l, doc, cx);
+                    CheckOutcome::Reloaded
+                } else {
+                    CheckOutcome::Unchanged
                 }
             }
             External::Conflict(x) => {
@@ -526,6 +656,7 @@ impl Workspace {
                     st.pause = Some(Pause::Conflict(x));
                 }
                 cx.notify();
+                CheckOutcome::Conflict
             }
         }
     }

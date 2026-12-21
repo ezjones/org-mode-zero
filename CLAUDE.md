@@ -1,4 +1,6 @@
-# emacsnext
+# Org Mode Zero
+
+> Formerly `emacsnext` — the historical prefix remains in some crate names (`en-*`), env vars (`EMACSNEXT_WRITE_GUARD`), temp suffixes (`.emacsnext-tmp`), and the default build cache path (`~/.cache/emacsnext/target`).
 
 A GPU-UI Org-mode editor/organizer in Rust. Plan 1 builds the GUI-free core: a lossless Org parser and
 outline, byte-splice edit ops, and a fast folder index with a cache (crates `org-core`, `org-index`,

@@ -279,6 +279,8 @@ static COMMANDS: &[Command] = &[
     c("app::tags_view", "org-tags-view", "List the entries that match a tags/property/TODO query", true, Always, None),
     c("app::close_tab", "close-tab", "Close the current tab", true, HasTab, mp(M::File, 30, "Close Tab", false, K::None)),
     c("app::save", "save-buffer", "Save the current file", true, HasTab, mp(M::File, 25, "Save", true, K::None)),
+    c("file::reload", "revert-buffer", "Reload the current file from disk", true, HasTab, mp(M::File, 27, "Reload File", false, K::None)),
+    c("file::refresh_folder", "refresh-folder", "Refresh the folder index and reload unchanged open files from disk", true, Always, mp(M::File, 28, "Refresh Folder", false, K::None)),
     // Export (plan 11)
     c("app::export_preview", "org-export-preview", "Preview and export the current file", true, HasTab, mp(M::File, 36, "Reader / Export Preview\u{2026}", true, K::None)),
     c("app::export_markdown", "org-export-to-markdown", "Export the current file to Markdown", true, HasTab, mp(M::File, 37, "Export as Markdown\u{2026}", false, K::None)),
@@ -542,6 +544,8 @@ static ROWS: &[Row] = &[
     r("app::capture_select", WS, [NONE, NONE, NONE]),
     r("app::close_tab", WS, [&["ctrl-x k"], &["ctrl-w"], &["cmd-w"]]),
     r("app::save", WS, [&["alt-s", "ctrl-x ctrl-s"], &["ctrl-s"], &["cmd-s"]]),
+    r("file::reload", WS, [&["ctrl-c r"], &["ctrl-r"], &["cmd-r"]]),
+    r("file::refresh_folder", WS, [&["f5"], &["f5"], &["cmd-shift-r", "f5"]]),
     r("app::settings", WS, [NONE, &["ctrl-,"], &["cmd-,"]]),
     r("app::quit", WS, [&["ctrl-x ctrl-c"], NONE, &["cmd-q"]]),
     r("app::toggle_sidebar", WS, [&["ctrl-c b"], &["ctrl-b"], &["cmd-b"]]),

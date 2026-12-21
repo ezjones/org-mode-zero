@@ -1,0 +1,81 @@
+# Continuous integration: toolchain check, workspace build (warnings denied), nextest, doctests,
+# and the static safety boundary checks from tools/gate.sh.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config cmake clang mold \
+            libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libfreetype-dev libfontconfig1-dev \
+            libwayland-dev libvulkan-dev
+      - name: toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          tools/check-toolchain.sh
+      - uses: taiki-e/install-action@nextest
+      - uses: Swatinem/rust-cache@v2
+      - name: build
+        run: cargo build --workspace --all-targets
+      - name: nextest
+        env:
+          WAYLAND_DISPLAY: ""
+          EMACSNEXT_WRITE_GUARD: "1"
+        run: cargo nextest run --workspace --profile task
+      - name: doctests
+        env:
+          WAYLAND_DISPLAY: ""
+          EMACSNEXT_WRITE_GUARD: "1"
+        run: cargo test --workspace --doc
+      - name: fs-write-grep
+        # Safety boundary from tools/gate.sh: files are written only by the allowed storage modules
+        # or lines explicitly marked `// gate: allowed`.
+        run: |
+          ! grep -rnE 'fs::write|File::create|File::options|OpenOptions|fs::rename|\brename\(|hard_link|create_dir_all|remove_file|remove_dir|fs::copy|symlink\(|persist\(|set_permissions|renameat2|MoveFileEx' crates --include='*.rs' \
+            | grep -v '^crates/org-index/src/cache.rs' \
+            | grep -v '^crates/en-app/src/app_data.rs' \
+            | grep -v '^crates/org-store/src/atomic.rs' \
+            | grep -v '^crates/org-store/src/rename.rs' \
+            | grep -v '// gate: allowed'
+      - name: export-door
+        # Safety boundary from tools/gate.sh: one door for export output, and org-export runs
+        # nothing, reads no files and fetches nothing.
+        run: |
+          bad=0
+          if grep -rl --include='*.rs' 'write_export(' crates | grep -vxE 'crates/org-store/src/export\.rs|crates/org-store/tests/it/export\.rs|crates/en-app/src/export_run\.rs'; then
+            echo "write_export( outside the export door's callers" >&2
+            bad=1
+          fi
+          if grep -rl --include='*.rs' 'write_new(' crates | grep -vxE 'crates/org-store/src/(atomic|export|lib)\.rs'; then
+            echo "write_new( outside atomic.rs, export.rs and lib.rs" >&2
+            bad=1
+          fi
+          if [[ -d crates/org-export/src ]] && grep -rnE 'std::process|Command::new|std::fs|\bfs::|std::\{[^}]*\bfs\b|std::net|File::open|read_to_string|typst_kit' crates/org-export/src; then
+            echo "org-export/src runs, reads or fetches" >&2
+            bad=1
+          fi
+          if [[ -f crates/org-export/Cargo.toml ]] && grep -nE 'typst-kit|ureq|reqwest' crates/org-export/Cargo.toml; then
+            echo "org-export/Cargo.toml has a fetching dependency" >&2
+            bad=1
+          fi
+          exit "$bad"
+      - name: motion-tokens-grep
+        # Safety boundary from tools/gate.sh: every motion duration, spring and bezier lives in
+        # crates/en-app/src/motion/tokens.rs (or is explicitly marked `// gate: allowed`).
+        run: |
+          ! grep -rnE 'from_millis\([0-9]|SpringConfig::new\(|(^|[^:A-Za-z_])Bezier\(|const (DURATION_MS|FADE_MS): [a-z0-9]+ = [0-9]' crates/en-app/src --include='*.rs' \
+            | grep -v '^crates/en-app/src/motion/tokens.rs' \
+            | grep -v '// gate: allowed'
